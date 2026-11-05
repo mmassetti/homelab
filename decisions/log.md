@@ -2661,3 +2661,20 @@ Synology turns into a Btrfs clone: the download copy and the library copy share 
 The 2026-10-26 cleanup's 75→110GB gain came from old copies that weren't clones, probably imported
 before this behavior or via a different path. When the NAS is tight, look at library content and old
 download leftovers, not at recent import duplicates.
+
+## 2026-11-05 — Freed NAS space by dropping the local Google Drive media mirror
+
+**Context**: NAS was down to 20GB free. `#recycle` (43GB) and movie copies in `downloads` (~30GB)
+matched imported library files byte-for-byte in size, so per the 2026-10-27 clone finding they were
+left alone. The library had no real duplicates: untracked movie files are extras, and untracked
+series are just not managed by Sonarr.
+**Action**: checked `Google Drive Sync/` against Drive with `rclone check --one-way --size-only`,
+then deleted the copies that matched, purging them from `#recycle` too: `Otros/` (573 files),
+`ReporteMinoritario/` (230) and 192 of 195 files in `CaliforniaSecreta/`, plus a leftover
+`The Long Walk (2025).mkv.tmp`. Free space went from 20GB to 176GB about 15 minutes later, with
+Btrfs still reclaiming.
+**Tradeoff**: this media now lives only on Drive until the mirror is redone after the 3rd drive
+(Feb 2027), now ~551GB, see `TODO.md`. The 3 files with a different size stay on the NAS. The check
+compared size, not hashes.
+**Pending**: `opencloud.img` holds 316GB on disk for 247GB used inside. `sudo fstrim -v /mnt/opencloud`
+could return up to ~69GB, but it may not work over the NFS 4.1 mount; not tried yet.

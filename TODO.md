@@ -423,9 +423,13 @@ as they come up.
       - `Otros/` (111GB) — also media/junk (a full TV show, ROMs, phone video clips, and at
         least one leftover incomplete-torrent `.dat` file) — not planned for backup at all,
         candidate for just deleting the junk directly from Drive rather than mirroring it.
-      Completing `CaliforniaSecreta` + `ReporteMinoritario` needs ~353GB (262GB + 91GB), which
-      doesn't fit in current free space alongside normal media library growth — do it after the
-      3rd drive lands.
+      **Update 2026-11-05**: to free NAS space, the local copies were deleted after an
+      `rclone check --one-way --size-only` against Drive: all of `ReporteMinoritario/` (230
+      files) and `Otros/` (573), plus 192 of 195 files in `CaliforniaSecreta/`. Completing the
+      mirror now means downloading both folders in full, ~551GB (406GB + 145GB), not the ~353GB
+      estimated above. Kept locally: 3 `CaliforniaSecreta/` files whose size differs from Drive
+      (Anora, Jeanne Dielman, The Set-Up, ~6GB) — compare them with the Drive versions before
+      re-syncing, since a sync would overwrite them.
 
 ## Done (kept for context, remove once stale)
 
