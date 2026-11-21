@@ -13,7 +13,7 @@
 - Runs 24/7, ~30-50W, headless, 2x 2.5GbE (using enp1s0)
 
 ### NAS — Synology DS423
-- **IP**: 192.168.1.119 | **OS**: DSM 7.x | 4-bay, currently 1x WD Red Pro 14TB
+- **IP**: 192.168.1.119 | **OS**: DSM 7.3.2 Update 6 | 4-bay, currently 1x WD Red Pro 14TB
 - **SMB Mount**: `//192.168.1.119/Media` → `/mnt/nas` via SMB/CIFS (fstab, `_netdev`) — media
 - **NFS Mount**: `192.168.1.119:/volume1/Media` → `/mnt/nas-nfs` (fstab, `_netdev`) — OpenCloud data
 - **Loop Mount**: `/mnt/nas-nfs/opencloud-data/opencloud.img` → `/mnt/opencloud` (ext4, loop) — OpenCloud container volume

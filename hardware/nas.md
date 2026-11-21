@@ -8,7 +8,7 @@
 - **Drive Bays**: 4x 3.5"/2.5" SATA, hot-swappable, tool-less
 - **Network**: 2x Gigabit Ethernet (bondable), 3x USB 3.2 Gen 1, 2x eSATA
 - **IP**: 192.168.1.119 (static)
-- **OS**: DSM 7.x
+- **OS**: DSM 7.3.2-86009 Update 6 (installed 2026-11-21, security update; auto-download on, auto-install off)
 - **Power**: ~20W idle, ~30W load
 - **Location**: Office (next to mini PC)
 
@@ -24,6 +24,18 @@ not in this repo). API reachable at `https://192.168.1.119:5001/webapi/` (also p
 everything else. Use `SYNO.API.Info` with `query=all` to discover real API names — many DSM
 settings live under names that don't match their Control Panel section (e.g. recycle bin
 policy is `SYNO.Core.RecycleBin` + `SYNO.Core.TaskScheduler`, not under `SYNO.Core.Share`).
+
+**DSM updates via API** (done this way 2026-11-21, Update 5 → 6, ~2 min of downtime):
+1. Stop NAS writers on the mini PC: `docker stop opencloud qbittorrent sabnzbd && sync`
+   (NFS is mounted `hard`, so the OpenCloud loop mount survives the reboot, but don't write through it).
+2. `SYNO.Core.Upgrade.Server` v1 `check` → if the update isn't downloaded yet,
+   `SYNO.Core.Upgrade.Server.Download` v1 `start` and poll `progress` until `finished`.
+3. `SYNO.Core.Upgrade` v2 `status` should say `ready_upgrade`; then install with
+   `SYNO.Core.Upgrade` v1 `start` with `force=true&type="server"` (JSON-quoted; this is what the
+   DSM UI sends, found in `webman/modules/AdminCenter/admin_center.js`). The NAS reboots on its own.
+4. After it comes back, NFS takes ~1 min (grace period) before `/mnt/nas-nfs` responds; then
+   `docker start opencloud qbittorrent sabnzbd`. OpenCloud logs NATS errors for the first ~30s
+   while it starts up, then they stop.
 
 ## Drives
 
