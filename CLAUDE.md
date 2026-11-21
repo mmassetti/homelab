@@ -227,6 +227,6 @@ _(verified 2026-08-09 via `tailscale status`)_
 ## Other Devices (not on this server)
 - **Gaming PC**: AMD Ryzen 5 2600, RX 570 8GB, 16GB DDR4, Win 10, DHCP
 - **MacBook M4 Pro**: Primary dev machine, SSH to homelab
-- **NVIDIA Shield Pro TV**: Jellyfin client (video) + Symfonium (music, added 2026-08-20, points at Navidrome via LAN IP), living room
-- **BenQ X3000i**: 4K projector, living room
+- **NVIDIA Shield Pro TV**: Jellyfin client (video) + Symfonium (music, added 2026-08-20, points at Navidrome via LAN IP), living room → HDMI to Samsung HW-Q605C soundbar (Atmos) → HDMI to projector. Full chain: `hardware/living-room.md`
+- **BenQ X3000i**: 4K projector (XPR, no Dolby Vision), living room, fed by the soundbar's HDMI out
 - **Samsung S23 Ultra**: Mobile access to services
