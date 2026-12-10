@@ -2728,3 +2728,13 @@ on Seagate; gdrive2 (UNS) and gdrive3 (Qatar 2022 / Navidad Sierra photos) are a
 
 **Also today**: Homepage Navidrome/Pi-hole widget fix (entry above); Info Real catalog moved to
 inforealdecine.com, 212 new titles added to `media/cine-argentino-faltantes.md`.
+
+## 2026-12-10 — Playwright CLI for visual checks
+
+Matias wanted Claude to be able to *see* rendered pages. Installed `@playwright/cli` (npm global, user prefix
+`~/.npm-global`, no sudo), Chromium + system deps (`playwright-cli install-browser --with-deps`, run by Matias),
+and the Claude Code skill globally (`~/.claude/skills/playwright-cli`). Chosen over Playwright MCP /
+Chrome DevTools MCP because a CLI adds no context cost to sessions that don't use it (~14–19k tokens for the MCPs).
+Usage notes: `playwright-cli open --browser=chromium <url>` (default "chrome" channel isn't installed); use LAN
+URLs for homelab services (public subdomains stop at the Cloudflare Access login). First use: checked the storage
+dashboard at desktop/mobile/dark — fixed card value wrapping and made KPIs 2-column on phones.
