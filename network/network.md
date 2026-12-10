@@ -102,7 +102,7 @@ Pulled from the tunnel's live ingress config via the Cloudflare API on 2026-08-1
 | almacenamiento.matiasmassetti.com | Storage dashboard (duplicates / no-backup) | 192.168.1.239:8097 (added 2026-12-10, behind Cloudflare Access) |
 | control.matiasmassetti.com | Centro de control (main dashboard + read-only Claude chat) | 172.19.0.1:8099 host process (added 2026-12-10, behind Cloudflare Access + JWT check) |
 | *(LAN/Tailscale only)* 192.168.1.239:8100 | Centro de control **modo pantalla** (wall display, read-only, no login, no chat) | host process, not in the tunnel (added 2026-12-10) |
-| *(LAN only)* pantalla.matiasmassetti.com:8443 → 192.168.1.239:8443 | Centro de control **pantalla con voz** (HTTPS for the mic, LE cert, 4-digit PIN for talking to Claude; name only exists in Unbound local-data, never in public DNS) | host process, not in the tunnel (added 2026-12-10) |
+| *(LAN only)* pantalla.matiasmassetti.com:8443 → 192.168.1.239:8443 | Centro de control **pantalla con voz** (HTTPS for the mic, LE cert, 4-digit PIN for talking to Claude; public DNS-only A record → 192.168.1.239 since 2026-12-10 so it works whatever DNS the device uses (Unbound local-data kept too); unreachable from the internet) | host process, not in the tunnel (added 2026-12-10) |
 | subdominios.matiasmassetti.com | Subdomain audit page (auto-generated list of all hostnames) | 192.168.1.239:8098 (added 2026-12-10, behind Cloudflare Access) |
 | ricota-api.matiasmassetti.com | Ricota DB (Caddy) | `ricota-caddy:80` (container hostname, same `docker_homelab` network as cloudflared) |
 

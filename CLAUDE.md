@@ -151,7 +151,7 @@ alert) streams a headless `claude -p` answer (conversations saved in `data/conve
 **no login on purpose** (a kiosk can't redo Access every 7 days) but only the TV page + `GET /api/state` are
 served there — no chat/history. Toasts + Web Audio sounds for new arrivals / new or resolved problems / someone
 starting playback; dimmed and silent 23–8 h ART. **Voice (2026-12-10 night)**: `https://pantalla.matiasmassetti.com:8443`
-(LAN-only name via Unbound local-data, LE cert, PIN-gated, `data/kiosk.json`) adds 🎤 talk to "Claudio", ☀️ morning
+(public DNS-only A → LAN IP 192.168.1.239 + Unbound local-data, LE cert, PIN-gated, `data/kiosk.json`) adds 🎤 talk to "Claudio", ☀️ morning
 briefing and optional "Che Claudio" wake phrase; answers spoken with ElevenLabs (Argentine voice Agustín, key in
 `~/.config/secrets/elevenlabs.env`). Chat/voice Claude now also has WebSearch/WebFetch (still can't modify the server).
 Control got a ⌘K palette with instant library search, "Afuera" (weather/dollar/football/agenda), "Qué pasó"

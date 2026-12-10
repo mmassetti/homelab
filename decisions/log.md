@@ -2831,3 +2831,11 @@ pre-built context** (server state + weather + dollar + matches + agenda + timeli
 listen at night; samples of 4 voices left in `data/tts/muestras/`, switchable from control. **"Che Claudio"** done with
 browser continuous recognition as a first attempt (audio goes to Google, may not work in WebViews); on-device wake word
 is plan B in TODO.
+
+## 2026-12-10 — pantalla.matiasmassetti.com in public DNS (pointing to a LAN IP)
+Matias's Mac doesn't use Pi-hole (resolver unknown: ISP IPv6 DNS or Private Relay are the usual suspects), and the old
+proxied wildcard `*.matiasmassetti.com → pixie.porkbun.com` sent "pantalla" to Cloudflare, where it hung. Chosen (with
+Matias's OK): a **DNS-only A record pantalla → 192.168.1.239**. Risk is negligible: the name was already public via
+Certificate Transparency (LE cert), a private IP is unreachable from outside, the router forwards nothing, and talking to
+Claude still needs the PIN. Benefit: the wall tablet works with any DNS. The subdomain audit got a `lan_only` category
+that errors if the record ever becomes public/proxied. The porkbun wildcard itself was left untouched (pending review).
