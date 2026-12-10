@@ -441,6 +441,13 @@ as they come up.
       (2) scan Matias's 2–3 other external USB disks (see README "Agregar un disco externo").
       (3) step B: md5-verify name+size matches between NAS and Seagate — only after the pool reshape.
 
+- [ ] **Auto-generated list of all public subdomains** (asked 2026-12-10). Today the only list is the
+      hand-maintained table in `CLAUDE.md` / `network/network.md` (25 tunnel routes as of 2026-12-10).
+      Idea: nightly script reads the tunnel ingress + Access apps via the Cloudflare API
+      (`~/.config/secrets/cloudflare_api_token`) and publishes a page with hostname → service/port,
+      Access on/bypass/none, HTTP status — flags any hostname without Access. Fits next to the storage
+      dashboard or the planned Homepage replacement ("Modernizar servidor con IA 2026" plan).
+
 ## Done (kept for context, remove once stale)
 
 - [x] Radarr/Sonarr Telegram notifications (2026-08-11)
