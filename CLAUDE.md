@@ -147,7 +147,11 @@ a valid Cloudflare Access JWT. Shows: headline + "Para mirar" (rule-based alerts
 NAS expansion steps (`config.json` → `nas_plan`, **update by hand**), downloads/now playing, added this week,
 upcoming, weekly news digest, Claude plan usage (`claude -p /usage`, answered locally, costs nothing), own panels, TODO, quick links. **"Preguntale a Claude"** (⌘K or "Preguntar" on any
 alert) streams a headless `claude -p` answer (conversations saved in `data/conversations.json`, reopen/continue/delete from "Historial"), **read-only**: only Read/Grep/Glob + `bin/hl` (GET-only inspector).
-Phase 3 (actions with confirmation) pending — see `TODO.md`. Details in the project README.
+**Modo pantalla** (wall TV/tablet): `http://192.168.1.239:8100` (LAN) / `http://100.112.136.118:8100` (Tailscale),
+**no login on purpose** (a kiosk can't redo Access every 7 days) but only the TV page + `GET /api/state` are
+served there — no chat/history. Toasts + Web Audio sounds for new arrivals / new or resolved problems / someone
+starting playback; dimmed and silent 23–8 h ART. Phase 3 (actions with confirmation) pending — see `TODO.md`.
+Details in the project README.
 
 ## Project Containers (separate compose files)
 | Project | Port | Compose | Running 2026-08-11? |

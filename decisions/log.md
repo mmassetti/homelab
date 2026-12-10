@@ -2808,3 +2808,13 @@ Key choices:
   injects API keys itself. No MCP, no web, no edit; deny rules on secrets dirs. One question at a time, 5-min cap.
   First real answers (22–29 s) correctly diagnosed 5 stuck Lidarr imports. Actions-with-confirmation is phase 3.
 - Supervised by cron + flock (no sudo available for a systemd unit from this session; same pattern as pelis-bot).
+
+## 2026-12-10 — Centro de control "modo pantalla" on the LAN without login
+
+Matias wants the dashboard on a TV/tablet 24/7 with sounds for news. Cloudflare Access sessions last 168 h, so
+a wall display would fall back to the login page weekly. Chosen: a second listener (192.168.1.239:8100 + the
+Tailscale IP) that serves *only* a read-only TV page and `GET /api/state` — the Claude chat and history return
+404 there. Trade-off accepted: anyone on the home WiFi can view the board (status, downloads, library, TODO
+titles), nobody can act. Alternatives rejected: longer Access sessions (still expire), service tokens (browsers
+can't send them). Hardware recommendation given: Android tablet + Fully Kiosk Browser (buy on the Feb 2027 US trip);
+Echo Show/Nest Hub can't reliably show custom pages; e-ink (TRMNL) has no sound and slow refresh.
