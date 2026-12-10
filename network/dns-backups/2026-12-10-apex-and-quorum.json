@@ -1,0 +1,46 @@
+{
+ "apex": [
+  {
+   "id": "77e86fab8e5c97a28e66098ccc035121",
+   "type": "A",
+   "name": "matiasmassetti.com",
+   "content": "54.215.62.21",
+   "proxied": true,
+   "ttl": 1
+  },
+  {
+   "id": "ff06a17c7a4035114200504f82d12d9b",
+   "type": "A",
+   "name": "matiasmassetti.com",
+   "content": "13.52.115.166",
+   "proxied": true,
+   "ttl": 1
+  },
+  {
+   "id": "b8c5328c6954096e01631e3afacc67d2",
+   "type": "AAAA",
+   "name": "matiasmassetti.com",
+   "content": "2600:1f1c:446:4900::65",
+   "proxied": true,
+   "ttl": 1
+  },
+  {
+   "id": "43968d6eb0eea7206dbb9c3d96b19e11",
+   "type": "AAAA",
+   "name": "matiasmassetti.com",
+   "content": "2600:1f1c:446:4901::65",
+   "proxied": true,
+   "ttl": 1
+  }
+ ],
+ "quorum": [
+  {
+   "id": "af9eb124b9abd46e0717cd75fc03d716",
+   "type": "CNAME",
+   "name": "quorum.matiasmassetti.com",
+   "content": "de2d5b171a0c7c16.vercel-dns-016.com",
+   "proxied": false,
+   "ttl": 1
+  }
+ ]
+}

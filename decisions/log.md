@@ -2753,3 +2753,15 @@ Published like the storage dashboard: Access app first, then ingress (25 → 26)
 **First run**: 32 hostnames, 21 behind Access, 4 public on purpose, 7 outside the homelab (Vercel ×4, Netlify,
 Porkbun apex + wildcard), 0 exposed. Two warnings logged in `TODO.md`: apex 520 and `quorum` (Vercel) 404.
 A transient 525 on the brand-new hostname cleared within a minute (edge cert provisioning).
+
+## 2026-12-10 — Fixed matiasmassetti.com (personal site was down); removed dead quorum record
+
+Found by the new subdomain audit. `www` (Netlify) 301-redirects to the apex, which is the site's primary domain in
+Netlify, but the apex had proxied A/AAAA records to `54.215.62.21` / `13.52.115.166` (+2 IPv6) that no longer
+serve anything (503 / no answer when hit directly) → every visit ended in Cloudflare **520**. Replaced the 4
+records with a DNS-only CNAME `matiasmassetti.com → matiasmassetti.netlify.app` (Cloudflare flattens it at the
+apex; DNS-only per Netlify's guidance so it can issue the cert). Verified: apex https 200 with a valid cert right
+away, www → apex 200, page title "Home | Matias Massetti Portfolio", screenshot checked.
+`quorum.matiasmassetti.com` (CNAME to Vercel) answered 404 → deleted with Matias's OK. The project still exists
+as `mmassetti/quorum`; re-attach steps in `TODO.md`. Old records saved in
+`network/dns-backups/2026-12-10-apex-and-quorum.json`.

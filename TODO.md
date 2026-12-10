@@ -441,11 +441,11 @@ as they come up.
       (2) scan Matias's 2–3 other external USB disks (see README "Agregar un disco externo").
       (3) step B: md5-verify name+size matches between NAS and Seagate — only after the pool reshape.
 
-- [ ] **Two findings from the subdomain audit (2026-12-10)**, both outside the homelab: (1) the apex
-      `matiasmassetti.com` answers **520** — its proxied A/AAAA records point at Porkbun IPs that don't
-      serve it through Cloudflare (www → Netlify works); decide what the apex should show. (2)
-      `quorum.matiasmassetti.com` → Vercel answers **404** (project gone?) — delete the DNS record or
-      redeploy. Live list: https://subdominios.matiasmassetti.com
+- [ ] **quorum.matiasmassetti.com — re-attach in Vercel if still wanted** (DNS record deleted 2026-12-10 because
+      Vercel answered 404). Repo exists: `mmassetti/quorum` (private, last deploy 2026-08-04; its GitHub
+      "homepage" field has a typo: `quorum.matiasmasetti.com`). To restore: Vercel → project → Settings → Domains →
+      add `quorum.matiasmassetti.com`, then create the CNAME Vercel shows (old value in
+      `network/dns-backups/2026-12-10-apex-and-quorum.json`).
 
 - [ ] **Try later: Claude Code from the Mac Desktop app / phone** (researched 2026-12-10, Matias stays on
       SSH+CLI for now). (a) Desktop app → Code → New environment → SSH → `matias@192.168.1.239`, folder
