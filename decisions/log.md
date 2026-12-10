@@ -2773,3 +2773,10 @@ Netlify still serves the generic `*.netlify.app` cert for the apex → cert prov
 domain attached but "not configured properly"; Vercel asked for `A quorum.matiasmassetti.com 76.76.21.21` → created
 DNS-only. Valid cert served by Vercel. The app's `/` returns 404 when signed out by design (`requireCurrentUser`),
 `/sign-in` returns 200 — audit now probes `/sign-in` for that host (`probe_paths` in config).
+**Cert fixed (same night)**: Netlify CLI installed + logged in (`netlify-cli 26.2.0`, account matiasmassetti@gmail.com,
+site `matiasmassetti` id `d064b562-…`). The site's Let's Encrypt cert had **expired 2025-08-22** — auto-renewal kept
+failing with "matiasmassetti.com doesn't appear to be served by Netlify" because of the dead A records.
+`provisionSiteTLSCertificate` returns 422 for an existing cert; the call that works is
+`POST /api/v1/sites/{id}/ssl/renew`. Also switched the apex from the flattened CNAME to Netlify's documented
+`A 75.2.60.5` (DNS-only) before renewing. New cert CN=matiasmassetti.com (+www), valid to 2027-03-10, verified on
+both Netlify IPs; subdomain audit: 0 errors, 0 warnings.

@@ -441,11 +441,6 @@ as they come up.
       (2) scan Matias's 2–3 other external USB disks (see README "Agregar un disco externo").
       (3) step B: md5-verify name+size matches between NAS and Seagate — only after the pool reshape.
 
-- [ ] **matiasmassetti.com HTTPS cert pending in Netlify** (2026-12-10): DNS now points to Netlify, but Netlify
-      still serves its generic `*.netlify.app` cert → browsers show "connection is not private". Fix: Netlify →
-      site → Domain management → HTTPS → Verify DNS configuration → Provision certificate. The subdomain audit
-      flags it until fixed.
-
 - [ ] **Try later: Claude Code from the Mac Desktop app / phone** (researched 2026-12-10, Matias stays on
       SSH+CLI for now). (a) Desktop app → Code → New environment → SSH → `matias@192.168.1.239`, folder
       `/home/matias/homelab`; mini PC already meets requirements (SFTP subsystem on, key auth, space).
