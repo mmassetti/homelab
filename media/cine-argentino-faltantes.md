@@ -1,6 +1,6 @@
 # Cine argentino — pendientes de Info Real
 
-> Generado: 2026-09-13 · Catálogo fuente: https://inforeal.grok.me/ (3.245 títulos)
+> Generado: 2026-09-13 · Catálogo fuente: https://inforeal.grok.me/ (3.245 títulos) — **actualizado 2026-12-10**: el sitio ahora es https://www.inforealdecine.com/ (3.448 títulos, ver seccion de actualizacion)
 >
 > Objetivo: revisar en **febrero 2027**, cuando se compre el 3er disco del NAS (ver `nas_storage_status` / `feb2027_us_trip_purchases` en memoria de Claude), cuáles de estos links de Google Drive siguen vivos antes de descargar.
 
@@ -47,6 +47,230 @@ Sangre en la boca (2016), Abzurdah (2015), Susurro (2025), Reloca (2018), Homo A
 ### Nota sobre calidad del catalogo fuente
 
 Info Real depende de links enviados por terceros y no esta 100% curado: dos titulos que aparecian en la lista de "populares" resultaron ser errores de carga - Cars (2006) y Ratatouille (2007), ambas peliculas de Pixar sin ninguna relacion con Argentina. Se excluyeron de la copia. Vale la pena tener esto en cuenta si se vuelve a cruzar el catalogo: puede haber mas basura suelta.
+
+## Actualizacion 2026-12-10 - catalogo nuevo (212 titulos agregados)
+
+El sitio se mudo: `inforeal.grok.me` ya no existe (404). Ahora es https://www.inforealdecine.com/ y el catalogo completo es un CSV publico de Google Sheets (URL en `js/config.js` del sitio, `CONFIG.CSV_URL`; sin fila de encabezado: titulo, director, año, minutos, link, letterboxd, tags...).
+
+- Catalogo: 3.245 -> 3.448 titulos.
+- Cruce contra `/mnt/nas/Peliculas` (misma metodologia, ver final): 2.094 faltantes en total.
+- 212 de esos son **nuevos** (no estaban en la tabla de septiembre). Listados abajo, del mas reciente al mas viejo. Algunos links son de Mega, no de Drive.
+- Pendiente: descargar despues de la expansion del pool del NAS (2x16TB agregados 2026-12-10).
+
+| Título | Año | Director | Min | Letterboxd | Links |
+|---|---|---|---|---|---|
+| El ripio es el deseo | 2026 | Eric Américo Ruggiero y Zoe Aragone | 95 | — | [1](https://drive.google.com/file/d/1i9_9fDWdhdvQ-Ax44vDhWng2ouDtJvmK/view?usp=sharing) |
+| La noche está marchándose ya | 2026 | Ezequiel Salinas y Ramiro Sonzini | 104 | — | [1](https://drive.google.com/file/d/1XWrd7Mi4hLyFgOcy4PxTkQS411WOcVbE/view?usp=sharing) |
+| Lo dejamos acá | 2026 | Hernán Goldfrid | 98 | — | [mega](https://mega.nz/file/EQ5h1BhD#1F1DrrF5Z55j6wBo3t9LHayGST01o53u45Bfq40dUyU) |
+| Lo malo del amor | 2026 | Nicolás Capelli | 80 | — | [1](https://drive.google.com/file/d/1JKK03rrFUx8wmzwjFnHxXOOBoO-uCd95/view?usp=sharing) |
+| Maltratada | 2026 | Daniel Silveira | 75 | [link](https://letterboxd.com/film/maltratada/) | [1](https://drive.google.com/file/d/165YO_ib5lKUbztrSnKKkAXZpqXYTv2xO/view?usp=sharing) |
+| No puedo tener sexo, ni siquiera con IA | 2026 | Bel Gatti | 82 | — | [1](https://drive.google.com/file/d/1Ty8HTQZOziG7f3dqhW1EFbypgvNZY2FX/view?usp=sharing) |
+| Teatrica | 2026 | Ricardo Rivas | 183 | [link](https://letterboxd.com/film/teatrica/) | [1](https://drive.google.com/file/d/1a5FImPl0I9UDnkaRlV_m81AoaHCj2D1Y/view?usp=sharing) |
+| Buenas noches | 2025 | Matías Szulanski | 91 | [link](https://letterboxd.com/film/good-night-2024/) | [1](https://drive.google.com/file/d/1CGBljvIo1KP8_uUx8ciBtWtx-AuJWFfT/view?usp=sharing) |
+| Desbarrancada | 2025 | Guadalupe Yepes | 90 | [link](https://letterboxd.com/film/woman-unchained/) | [1](https://drive.google.com/file/d/18Rl7FX4bLM4_HcAZqAUv78O9mLWgXgFo/view?usp=sharing) |
+| El andariego: historia de un grupo vocal | 2025 | María Laura Piastrellini, Eduardo Fisicaro y Silvia Majul | 63 | [link](https://letterboxd.com/film/el-andariego-historia-de-un-grupo-vocal/) | [1](https://drive.google.com/file/d/1WOuuPx1pn52TEyYxk2VRDA611odPAu_A/view?usp=drive_link) |
+| Godzilla en Santa Fe | 2025 | Alexander Duré | 60 | [link](https://letterboxd.com/film/g-en-santa-fe/) | [1](https://drive.google.com/file/d/1p_ZiLJba3BO3ygcq_f1lqJQIYeJhODGZ/view?usp=sharing) |
+| Homenaje a Rosario Bléfari (Quilmes Rock) | 2025 | Nina Suárez | 53 | — | [1](https://drive.google.com/file/d/1yXobVfW2HO1Pfh-hPZY_zC972HMtiLah/view) |
+| La casa | 2025 | Gustavo Triviño | 95 | — | [1](https://drive.google.com/file/d/1j4fB4IOppJjTyutPUdQLpTDZyz5iNDHv/view?usp=drive_link) |
+| La dicha en movimiento | 2025 | Maximiliano Gutiérrez | 79 | [link](https://letterboxd.com/film/la-dicha-en-movimiento/) | [1](https://drive.google.com/file/d/1KRa60JetPjjwKt-73hxZqdkNbdTgPAAF/view?usp=sharing) |
+| La muerte de un comediante | 2025 | Diego Peretti y Javier Beltramino | 94 | [link](https://letterboxd.com/film/death-of-a-comedian/) | [1](https://drive.google.com/file/d/1_eVREoj3Lu1_n-qrFVHKwrfl6Yx-ituS/view) |
+| La noche de los tres fuegos | 2025 | Andrés Paternostro y Daniel Alvaredo | 81 | — | [1](https://drive.google.com/file/d/1yxPvsGuMF3jwZaZvG8uMR7kGUPO0G6Xp/view?usp=drive_link) |
+| Las nubes | 2025 | Eduardo Pinto | 101 | [link](https://letterboxd.com/film/the-clouds-2025/) | [1](https://drive.google.com/file/d/15VQwZ03AvlGJLt4BKBnZwyN4WjoB0pLM/view?usp=sharing) |
+| Las reglas del juego | 2025 | Matías Szulanski | 66 | [link](https://letterboxd.com/film/the-rules-of-the-game-2025/) | [1](https://drive.google.com/file/d/12Y5TlNNEPFsnSKsDOCaQx-ZI2YgwYQOD/view?usp=drive_link) |
+| Los caminantes de la calle | 2025 | Juan Martín Hsu | 90 | [link](https://letterboxd.com/film/street-wanderers/) | [1](https://drive.google.com/file/d/1TAWPs8WrBDplkHkfEFML7qLzvxXnUAgQ/view?usp=drive_link) |
+| Sin ley | 2025 | Carlos Lasso | 60 | [link](https://letterboxd.com/film/lawless-2025/) | [1](https://drive.google.com/file/d/1icL2NvN5nODdvuDI_K6tMWSvnvkblwwj/view?usp=sharing) |
+| Tenemos que hablar | 2025 | Mariano Galperín | 72 | [link](https://letterboxd.com/film/we-have-to-talk-2025/) | [1](https://drive.google.com/file/d/1yE1vAn6ec9p39hYBUw2B2CSbZe9ijbr-/view?usp=drive_link) |
+| The Last Living Boy in Buenos Aires | 2025 | Laszlo Rapaport | 38 | [link](https://letterboxd.com/film/the-last-living-boy-in-buenos-aires/) | [1](https://drive.google.com/file/d/1opiDQSfAcTX8PtTAm53uHWlVbqnWdmWJ/view?usp=sharing) |
+| Tortuga persigue a tortuga | 2025 | Víctor González | 74 | [link](https://letterboxd.com/film/turtle-chasing-turtle/) | [1](https://drive.google.com/file/d/1zk8f51-NnziMfhgE1bxuBgdOMheqV45u/view?usp=sharing) |
+| Un cabo suelto | 2025 | Daniel Hendler | 93 | — | [1](https://drive.google.com/file/d/1--uhPt650_r2-8xtSGigG8iSzv9E22eK/view?usp=drive_link) |
+| Algo nuevo, algo viejo, algo prestado | 2024 | Hernán Rosselli | 103 | [link](https://letterboxd.com/film/something-old-something-new-something-borrowed/) | [1](https://drive.google.com/file/d/1IWrzGS0TpB-5is3bYeVj-AVLeklO4fY-/edit) |
+| El agrónomo | 2024 | Martín Turnes | 72 | [link](https://letterboxd.com/film/the-agronomist-2024/) | [1](https://drive.google.com/file/d/1YSOi_v7lG7f3bGtgs46TVaYwRypJDzlN/view?usp=drive_link) |
+| El hijo eterno | 2024 | Juliana Rodríguez | 60 | [link](https://letterboxd.com/film/eternal-son/) | [1](https://drive.google.com/file/d/1EKkJRxdkik2tDDYZUGQMsn8M8YxWTP6n/view?usp=sharing) |
+| El sótano | 2024 | Agustín Giataganellis | 75 | [link](https://letterboxd.com/film/el-sotano-2024/) | [1](https://drive.google.com/file/d/1jellQMdLx7wv9QpIL_ZXFlMOtwL30epd/view?usp=sharing) |
+| El tema del verano | 2024 | Pablo Stoll Ward | 91 | — | [1](https://drive.google.com/file/d/1NUDR2qQ-cJzDvouXdn03tJik6k6MEuB5/view?usp=sharing) |
+| Golden Boyz: Tesoros invisibles | 2024 | Agustín Wicki, Santiago Galafassi | 75 | [link](https://letterboxd.com/film/golden-boyz-tesoros-invisibles/) | [1](https://drive.google.com/file/d/1TxO4yNrcBD9jMdj6T-4GLSb6fOe0Jto-/view?usp=sharing) |
+| Jeit | 2024 | Carlos Ángel Luppi y Daniel Schäfer | 72 | [link](https://letterboxd.com/film/jeit/) | [1](https://drive.google.com/file/d/1GiCUdKGVTknaJXxemeWREKeT9hN1hyO7/view?usp=sharing) |
+| Kunst der Farbe | 2024 | Mariano Llinás | 90 | — | [1](https://drive.google.com/file/d/11YMRkQ-OvupuYquy-nsnmxltqVWoQzEF/view) |
+| La alegría | 2024 | Tomás Pernich | 29 | [link](https://letterboxd.com/film/the-happiness-2024/) | [1](https://drive.google.com/file/d/1KhPf2r_q4DOO032JkPNkE-_hC1yC-wZG/view?usp=sharing) |
+| La creación | 2024 | Bernarda Pagés | 68 | [link](https://letterboxd.com/film/la-creacion/) | [1](https://drive.google.com/file/d/1ENg8xHh92aUCz0fkjKFldxVRnzyd9jEm/view?usp=sharing) |
+| Lo que escribimos juntos | 2024 | Nicolás Teté | 93 | [link](https://letterboxd.com/film/what-we-wrote-together/) | [1](https://drive.google.com/file/d/1TVre7ITIng71V1F-G3M6gZ0dT8Sv04T5/view?usp=sharing) |
+| Misión Delta | 2024 | Joaquín Ramírez y Nahuel Bande | 95 | [link](https://letterboxd.com/film/mision-delta/) | [1](https://drive.google.com/file/d/1pydV4ukRgFRlw4UhqvCdXUQD7Fee1mu9/view?usp=drive_link) |
+| Padre Mugica, a la hora de la luz | 2024 | Walter Peña y Nicolas Cuiñas | 70 | [link](https://letterboxd.com/film/padre-mugica-a-la-hora-de-la-luz/) | [1](https://drive.google.com/file/d/1eRNhzVlxoins_2eId7ubyiEZd1JAh_RJ/view?usp=sharing) |
+| Retrato de Mondongo | 2024 | Mariano Llinás | 122 | — | [1](https://drive.google.com/file/d/1eUYCs35NORAMZXJNd7gP_GhQ_7BSlVTd/view) |
+| Auxilio | 2023 | Tamae Garateguy | 88 | [link](https://letterboxd.com/film/the-convent-2023/) | [1](https://drive.google.com/file/d/1CBe_4-YyNF8B70__6vT6Gx8g2tbYK2EP/view?usp=sharing) |
+| Desde la última vez que nos vimos | 2023 | Matías De Leis Correa | 81 | [link](https://letterboxd.com/film/since-the-last-time-we-met/) | [1](https://drive.google.com/file/d/12dojP6i8XvdJjeDqlbd3GojtF7c9jBc2/view?usp=sharing) |
+| El dragón | 2023 | Marcelo Charras | 50 | [link](https://letterboxd.com/film/the-dragon-2023/) | [1](https://drive.google.com/file/d/1YsiXiPRR4HXIv-lVAKkTBlPbi_lw2n8U/view?usp=sharing) |
+| La larga vida de los recuerdos | 2023 | Mariana Russo, Alberto Masliah | 77 | [link](https://letterboxd.com/film/long-life-to-memories/) | [1](https://drive.google.com/file/d/1NNdMGwkbj44vKxDmWcVunjz-mVRLaNjA/view?usp=sharing) |
+| Las dos Mariette | 2023 | Poli Martínez Kaplun | 80 | [link](https://letterboxd.com/film/the-two-mariettes/) | [1](https://drive.google.com/file/d/1qX0QicW1OGfwWkgyQTERObxCW4aP6mxy/view?usp=sharing) |
+| Las galaxias | 2023 | Guillermina Pico | 70 | [link](https://letterboxd.com/film/las-galaxias/) | [1](https://drive.google.com/file/d/18OM-rBy-RErgddtA6AF0mvwJoiuXeMLX/view?usp=sharing) |
+| Messi | 2023 | Camila Acosta y Henrique Lahude | 15 | [link](https://letterboxd.com/film/messi-2023/) | [1](https://drive.google.com/file/d/1LigeQ-GxQutDHKofi62uLhDp-gZlu7YR/view?usp=sharing) |
+| Oro rojo | 2023 | Milton Ferreira Monteiro | 20 | [link](https://letterboxd.com/film/oro-rojo-2023/) | [1](https://drive.google.com/file/d/13wIzAUUKv9Z6oNZWT0f0dyp4qpTWiuGi/view?usp=sharing) |
+| Un pájaro azul | 2023 | Ariel Rotter | 97 | [link](https://letterboxd.com/film/a-blue-bird/) | [1](https://drive.google.com/file/d/1DHCjR4PwUiEVHAiHAK-SEdQxtlq4leQO/view?usp=sharing) |
+| Vida y la torta de chocolate | 2023 | Agustín Giataganellis y Rodrigo Elizalde | 15 | [link](https://letterboxd.com/film/vida-y-la-torta-de-chocolate/) | [1](https://drive.google.com/file/d/1RhhKLkAScMQg_WOk2YpPUxj7rOOujp4g/view?usp=sharing) |
+| Después de Catán | 2022 | Víctor Cruz | 37 | [link](https://letterboxd.com/film/despues-de-catan/) | [1](https://drive.google.com/file/d/1nkZLIeik1kokCqlyvDbpQWvQjGJK0UtT/view?usp=sharing) |
+| El Ucumar | 2022 | Octavio Revol Molina | 86 | [link](https://letterboxd.com/film/el-ucumar/) | [1](https://drive.google.com/file/d/1khO07TNGKQmFqnzopTg9rzDuyJA7LQQ8/view?usp=sharing) |
+| El legado | 2022 | Rodrigo Demirjian | 90 | [link](https://letterboxd.com/film/the-legacy-2023/) | [1](https://drive.google.com/file/d/1uh7a9UlHXHh8wn1W_nPPg159ESHGcLca/view?usp=sharing) |
+| EnriqueTa | 2022 | Valeria Dana | 13 | [link](https://letterboxd.com/film/enriqueta/) | [1](https://drive.google.com/file/d/1cWfJmA-FiWbPS68Twubn8S3J6e3HiPwV/view?usp=sharing) |
+| La rebelión de las flores | 2022 | María Laura Vásquez | 81 | [link](https://letterboxd.com/film/the-rebellion-of-the-flowers-2022/) | [1](https://drive.google.com/file/d/1mDSxNiVUx98RpSVTUiwsu7fTnONuxHtT/view?usp=sharing) |
+| La reina desnuda | 2022 | José Celestino Campusano | 89 | [link](https://letterboxd.com/film/the-naked-queen/) | [1](https://drive.google.com/file/d/1oW1M29ZFOg3EFl1u3UVTdY-J5mVFvLt7/view?usp=sharing) |
+| Las intemperies | 2022 | Guido De Paula, Andy Riva | 77 | [link](https://letterboxd.com/film/las-intemperies/) | [1](https://drive.google.com/file/d/1GNryD7TEZXVxjfKVfGZR3T2vocSadEZ7/view?usp=sharing) |
+| Pipa | 2022 | Alejandro Montiel | 115 | [link](https://letterboxd.com/film/recurrence-2022/) | [1](https://drive.google.com/file/d/1rAn1ax33lCg0EVlpj2pQ0baeQ71Hy-WR/view?usp=sharing) |
+| Bienvenidos al infierno | 2021 | Jimena Monteoliva | 90 | [link](https://letterboxd.com/film/welcome-to-hell-2021/) | [1](https://drive.google.com/file/d/1mztqQ9ihlB1fXzyhdHLpxKw1ntAUbY4i/view?usp=sharing) |
+| Concierto para la batalla de El Tala | 2021 | Mariano Llinás | 64 | [link](https://letterboxd.com/film/concert-for-the-battle-of-el-tala/) | [1](https://drive.google.com/file/d/1YJIcE2IGD2Z8grb-OVhb6dlMyfwoohA6/view?usp=drive_link) |
+| Crónicas de un exilio | 2021 | Micaela Montes Rojas y Pablo Guallar | 93 | [link](https://letterboxd.com/film/chronicles-of-an-exile/) | [1](https://drive.google.com/file/d/1JRov2o0Dc7BUUiVKXLNDhMEeEtsqKTve/view?usp=sharing) |
+| Dos gringos | 2021 | Guillermo Cantón | 62 | [link](https://letterboxd.com/film/dos-gringos/) | [1](https://drive.google.com/file/d/1-j0le__JPjNw9MrO0t18F2Lm2imgp7Sb/view?usp=sharing) |
+| Eliana | 2021 | Francisco Castro Pizzo | 120 | [link](https://letterboxd.com/film/eliana/) | [1](https://drive.google.com/file/d/1Yn0x0b4-IezydW7hgWZupWn5h2WD5Vyk/view?usp=sharing) |
+| Fantasma vuelve al pueblo | 2021 | Augusto González Polo | 105 | [link](https://letterboxd.com/film/homecoming-ghost/) | [1](https://drive.google.com/file/d/116fzpc7wiQb4g3v_c6rF7SS1SC5-9Y9T/view?usp=sharing) |
+| Fático | 2021 | Julieta Duchovny | 7 | [link](https://letterboxd.com/film/fatico/) | [1](https://drive.google.com/file/d/1w9na5ZSMxD68Oo2rf3n0U75CW9UrfQZJ/view?usp=sharing) |
+| La chica nueva | 2021 | Micaela Gonzalo | 79 | [link](https://letterboxd.com/film/the-new-girl-2021/) | [1](https://drive.google.com/file/d/1o-caJkYCttxGMbL1O5RDrh024yZtCsss/view?usp=sharing) |
+| La voz del viento | 2021 | Daniel Gaglianó | 90 | — | [1](https://drive.google.com/file/d/1R8uyG8a1PXYKS9xHeb1hx6Z3ZnjztbjJ/view?usp=sharing) |
+| Peregrino | 2021 | Néstor Rodríguez Correa | 75 | [link](https://letterboxd.com/film/peregrino/) | [1](https://drive.google.com/file/d/1xVPApn4izhbJ7HvRHAdQCKBJASRS9qdn/view?usp=sharing) |
+| Victoria | 2021 | Daiana Rosenfeld | 61 | [link](https://letterboxd.com/film/victoria-2021-2//) | [1](https://drive.google.com/file/d/1OTHmTCodUG-Aih8iJgTWbPZLjN09W5V1/view?usp=sharing) |
+| Álbum para la juventud | 2021 | Malena Solarz | 80 | [link](https://letterboxd.com/film/album-for-the-youth/) | [1](https://drive.google.com/file/d/15YuoDP6T5q53MUm1K6M2oOdV3d0P6Z43/view?usp=sharing) |
+| El elemento enigmático | 2020 | Alejandro Fadel | 41 | [link](https://letterboxd.com/film/the-enigmatic-element/) | [1](https://drive.google.com/file/d/1_VwfNMTZBZxy_00-ALAnqZM--XlaOmNf/view?usp=sharing) |
+| La conquista de las ruinas | 2020 | Eduardo Gómez | 84 | [link](https://letterboxd.com/film/the-conquest-of-the-ruins/) | [1](https://drive.google.com/file/d/1W46xfBKXSh706ab9Q_utJNZ1rEtZJuZX/view?usp=sharing) |
+| Los peces también saltan | 2020 | Diana Cardini | 62 | [link](https://letterboxd.com/film/los-peces-tambien-saltan/) | [1](https://drive.google.com/file/d/1ih1D33N97qtg35K3grMfsVLrOAsyhIum/view?usp=drive_link) |
+| Piedra sola | 2020 | Alejandro Telémaco Tarraf | 72 | [link](https://letterboxd.com/film/lonely-rock/) | [1](https://drive.google.com/file/d/1l_LA1POnGhXiWaEdAVOezHZ8heDotf2-/view?usp=sharing) |
+| Recatate con los pibes | 2020 | Mariano Corbacho y Marcos Coria | 65 | — | [1](https://drive.google.com/file/d/19OQSAU0-hf8DNgwbTSlVUnfGNaU-KNhA/view?usp=sharing) |
+| Un hombre alado | 2020 | Felipe Restrepo | 82 | [link](https://letterboxd.com/film/un-hombre-alado/) | [1](https://drive.google.com/file/d/1HM0-Cqr2SMVrYrLLPDFVx7MSUh5WrVMR/view?usp=sharing) |
+| Érika | 2020 | Lara Franzetti | 9 | [link](https://letterboxd.com/film/erika-2020/) | [1](https://drive.google.com/file/d/1Ppvg_LB9yzDogFyI4EEilL6b9FZI-y3_/view?usp=drive_link) |
+| Algo con una mujer | 2019 | Mariano Turek y Luján Loioco | 89 | [link](https://letterboxd.com/film/algo-con-una-mujer/) | [1](https://drive.google.com/file/d/19deoMRPegf9PMtolpAUyFTv45-AuLQMR/view?usp=sharing) |
+| Baldío | 2019 | Inés de Oliveira Cézar | 78 | [link](https://letterboxd.com/film/wasteland-2019-2/) | [1](https://drive.google.com/file/d/1OTAhg0lx4e3FheO2_sdRLGW8MhtRW8UJ/view?usp=sharing) |
+| Carroña | 2019 | Luciana Garraza y Eric Fleitas | 73 | [link](https://letterboxd.com/film/scavenger-2019/) | [1](https://drive.google.com/file/d/1bgEEZAMhHKANA15AXg11iCAHqV2yqcPB/view?usp=drive_link) |
+| El cine a través de la música | 2019 | Emilio Cartoy Díaz | 127 | [link](https://letterboxd.com/film/el-cine-a-traves-de-la-musica/) | [1](https://drive.google.com/file/d/1W50AOf6gRZS_rSD7m8aucxrsto5X9Wlw/view?usp=sharing) |
+| Electric Swan | 2019 | Konstantina Kotzamani | 40 | [link](https://letterboxd.com/film/electric-swan/) | [1](https://drive.google.com/file/d/1eihrIYy1zhNC4tfNvzWX3hx5ZyF0koma/view?usp=sharing) |
+| La misma sangre | 2019 | Miguel Cohan | 113 | [link](https://letterboxd.com/film/blood-will-tell-2019/) | [1](https://drive.google.com/file/d/1xWdJ73e6tXWMK8Gw8H1YXfDvkRYklZsQ/view?usp=sharing) |
+| La protagonista | 2019 | Clara Picasso | 65 | [link](https://letterboxd.com/film/the-protagonist-2019/) | [1](https://drive.google.com/file/d/17Hbpx_Xwz1uU5gDFEm2p7RtGjY-N4ijO/view?usp=sharing) |
+| Paternal, tierra de Dios | 2019 | Eduardo Yedlin | 77 | — | [1](https://drive.google.com/file/d/1rjOlV6Z1Sb8gdj5rUeCpg1t11tlCf1Ok/view?usp=sharing) |
+| Un futuro posible | 2019 | Carolina Scaglione | 94 | [link](https://letterboxd.com/film/un-futuro-posible/) | [1](https://drive.google.com/file/d/11bNgKo3zNc4BLYRqw22CW5yh7QX0jC1K/view?usp=sharing) |
+| Un rubio | 2019 | Marco Berger | 108 | [link](https://letterboxd.com/film/the-blonde-one/) | [1](https://drive.google.com/file/d/1KgmUFiXaKByHgkQ3bZhNjuf2nQX0_gfP/view?usp=sharing) |
+| El motoarrebatador | 2018 | Agustín Toscano | 94 | [link](https://letterboxd.com/film/the-snatch-thief/) | [1](https://drive.google.com/file/d/1CY8QoXHou9aIJRnXHzf7eVyAyOWOYPoh/view?usp=sharing) |
+| Olmedo, el rey de la risa | 2018 | Mariano Olmedo | 81 | [link](https://letterboxd.com/film/olmedo-el-rey-de-la-risa/) | [1](https://drive.google.com/file/d/1t-lQonf7ueJ-E20_jYQXr_qp4qkpM22L/view?usp=sharing) |
+| Todavía | 2018 | Tomás Sánchez | 85 | [link](https://letterboxd.com/film/todavia/) | [1](https://drive.google.com/file/d/1sR-Nir4WukDWLixcyU49MixJegxQDpm5/view?usp=sharing) |
+| Tres valijas | 2018 | Lara Franzetti | 15 | [link](https://letterboxd.com/film/tres-valijas/) | [1](https://drive.google.com/file/d/1Fd03TntB4n6IghVouWYbpd86SZyQRjAW/view?usp=drive_link) |
+| Viaje a los pueblos fumigados | 2018 | Fernando Solanas | 97 | [link](https://letterboxd.com/film/a-journey-to-the-fumigated-towns/) | [1](https://drive.google.com/file/d/19qc0WhJDozOpvRpiM0QULKAlrLy9Lh1F/view?usp=sharing) |
+| Alanis | 2017 | Anahí Berneri | 82 | [link](https://letterboxd.com/film/alanis/) | [1](https://drive.google.com/file/d/12-Z15ZN5Q3wKJ40uIQqy9jP2Vfc0LfRK/view?usp=sharing) |
+| La vendedora de fósforos | 2017 | Alejo Moguillansky | 71 | — | [1](https://drive.google.com/file/d/1ECVz0UMV7VNgWXmvPEHivFg8ybg1DSX2/view?usp=sharing) |
+| Los vagos | 2017 | Gustavo Biazzi | 92 | [link](https://letterboxd.com/film/los-vagos/) | [1](https://drive.google.com/file/d/15wI7EK02SYF1Ju-faJHFkDuiwCoFu2VX/view?usp=sharing) |
+| A quien corresponda | 2016 | Valeria Fernández | 9 | — | [1](https://drive.google.com/file/d/1sAvZchlM0OboIvXK0duh65TvjV7Wwp0V/view?usp=drive_link) |
+| Angelita, la doctora | 2016 | Helena Tritek | 77 | [link](https://letterboxd.com/film/angelita-la-doctora/) | [1](https://drive.google.com/file/d/12BX54dhKmSf-v6o2sO-ppu0gDmZQqoeg/view?usp=sharing) |
+| El muerto cuenta su historia | 2016 | Fabián Forte | 80 | [link](https://letterboxd.com/film/dead-man-tells-his-own-tale/) | [1](https://drive.google.com/file/d/1UNbwzpIdfcIWwAywRoYa1gu2o4hD0Rk_/view?usp=sharing) |
+| La Perla, a propósito del campo | 2016 | Pablo Baur | 60 | [link](https://letterboxd.com/film/la-perla-a-proposito-del-campo/) | [1](https://drive.google.com/file/d/1yefr3n5D9W2LHy0JUtF9kYssF52lqIYH/view?usp=sharing) |
+| Las lindas | 2016 | Melisa Liebenthal | 77 | [link](https://letterboxd.com/film/the-pretty-ones/) | [1](https://drive.google.com/file/d/1xCaU_AMcKpYvbvCNiGREDd8OcHWew8JZ/view?usp=sharing) |
+| Los ganadores | 2016 | Néstor Frenkel | 78 | [link](https://letterboxd.com/film/los-ganadores/) | [1](https://drive.google.com/file/d/1YQZ5Vy_ZLYidxkbArkw1dH-l6CHIBsVA/view?usp=sharing) |
+| Eva no duerme | 2015 | Pablo Agüero | 85 | — | [1](https://drive.google.com/file/d/1o_cELNU9J7wKROO0_tWA0SohWm8DYiOT/view?usp=sharing) |
+| Fulboy | 2015 | Martín Farina | 82 | [link](https://letterboxd.com/film/fulboy/) | [1](https://drive.google.com/file/d/19FrIY-f9wJ1aqd5SNk-MyjRwLysUwkgX/view?usp=sharing) |
+| La luz incidente | 2015 | Ariel Rotter | 95 | [link](https://letterboxd.com/film/incident-light/) | [1](https://drive.google.com/file/d/18JbeMUpAmOTaUub7RKaD1Aht2SDyiXjA/view?usp=sharing) |
+| Leonardo Favio, protagonista de la cultura del pueblo | 2015 | Miguel Bravo | 86 | — | [1](https://drive.google.com/file/d/1CPxFD0szSds1Rf6aLBffOfgfpIQRPhK7/view?usp=sharing) |
+| Los rulos de Lulú | 2015 | José Santiso | 95 | — | [1](https://drive.google.com/file/d/1qiFt5_A_MgcqbBBr4iXid_rWQgoieuxl/view?usp=sharing) |
+| Madres de los dioses | 2015 | Pablo Agüero | 77 | [link](https://letterboxd.com/film/madres-de-los-dioses/) | [1](https://drive.google.com/file/d/1Lnp8_rTWCNE6xqxBNok02helQjA4zJQO/view?usp=sharing) |
+| Reflejo Narcisa | 2015 | Silvina Szperling | 67 | [link](https://letterboxd.com/film/reflejo-narcisa/) | [1](https://drive.google.com/file/d/1_Mk0ll9KLRm4_gzDSMBr27eyu62n12DR/view?usp=sharing) |
+| El día fuera del tiempo | 2014 | Cristina Fasulino | 88 | [link](https://letterboxd.com/film/el-dia-fuera-del-tiempo/) | [1](https://drive.google.com/file/d/15B1SCg5uLDCEtNjX1R6KAW59eFFulsJk/view?usp=sharing) |
+| El mercado | 2014 | Néstor Frenkel | 72 | [link](https://letterboxd.com/film/el-mercado/) | [1](https://drive.google.com/file/d/14f6Z-CzoWgLIN39HcYlBFKDRzjejw6Zl/view?usp=sharing) |
+| El perro Molina | 2014 | José Celestino Campusano | 88 | [link](https://letterboxd.com/film/el-perro-molina/) | [1](https://drive.google.com/file/d/1qyW1dpWRf3HuHFad76uNiuiuN4KMy6lH/view?usp=sharing) |
+| Gato negro | 2014 | Gastón Gallo | 120 | [link](https://letterboxd.com/film/gato-negro/) | [1](https://drive.google.com/file/d/1uqkUQlE50k32QMNAcmQXJ35d9BvSEPYh/view?usp=sharing) |
+| Las chicas del 3º | 2014 | Maximiliano Pelosi | 83 | — | [1](https://drive.google.com/file/d/1Tp9rFbIQRLeWRPKaGm7Rmd8u9y4bb3rn/view?usp=sharing) |
+| Los nadies | 2014 | Néstor Sánchez Sotelo | 94 | [link](https://letterboxd.com/film/los-nadies/) | [1](https://drive.google.com/file/d/1gHZLwMMZOvUt7NggDueT7hUdSYjiIyay/view?usp=sharing) |
+| Refugiado | 2014 | Diego Lerman | 95 | [link](https://letterboxd.com/film/refugiado/) | [1](https://drive.google.com/file/d/1rFeOjR1Hnoqkrib7FsKfWsYi46FvLIh9/view?usp=sharing) |
+| Relatos salvajes | 2014 | Damián Szifron | 122 | [link](https://letterboxd.com/film/wild-tales/) | [1](https://drive.google.com/file/d/1cL-T1WxLmi48Lc7UgjQqs5N0GcvVpSdx/view?usp=sharing) |
+| Se acabó la épica | 2014 | Matilde Michanie | 70 | [link](https://letterboxd.com/film/se-acabo-la-epica/) | [1](https://drive.google.com/file/d/1sjPQCgKUQUd3w65jkQkHH8tSOgx_mBXH/view?usp=sharing) |
+| Tierra de Patagones | 2014 | Joaquín Azulay y Julián Azulay | 74 | [link](https://letterboxd.com/film/tierra-de-patagones-six-months-in-patagonia/) | [1](https://drive.google.com/file/d/1JwCB3G4tsoubEEaJ-2OeT0271UUkY6hL/view?usp=sharing) |
+| 20.000 besos | 2013 | Sebastián De Caro | 91 | [link](https://letterboxd.com/film/20000-kisses/) | [1](https://drive.google.com/file/d/1_NLg6PNGmkBmF_-wEVa42D0uXM9dUL4f/view?usp=sharing) |
+| Olvídame | 2013 | Aldo Paparella | 106 | [link](https://letterboxd.com/film/olvidame/) | [1](https://drive.google.com/file/d/1tJThrvA8RoFzMsQxKUiPo-ofPxGzcubh/view?usp=sharing) |
+| Fango | 2012 | José Celestino Campusano | 105 | [link](https://letterboxd.com/film/mud-2014-1/) | [1](https://drive.google.com/file/d/1WEqFEVYjYzaKHWW_VeRkNkoe0mte9j8Q/view?usp=sharing) |
+| Industria Argentina | 2012 | Ricardo Díaz Iacoponi | 100 | [link](https://letterboxd.com/film/industria-argentina/) | [1](https://drive.google.com/file/d/1rw6blZAK2vpI-l-wbaaHG_dlVR8FB0wI/view?usp=sharing) |
+| La cola | 2012 | Enrique Liporace y Ezequiel Inzaghi | 99 | [link](https://letterboxd.com/film/la-cola/) | [1](https://drive.google.com/file/d/1Som2iQhl2BAZJfKoKeeGtF-3SyAVeVPm/view?usp=sharing) |
+| La segunda muerte | 2012 | Santiago Fernández Calvete | 91 | [link](https://letterboxd.com/film/the-second-death-2012/) | [1](https://drive.google.com/file/d/12GSe503b9_DX3UBEkrHgUrdVz6YHc8ii/view?usp=sharing) |
+| El Fausto criollo | 2011 | Fernando Birri | 87 | — | [1](https://drive.google.com/file/d/11YGX4uQuOtaYSj3vTo6dJZl9kyNxBSMx/view?usp=sharing) |
+| El dedo | 2011 | Sergio Teubal | 100 | [link](https://letterboxd.com/film/the-finger/) | [1](https://drive.google.com/file/d/1iAo8DzgVTbG45P53UH9cySukncqEd0g5/view?usp=sharing) |
+| El notificador | 2011 | Blas Eloy Martínez | 76 | [link](https://letterboxd.com/film/el-notificador/) | [1](https://drive.google.com/file/d/1mo6cou7JoFXPx0q0G3IjLP7DyrTzrJ11/view?usp=sharing) |
+| El túnel de los huesos | 2011 | Nacho Garassino | 100 | [link](https://letterboxd.com/film/tunel-de-los-huesos/) | [1](https://drive.google.com/file/d/16pR269H85zQHxU-5jrgvnndyYseHt7B1/view?usp=sharing) |
+| SMO, el batallón olvidado | 2011 | Marcelo Goyeneche | 92 | [link](https://letterboxd.com/film/smo-el-batallon-olvidado/) | [1](https://drive.google.com/file/d/14vEDtvx-16Q_8fKqGQsytseazGx7QeKV/view?usp=sharing) |
+| El pasante | 2010 | Clara Picasso | 65 | [link](https://letterboxd.com/film/the-intern-2010/) | [1](https://drive.google.com/file/d/1ECyTIYK7x7RIIHP90n0S7iUa0JrLI67Z/view?usp=sharing) |
+| Drácula boliviano | 2008 | Elvira Serio | 105 | [link](https://letterboxd.com/film/dracula-boliviano/) | [1](https://drive.google.com/file/d/1bdOgoMg9WRii4nCg2g14Hw1-RBHffIi7/view?usp=sharing) |
+| El jefe, medio siglo después | 2008 | Héctor Olivera y David Viñas | 30 | — | [1](https://drive.google.com/file/d/1gauWrLoY8p6dK8PycOIwbtftmGMsw-CG/view?usp=sharing) |
+| La fuga de Punta Carretas | 2008 | Matías Gueilburt | 71 | [link](https://letterboxd.com/film/the-escape-from-punta-carretas/) | [1](https://drive.google.com/file/d/1j5KqGTTt0DRrVCCiBEltsxxcwXmy41Is/view?usp=drive_link) |
+| Hunabkú | 2007 | Pablo César | 99 | [link](https://letterboxd.com/film/hunabku/) | [1](https://drive.google.com/file/d/1pBGD-UOJVxclcvw9jVIOaLh1bDQcyXoa/view?usp=sharing) |
+| Los últimos días del Che | 2007 | Matías Gueilburt | 103 | [link](https://letterboxd.com/film/che-the-last-days/) | [1](https://drive.google.com/file/d/1HvsXTpPf0vGo7lBNifJfkLFlew_51TYh/view?usp=sharing) |
+| Malvinas: La retirada | 2007 | Matías Gueilburt | 104 | [link](https://letterboxd.com/film/malvinas-la-retirada/) | [1](https://drive.google.com/file/d/1ncyER9FnbtbpeN-_I-XtBqplBcU7cpJN/view?usp=sharing) |
+| Lifting de corazón | 2005 | Eliseo Subiela | 93 | [link](https://letterboxd.com/film/heartlift/) | [1](https://drive.google.com/file/d/1XjU-8eGl2_i61wb9jAlQcX50J3v7ow0N/view?usp=sharing) |
+| Los suicidas | 2005 | Juan Villegas | 85 | [link](https://letterboxd.com/film/los-suicidas/) | [1](https://drive.google.com/file/d/1AStLgSHB6PVilEdJXFpf_U_fDgXXii9Q/view?usp=sharing) |
+| B (corta) | 2004 | David Bisbano | 75 | [link](https://letterboxd.com/film/short-b/) | [1](https://drive.google.com/file/d/1Foge1gzaGRFPqAYQJc0lAY6lGo0cHYVK/view?usp=sharing) |
+| Roma | 2004 | Adolfo Aristarain | 152 | — | [1](https://drive.google.com/file/d/1IwMxYSQbQ0WKQvMcMVPNzAdHWShBrun2/view) |
+| Seres queridos | 2004 | Teresa de Pelegrí y Dominic Harari | 89 | [link](https://letterboxd.com/film/only-human/) | [1](https://drive.google.com/file/d/1z1cjTA6b1KmR168M5mXLyJpJTO3p-VLr/view?usp=drive_link) |
+| Vereda tropical | 2004 | Javier Torre | 105 | — | [1](https://drive.google.com/file/d/1CGXx1Aa_noX0Ua972spqSJD-A5CAcmwr/view?usp=sharing) |
+| Afroargentinos | 2002 | Jorge A. Fortes y Diego H. Ceballos | 75 | — | [1](https://drive.google.com/file/d/1PMPReg-r_yEbdyA0li6msrCRrcFmA7CI/view?usp=sharing) |
+| Barbie también puede eStar triste | 2002 | Albertina Carri | 22 | [link](https://letterboxd.com/film/barbie-can-also-be-sad-2002/) | [1](https://drive.google.com/file/d/1fzofwjQr87_kYiDajO-1BHkzmn8a_6rU/view?usp=sharing) |
+| Cacería | 2002 | Ezio Massa | 90 | [link](https://letterboxd.com/film/caceria/) | [1](https://drive.google.com/file/d/1pzlQ4kz6J6iubdQt_peob6V5LKlXU2Xs/view?usp=sharing) |
+| Botín de guerra | 2000 | David Blaustein | 118 | — | [1](https://drive.google.com/file/d/1p1Xbwips0FNCCYdC_LLl-xUnbmYwn00_/view?usp=sharing) |
+| Esa maldita costilla | 1999 | Juan José Jusid | 90 | [link](https://letterboxd.com/film/the-damned-rib/) | [1](https://drive.google.com/file/d/1v0GHbab92XTN-devludU6CitbeVplCDB/view?usp=sharing) |
+| El verso | 1996 | Santiago Carlos Oves | 95 | [link](https://letterboxd.com/film/el-verso/) | [1](https://drive.google.com/file/d/1G6KWFeMa8uyr8ezXdiWuH0Gv9fLwkaHm/view?usp=sharing) |
+| Patrón | 1995 | Jorge Rocca | 87 | [link](https://letterboxd.com/film/patron-1995/) | [1](https://drive.google.com/file/d/1bw3dzvj8C4s9OmHOOydBYRfWWF-N9VD1/view?usp=sharing) |
+| El lado oscuro del corazón | 1992 | Eliseo Subiela | 127 | [link](https://letterboxd.com/film/the-dark-side-of-the-heart/) | [1](https://drive.google.com/file/d/1fvNYhF8BESmaYcGc7frNc8s0dAiTVNlB/view?usp=sharing) |
+| Tormenta de pasiones | 1992 | Ricardo Suñez | 87 | [link](https://letterboxd.com/film/tormenta-de-pasiones/) | [1](https://drive.google.com/file/d/1zgec1zHJinrBUzpN2WQGmQDf9-Eu6TQg/view?usp=sharing) |
+| Ya no hay hombres | 1991 | Alberto Fischerman | 92 | [link](https://letterboxd.com/film/ya-no-hay-hombres/) | [1](https://drive.google.com/file/d/1Ylnsu3fs5V8fiSWHn0LEPaiWyrjdboa6/view?usp=sharing) |
+| Abierto de 18 a 24 | 1988 | Víctor Dínenzon | 82 | [link](https://letterboxd.com/film/abierto-de-18-a-24/) | [1](https://drive.google.com/file/d/1aRRKVhdK-S36L0NciZWk533femelBCnI/view?usp=sharing) |
+| Un señor muy viejo con unas alas enormes | 1988 | Fernando Birri | 90 | [link](https://letterboxd.com/film/a-very-old-man-with-enormous-wings/) | [1](https://drive.google.com/file/d/1ZDT1ZM2DQozSZH-4ez8NFSpoUMSfhCBW/view?usp=sharing) |
+| El día que reventaron las lámparas de gas | 1987 | Rodrigo Espina | 14 | [link](https://letterboxd.com/film/el-dia-que-reventaron-las-lamparas-de-gas/) | [1](https://drive.google.com/file/d/1ykBZxeX9yV_Q_CalCkvb1hAA4akMoamy/view?usp=sharing) |
+| Gracias por el fuego | 1984 | Sergio Renán | 95 | [link](https://letterboxd.com/film/thanks-for-the-fire/) | [1](https://drive.google.com/file/d/1OjPeYLduqYg7fo3ddzCuHiB6L8s7tdbd/view?usp=sharing) |
+| El hombre de arena | 1983 | Mario Cañazares | 90 | [link](https://letterboxd.com/film/un-hombre-de-arena/) | [1](https://drive.google.com/file/d/1YybGoclO5i2UVpQUrUaJ8NEizWokwjih/view?usp=sharing) |
+| Los totos | 1981 | Marcelo Céspedes | 21 | — | [1](https://drive.google.com/file/d/1FQi1HU6GC_MfkjgSAiuPCAdfbo6i8YzO/view?usp=sharing) |
+| El rey de los exhortos | 1979 | Hugo Sofovich | 91 | [link](https://letterboxd.com/film/el-rey-de-los-exhortos/) | [1](https://drive.google.com/file/d/1-mlXmp9NUKKXQ_DhPNiQKoDjKHtM5ZxF/view?usp=sharing) |
+| El fantástico mundo de la María Montiel | 1978 | Jorge Zuhair Jury | 85 | [link](https://letterboxd.com/film/el-fantastico-mundo-de-la-maria-montiel/) | [1](https://drive.google.com/file/d/1bnOTOe7KZ_dN9u93LxMn74E5NOUdj3Ku/view?usp=sharing) |
+| Las locas | 1977 | Enrique Carreras | 95 | [link](https://letterboxd.com/film/las-locas/) | [1](https://drive.google.com/file/d/12OWfcNKXi8_7vd0lts6mllp4rQrSp8fV/view?usp=sharing) |
+| Cochengo Miranda | 1975 | Jorge Prelorán | 90 | [link](https://letterboxd.com/film/cochengo-miranda/) | [1](https://drive.google.com/file/d/1g4xefhIUPPwru7aV1PcmvlHWrWfdgbTH/view?usp=sharing) |
+| Difunta Correa | 1975 | Hugo Reynaldo Mattar | 86 | [link](https://letterboxd.com/film/difunta-correa/) | [1](https://drive.google.com/file/d/15JuBfRcuq7dTd7a2UubBkdcGcbg3ZhFD/view?usp=sharing) |
+| The Desert People | 1974 | David Lamelas | 50 | [link](https://letterboxd.com/film/the-desert-people-1974/) | [1](https://drive.google.com/file/d/1jcJRshFRtWqo3jhOYzGPwdzeUXgptFEd/view?usp=sharing) |
+| Al grito de este pueblo | 1972 | Humberto Ríos | 65 | [link](https://letterboxd.com/film/al-grito-de-este-pueblo/) | [1](https://drive.google.com/file/d/1BemoEuaaaXpXpBi96E7TdvtJ0GDLLM6M/view?usp=sharing) |
+| La bastarda (Basuras humanas) | 1972 | Emilio Gómez Muriel | 85 | [link](https://letterboxd.com/film/basuras-humanas/) | [1](https://drive.google.com/file/d/1w531DOSKRmmYS662J1qPxF_BtWuTqVQA/view?usp=sharing) |
+| Crónica de una señora | 1971 | Raúl de la Torre | 100 | [link](https://letterboxd.com/film/cronica-de-una-senora/) | [1](https://drive.google.com/file/d/1_mI_EyAM-6JlW5oPbwJtFrwW8Iiqh3Xa/view?usp=sharing) |
+| El derecho a la felicidad | 1968 | Carlos Rinaldi | 105 | [link](https://letterboxd.com/film/el-derecho-a-la-felicidad/) | [1](https://drive.google.com/file/d/1aKpb5Y2zUMLjFtJZROMOBffIDM5Iojar/view?usp=sharing) |
+| Amor en el aire | 1967 | Luis César Amadori | 105 | — | [1](https://drive.google.com/file/d/1dPzRkmxOCTBNiJ7gIfNwDQZOYl24ghJ9/view?usp=sharing) |
+| Las aventuras de Hijitus | 1967 | Manuel García Ferré |  | [link](https://letterboxd.com/film/the-adventures-of-hijitus/) | [1](https://drive.google.com/drive/folders/1vf7y7pdnoE_S1PsEi2xTEz-xbM61UFsZ) |
+| Del brazo con la muerte | 1966 | Carlos Lao | 86 | [link](https://letterboxd.com/film/del-brazo-con-la-muerte/) | [1](https://drive.google.com/file/d/1-Fl3jqnHTb9YrhktPPC0WqCzwb0-YcAa/view?usp=sharing) |
+| Un tejedor de Tilcara | 1966 | Jorge Prelorán | 17 | — | [1](https://drive.google.com/file/d/1Gl4L2TQEHf-OaYjrFwbPIkA32emzCxwK/view?usp=sharing) |
+| Nacidos para cantar | 1965 | Emilio Gómez Muriel | 97 | [link](https://letterboxd.com/film/nacidos-para-cantar/) | [1](https://drive.google.com/file/d/1lpbS-ky1YcmzHlIR5NNvlmKD-XdUUfTo/view?usp=sharing) |
+| Acosada | 1964 | Alberto Du Bois | 70 | [link](https://letterboxd.com/film/harassed-1964/) | [1](https://drive.google.com/file/d/1C-9puDu7TIWPcUcwrjzKyr2ywxcLRa1N/view?usp=sharing) |
+| Canuto Cañete, conscripto del siete | 1963 | Leo Fleider y Julio Saraceni | 83 | [link](https://letterboxd.com/film/canuto-canete-conscripto-del-7/) | [1](https://drive.google.com/file/d/1--F9MKfYgqefH-VYNAi0MqlbFM5zEhRn/view?usp=sharing) |
+| El turista | 1963 | Enrique Cahen Salaberry | 80 | [link](https://letterboxd.com/film/el-turista-1963/) | [1](https://drive.google.com/file/d/1XCBhvxGNZkjxvkUB2VlQHF6xGf4tXSCJ/view?usp=sharing) |
+| El último montonero | 1963 | Catrano Catrani | 70 | [link](https://letterboxd.com/film/el-ultimo-montonero/) | [1](https://drive.google.com/file/d/1aeGM5W0CCUvKawz9wYriv-h0BAgjQVus/view?usp=sharing) |
+| La maestra enamorada | 1961 | Julio Saraceni | 100 | [link](https://letterboxd.com/film/la-maestra-enamorada/) | [1](https://drive.google.com/file/d/1nCKwoCDb9WBYcoyn953YfflNzMcWfCYo/view?usp=sharing) |
+| Sin memoria | 1961 | Ricardo Alventosa | 12 | [link](https://letterboxd.com/film/sin-memoria-1962//) | [1](https://drive.google.com/file/d/1IXarrF_2m2xilsRplWIZuJ7f0349V6wB/view?usp=sharing) |
+| Buenos días, Buenos Aires | 1959 | Fernando Birri | 20 | — | [1](https://drive.google.com/file/d/111ycA2KLHsb8TesmuS8KV33y0th6jfBV/view?usp=sharing) |
+| Campo arado | 1959 | Leo Fleider | 105 | [link](https://letterboxd.com/film/plowed-field/) | [1](https://drive.google.com/file/d/1T0l5rYn6-ISXuPGqbnCws8SkmFZGH6pf/view?usp=sharing) |
+| El jefe | 1958 | Fernando Ayala | 90 | [link](https://letterboxd.com/film/the-boss-1958//) | [1](https://drive.google.com/file/d/1CTAJORllndfVncXOOinPJAkiCjeC3jts/view?usp=sharing) |
+| Continente blanco (Operación Antártida) | 1957 | Bernard Roland | 95 | [link](https://letterboxd.com/film/operacion-antartida/) | [1](https://drive.google.com/file/d/1ZY02pBPQ_2zzZEGc5768LF3ZpnLTMcU6/view?usp=sharing) |
+| La casa del ángel | 1957 | Leopoldo Torre Nilsson | 76 | [link](https://letterboxd.com/film/the-house-of-the-angel/) | [1](https://drive.google.com/file/d/1gAwyppEnJeO0QFfY4RODAYutEwfIAXC6/view) |
+| Árboles de Buenos Aires | 1957 | Leopoldo Torre Nilsson | 10 | [link](https://letterboxd.com/film/the-trees-of-buenos-aires/) | [1](https://drive.google.com/file/d/1sBE6_MGVLwWyWSlZDGml5sf9oTrGy8m_/view?usp=sharing) |
+| Cubitos de hielo | 1956 | Juan Sires | 79 | [link](https://letterboxd.com/film/cubitos-de-hielo/) | [1](https://drive.google.com/file/d/1AR6hjyKoMPa544e7oTgc1URYm0-opOIA/view?usp=sharing) |
+| Después del silencio | 1956 | Lucas Demare | 95 | [link](https://letterboxd.com/film/despues-del-silencio/) | [1](https://drive.google.com/file/d/16QU3rJad8GSBGwX7-DEH5evyVAQB3JVU/view?usp=sharing) |
+| Los maridos de mamá | 1956 | Edgardo Togni | 85 | [link](https://letterboxd.com/film/los-maridos-de-mama/) | [1](https://drive.google.com/file/d/1PCuPhPCUOsZHeHAUX_TzmfYsDEUm7T0i/view?usp=sharing) |
+| Canario rojo | 1955 | Julio Porter | 96 | [link](https://letterboxd.com/film/red-canary/) | [1](https://drive.google.com/file/d/1sOvxLpoa8xwQM54YYh9H7Z-KHlYb3CbV/view?usp=sharing) |
+| El tren expreso | 1955 | León Klimovsky | 92 | [link](https://letterboxd.com/film/el-tren-expreso/) | [1](https://drive.google.com/file/d/1JbD21_SFNFXFz0qna9U00yP47Qe3_gIK/view?usp=sharing) |
+| Canción de la nieve | 1954 | Guzzi Lantschner y Gustav Lantschner | 80 | [link](https://letterboxd.com/film/snow-song/) | [1](https://drive.google.com/file/d/18DYbFPF-6odfzn0zwQ_M1qAMpnQmQxZq/view?usp=sharing) |
+| Dringue, Castrito y la lámpara de Aladino | 1954 | Luis José Moglia Barth | 93 | [link](https://letterboxd.com/film/dringue-castrito-y-la-lampara-de-aladino/) | [1](https://drive.google.com/file/d/1LX9IAlycu9nvRXMKqk3ANZqeEKp2CaCh/view?usp=sharing) |
+| El abuelo (Tormenta de odios) | 1954 | Román Viñoly Barreto | 94 | [link](https://letterboxd.com/film/el-abuelo-1954/) | [1](https://drive.google.com/file/d/1rXHlemMNKPPCz21Bd5pxm0SS2QBYgOjs/view?usp=sharing) |
+| Siete gritos en el mar | 1954 | Enrique Carreras | 70 | [link](https://letterboxd.com/film/siete-gritos-en-el-mar/) | [1](https://drive.google.com/file/d/1paeqoUnO7dcWqof4AJ9EqqbOvuNu2GF9/view?usp=sharing) |
+| Dock Sud | 1953 | Tulio Demicheli | 93 | [link](https://letterboxd.com/film/dock-sud/) | [1](https://drive.google.com/file/d/1Cqmww9-MkRmbAeagBbaHPHcqn1Zg4EE1/view?usp=sharing) |
+| El ídolo | 1952 | Pierre Chenal | 72 | [link](https://letterboxd.com/film/the-idol-1952/) | [1](https://drive.google.com/file/d/1OBooOqtAEPyiDP7jK9k4PSSdc7RUI9AA/view?usp=sharing) |
+| Marido de ocasión | 1952 | Adelqui Millar | 90 | [link](https://letterboxd.com/film/marido-de-ocasion/) | [1](https://drive.google.com/file/d/1wl_k8udSBRnN3Xbl3Had6CW4grwPvp_M/view?usp=sharing) |
+| Camino al crimen | 1951 | Don Napy | 83 | [link](https://letterboxd.com/film/road-to-crime-1951/) | [1](https://drive.google.com/file/d/1gGwUJxzGb7iZkN2cAlf0iZ4zo27XO8ib/view?usp=sharing) |
+| Martín pescador | 1951 | Antonio Ber Ciani | 75 | [link](https://letterboxd.com/film/martin-pescador/) | [1](https://drive.google.com/file/d/1Yv_LgMOT4LnhjKmFy-ezDVDwFgR5y7GG/view?usp=sharing) |
+| Captura recomendada | 1950 | Don Napy | 90 | [link](https://letterboxd.com/film/recommended-capture/) | [1](https://drive.google.com/file/d/1NbAAca5ykCAHIE8jbnm3lkrWmWYIW9ux/view?usp=sharing) |
+| Sacachispas | 1950 | Jerry Gómez | 87 | [link](https://letterboxd.com/film/sacachispas/) | [1](https://drive.google.com/file/d/1pa2ePsfisObKRGvt1WN57vj9FRqZQbvu/view?usp=sharing) |
+| Juan Moreira | 1948 | Luis Moglia Barth | 86 | — | [1](https://drive.google.com/file/d/1B1EdBIExClTXnsoGbA-oD489WcRmSBTv/view?usp=sharing) |
+| La gran tentación | 1948 | Ernesto Arancibia | 97 | [link](https://letterboxd.com/film/la-gran-tentacion/) | [1](https://drive.google.com/file/d/1IDt4hcvEMZIvg2vKRMvPibOl8433bNqX/view?usp=sharing) |
+| La hostería del caballito blanco | 1948 | Benito Perojo | 81 | [link](https://letterboxd.com/film/la-hosteria-del-caballito-blanco/) | [1](https://drive.google.com/file/d/1rVcP5cHb0hmdLBbcbxMPbLp3k34W-3Rl/view?usp=sharing) |
+| Los hijos del otro | 1947 | Catrano Catrani | 81 | [link](https://letterboxd.com/film/los-hijos-del-otro/) | [1](https://drive.google.com/file/d/1UP842J-Ahdcam6-GQALf3h-t5kI4p6zI/view?usp=sharing) |
+| Inspiración | 1946 | Jorge Jantus | 91 | [link](https://letterboxd.com/film/inspiracion-1946/) | [1](https://drive.google.com/file/d/1ZrsimZ-bkcgiiCyFK7hoiauhSwG_ToZE/view?usp=sharing) |
+| Villa Rica del Espíritu Santo | 1945 | Benito Perojo | 93 | [link](https://letterboxd.com/film/villa-rica-del-espiritu-santo/) | [1](https://drive.google.com/file/d/1RqAHeVidRofqZS6Ye3H5r9XcvCcAnql7/view?usp=sharing) |
+| La calle Corrientes | 1943 | Manuel Romero | 90 | [link](https://letterboxd.com/film/la-calle-corrientes/) | [1](https://drive.google.com/file/d/1nao8xgwUnh7bhxZHf42DuYQsp6RSTkn3/view?usp=sharing) |
+| Pasión imposible | 1943 | Luis Bayón Herrera | 93 | [link](https://letterboxd.com/film/pasion-imposible/) | [1](https://drive.google.com/file/d/1s6FBEmNojbLeullX8hps4t2OYthqR9xi/view?usp=sharing) |
+| De México llegó el amor | 1940 | Richard Harlan | 85 | [link](https://letterboxd.com/film/de-mexico-llego-el-amor/) | [1](https://drive.google.com/file/d/1WYdoPYfxRZhhunO5XjBahkbaHJuZNVRf/view?usp=sharing) |
+| El loco Serenata | 1939 | Luis Saslavsky | 92 | [link](https://letterboxd.com/film/el-loco-serenata/) | [1](https://drive.google.com/file/d/1R8GzuLY-3x4eV0UfTfXb4wm07mmz5Zgz/view?usp=sharing) |
+| El tango en Broadway | 1934 | Louis J. Gasnier | 85 | [link](https://letterboxd.com/film/el-tango-en-broadway/) | [1](https://drive.google.com/file/d/1aMnu58DkSG67WXIk4ME7N_9qW0qBugXT/view?usp=sharing) |
+| Trailers de Isabel Sarli en Filmoteca | — | Armando Bó | 20 | — | [1](https://drive.google.com/file/d/1d0WvVv3EYnjT-Cr7LsIqC_NSBw1dmXvM/view?usp=sharing) |
+| Trailers de Sandro en Filmoteca | — |  | 19 | — | [1](https://drive.google.com/file/d/1lD3_1ksf43nBXXqEMbTOUizJPVGZs6hC/view?usp=sharing) |
 
 ---
 
