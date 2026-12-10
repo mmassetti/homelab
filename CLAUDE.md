@@ -146,7 +146,7 @@ the host (needs `claude` + docker CLI), supervised by cron (`@reboot` + `*/5` `r
 a valid Cloudflare Access JWT. Shows: headline + "Para mirar" (rule-based alerts), NAS/mini PC/library/network,
 NAS expansion steps (`config.json` → `nas_plan`, **update by hand**), downloads/now playing, added this week,
 upcoming, weekly news digest, Claude plan usage (`claude -p /usage`, answered locally, costs nothing), own panels, TODO, quick links. **"Preguntale a Claude"** (⌘K or "Preguntar" on any
-alert) streams a headless `claude -p` answer, **read-only**: only Read/Grep/Glob + `bin/hl` (GET-only inspector).
+alert) streams a headless `claude -p` answer (conversations saved in `data/conversations.json`, reopen/continue/delete from "Historial"), **read-only**: only Read/Grep/Glob + `bin/hl` (GET-only inspector).
 Phase 3 (actions with confirmation) pending — see `TODO.md`. Details in the project README.
 
 ## Project Containers (separate compose files)
