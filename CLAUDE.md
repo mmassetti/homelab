@@ -145,7 +145,7 @@ the host (needs `claude` + docker CLI), supervised by cron (`@reboot` + `*/5` `r
 127.0.0.1 and the docker_homelab gateway 172.19.0.1:8099 (not the LAN); requests from outside 127.0.0.1 must carry
 a valid Cloudflare Access JWT. Shows: headline + "Para mirar" (rule-based alerts), NAS/mini PC/library/network,
 NAS expansion steps (`config.json` → `nas_plan`, **update by hand**), downloads/now playing, added this week,
-upcoming, weekly news digest, own panels, TODO, quick links. **"Preguntale a Claude"** (⌘K or "Preguntar" on any
+upcoming, weekly news digest, Claude plan usage (`claude -p /usage`, answered locally, costs nothing), own panels, TODO, quick links. **"Preguntale a Claude"** (⌘K or "Preguntar" on any
 alert) streams a headless `claude -p` answer, **read-only**: only Read/Grep/Glob + `bin/hl` (GET-only inspector).
 Phase 3 (actions with confirmation) pending — see `TODO.md`. Details in the project README.
 
