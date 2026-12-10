@@ -13,12 +13,12 @@
 - Runs 24/7, ~30-50W, headless, 2x 2.5GbE (using enp1s0)
 
 ### NAS — Synology DS423
-- **IP**: 192.168.1.119 | **OS**: DSM 7.3.2 Update 6 | 4-bay, currently 1x WD Red Pro 14TB
+- **IP**: 192.168.1.119 | **OS**: DSM 7.3.2 Update 6 | 4-bay, **all bays full** (2026-12-10): bays 1–2 = 2x 14TB (WD Red Pro) SHR mirror, bays 3–4 = 2x 16TB installed 2026-12-10, pending SMART + SHR-1 expansion to ~40 TiB (see `TODO.md`)
 - **SMB Mount**: `//192.168.1.119/Media` → `/mnt/nas` via SMB/CIFS (fstab, `_netdev`) — media
 - **NFS Mount**: `192.168.1.119:/volume1/Media` → `/mnt/nas-nfs` (fstab, `_netdev`) — OpenCloud data
 - **Loop Mount**: `/mnt/nas-nfs/opencloud-data/opencloud.img` → `/mnt/opencloud` (ext4, loop) — OpenCloud container volume
-- **No redundancy yet** — 2nd drive planned June 2026
-- SHR pool, Btrfs filesystem
+- Redundancy since 2026-07 (2nd drive = mirror). SHR pool, Btrfs filesystem. No snapshots/Hyper Backup yet (`TODO.md`)
+- **Boot-order gotcha**: if the mini PC boots while the NAS is off, `mnt-nas.mount` stays failed and Docker won't start (Requires `mnt-opencloud.mount`). Fix from a real SSH terminal: `sudo systemctl restart mnt-nas.mount` (+ `start mnt-opencloud.mount docker`)
 
 ## Network
 - **Subnet**: 192.168.1.0/24 | **Gateway**: 192.168.1.1 (TP-Link Archer AX55, WiFi 6)
@@ -128,6 +128,14 @@ Host crontab (`0 19 * * 5` UTC = 4:00 PM ART, Fridays) runs `~/homelab/scripts/w
 
 ## Pelis y series para bajar — suggestions (added 2026-10-27)
 Host crontab runs `~/homelab/scripts/pelis-propuestas.py` daily at 6:00 PM ART (`0 21 * * *` UTC) to queue suggestions, and with `--send` on Mon/Thu. It sends the admin only movie lists ("Para bajar ya", "Se viene") and series lists ("Series nuevas", "Nuevas temporadas de lo que ya tenés") built from critic review RSS feeds (Micropsia, Slant, THR, IndieWire). Titles are resolved via Radarr/Sonarr lookup, filtered to IMDb ≥ 6.5 (horror exempt), and never repeated (state in `~/.local/state/pelis-propuestas/`). Each item has a "Pedir" button handled by `scripts/pelis-bot.py` (long-polls `@masa_server_bot`, creates Jellyseerr requests, cron-supervised every 5 min via `flock`; must be the bot's only `getUpdates` consumer). Test with `DRY_RUN=1 ... --send`. Full detail in `services/services.md` § Pelis y series para bajar.
+
+## Novedades del homelab — weekly AI research digest (added 2026-12-10)
+Host crontab (`30 19 * * 5` UTC = 4:30 PM ART Fridays, right after Viernes de Novedades) runs
+`~/homelab/scripts/homelab-news.sh`: headless `claude -p` (tools: WebSearch, WebFetch, Read) with
+`scripts/homelab-news-prompt.md` researches the last 7 days (r/selfhosted, r/homelab, selfh.st, HN, GitHub; AI at
+home; alerts for this stack), reads this file to filter by relevance, returns JSON; the script sends 5–7 items to the
+**admin chat only** via `@masa_server_bot`. Already-sent links in `~/.local/state/homelab-news/sent-links.txt` are not
+repeated. Test with `DRY_RUN=1` (researches + prints, sends nothing). Uses Matias's Claude subscription.
 
 ## Project Containers (separate compose files)
 | Project | Port | Compose | Running 2026-08-11? |

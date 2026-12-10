@@ -2780,3 +2780,14 @@ failing with "matiasmassetti.com doesn't appear to be served by Netlify" because
 `POST /api/v1/sites/{id}/ssl/renew`. Also switched the apex from the flattened CNAME to Netlify's documented
 `A 75.2.60.5` (DNS-only) before renewing. New cert CN=matiasmassetti.com (+www), valid to 2027-03-10, verified on
 both Netlify IPs; subdomain audit: 0 errors, 0 warnings.
+
+## 2026-12-10 — Weekly "Novedades del homelab" digest via headless Claude Code
+
+Matias asked for a weekly Telegram summary of what people are doing in homelab / self-hosted / AI-at-home, like the
+movies "Viernes de Novedades". Chose headless `claude -p` (WebSearch/WebFetch/Read only, 30 min timeout) over a
+scraper: the value is in filtering by relevance to *this* stack, which it gets by reading `CLAUDE.md`. Matias picked:
+Fridays right after the movies digest (19:30 UTC), all four topics (new self-hosted apps, AI at home, setups/tricks,
+alerts for his stack), short format (5–7 items). Admin chat only, not broadcast. Dry run was good (Last.fm API now
+Pro-only, which affects Navidrome's artist metadata; Synology SA-26:21; Qwen4-35B-A3B fits the 780M) but claimed the
+Postgres DBs had no backup — wrong, `backup-postgres.sh` runs daily — so the prompt now forbids claiming a gap
+without checking CLAUDE.md/TODO.md/scripts.
