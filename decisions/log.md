@@ -2678,3 +2678,17 @@ Btrfs still reclaiming.
 compared size, not hashes.
 **Pending**: `opencloud.img` holds 316GB on disk for 247GB used inside. `sudo fstrim -v /mnt/opencloud`
 could return up to ~69GB, but it may not work over the NFS 4.1 mount; not tried yet.
+
+## 2026-12-10 — Homepage: fix "API error" on Navidrome and Pi-hole widgets
+
+**Problem**: the Navidrome and Pi-hole tiles on home.matiasmassetti.com showed "API Error" although the services worked when clicked.
+
+**Cause**: config format, not credentials (both verified valid).
+- Navidrome widget expects Subsonic token auth fields `user` / `token` / `salt`; config had `username` / `password`, which the widget ignores.
+- Pi-hole is on v6 (Core 6.4.3), but the widget had no `version: 6`, so Homepage spoke the old v5 API.
+
+**Fix** (`/opt/docker/configs/homepage/services.yaml`, backup `services.yaml.bak-2026-12-10`):
+- Navidrome: replaced with `user: homepage`, `token: md5(password + salt)`, `salt` (same low-privilege `homepage` user). If that user's password changes, regenerate token+salt.
+- Pi-hole: added `version: 6` (existing `key` works as the v6 password).
+
+Verified both through Homepage's `/api/services/proxy` endpoint. No container restart needed (config hot-reloads).
