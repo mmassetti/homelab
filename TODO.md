@@ -453,17 +453,15 @@ as they come up.
       (`~/Code/centro-control`). Next: let Claude propose an action (restart container, retry/remove a queue item,
       request a movie) and run it only after a "Hacerlo" button click. Also: qBittorrent API in `hl` (needs WebUI
       creds), keep `config.json` → `nas_plan` updated as the expansion progresses, maybe retire Homepage.
-- [ ] **Centro de control — voice ideas (asked 2026-12-10, one at a time)**:
-      1. **Talk to it from the wall display** — IN PROGRESS 2026-12-10: LAN-only `pantalla.matiasmassetti.com` (Unbound
-         local-data → 192.168.1.239; LE cert via certbot venv `~/.local/share/certbot-venv`, DNS-01 Cloudflare, renew cron
-         Mon 05:17) so the mic works (needs HTTPS); 4-digit PIN chosen by Matias, viewable/changeable from
-         control.matiasmassetti.com. Mic button → STT → Claude (spoken-style answer) → voice.
-      2. **ElevenLabs voice** instead of the browser's generic TTS — Matias pays for ElevenLabs and plans to keep it.
-         Server-side TTS (API key in `~/.config/secrets/`, Matias puts it there himself; cache audio per phrase).
-      3. **Wake word "Che Claudio"** (his choice) for hands-free — later; browser can't do it well, needs e.g.
-         openWakeWord on the device or Fully Kiosk.
-      4. **Answer things outside the server** (weather, today's football matches, anything) — enable WebSearch/WebFetch
-         for voice/chat; reuse Morning Brief sources (weather, promiedos) for fast answers.
+- [ ] **Centro de control — voice: test on the real tablet + plan B** (built the night of 2026-12-10, see
+      `~/Code/centro-control/NOCHE-2026-12-10.md`). Done: pantalla https :8443 + PIN, 🎤, ☀️ briefing, "Che Claudio"
+      (browser continuous STT), ElevenLabs (Agustín), WebSearch/WebFetch. Pending:
+      1. Test mic + "Che Claudio" on the actual Galaxy Tab (Chrome). If Fully Kiosk/WebView lacks SpeechRecognition →
+         plan B: record audio in the page (MediaRecorder) → local Whisper (faster-whisper on the mini PC) → same flow.
+      2. If always-listening in the browser is flaky/battery-hungry → on-device wake word (openWakeWord / Porcupine
+         "Che Claudio" custom keyword) and only then start the recording.
+      3. Portrait layout: the voice bar sits over the bottom strip — polish when the tablet arrives.
+      4. Announcements with ElevenLabs only work on the https display (needs PIN); http :8100 keeps the browser voice.
 - [ ] **Update the personal landing matiasmassetti.com** (asked 2026-12-10) — it's very outdated (Netlify site
       `matiasmassetti`, HTTPS fixed 2026-12-10). Most of Matias's current projects are listed on
       **alloy.com.ar**, a site he runs with friends to take on small projects (not started yet; most projects

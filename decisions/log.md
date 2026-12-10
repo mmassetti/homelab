@@ -2818,3 +2818,16 @@ Tailscale IP) that serves *only* a read-only TV page and `GET /api/state` — th
 titles), nobody can act. Alternatives rejected: longer Access sessions (still expire), service tokens (browsers
 can't send them). Hardware recommendation given: Android tablet + Fully Kiosk Browser (buy on the Feb 2027 US trip);
 Echo Show/Nest Hub can't reliably show custom pages; e-ink (TRMNL) has no sound and slow refresh.
+
+## 2026-12-10 — Centro de control: voice + "todopoderoso" (autonomous night run)
+Built unattended while Matias slept, from a plan he approved (`~/Code/centro-control/PLAN-noche-2026-12-10.md`; log of
+what happened in `NOCHE-2026-12-10.md`). **Pantalla HTTPS** on a third listener (192.168.1.239:8443 only, not Tailscale,
+not the tunnel) because browsers only give the mic to secure origins; name resolved only by Unbound local-data, real LE
+cert via DNS-01 so no warnings on the tablet. **PIN** (his choice) instead of Access because a wall device can't redo
+Access every 7 days; brute force limited (5 tries → 10 min). **Claude stays read-only** (no Write/Edit, `hl` is
+GET-only); only WebSearch/WebFetch were added so it can answer "outside" questions. **Voice/briefing use Sonnet with a
+pre-built context** (server state + weather + dollar + matches + agenda + timeline) so common questions answer in
+~6–9 s without tool calls. **ElevenLabs voice "Agustín" (Argentine, flash v2.5)** chosen by description since nobody could
+listen at night; samples of 4 voices left in `data/tts/muestras/`, switchable from control. **"Che Claudio"** done with
+browser continuous recognition as a first attempt (audio goes to Google, may not work in WebViews); on-device wake word
+is plan B in TODO.
