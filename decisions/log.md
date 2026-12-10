@@ -2791,3 +2791,20 @@ alerts for his stack), short format (5–7 items). Admin chat only, not broadcas
 Pro-only, which affects Navidrome's artist metadata; Synology SA-26:21; Qwen4-35B-A3B fits the 780M) but claimed the
 Postgres DBs had no backup — wrong, `backup-postgres.sh` runs daily — so the prompt now forbids claiming a gap
 without checking CLAUDE.md/TODO.md/scripts.
+
+## 2026-12-10 — Centro de control: custom dashboard + read-only Claude chat
+
+Matias found Homepage basic and never opened it; he'd use a dashboard that is "more PRO" and useful for other
+things. Decided against swapping to another community dashboard (Glance/Homarr are still icon grids) and built a
+custom one focused on *what's happening and what needs attention*, reusing community tools as data sources
+(arr APIs, Uptime Kuma, Pi-hole, Jellyfin) rather than reimplementing integrations. Mockup approved first
+("me encantó, lo abriría todos los días"); Pi-hole shown as working/not rather than query counts per his feedback.
+
+Key choices:
+- **Host process, not a container** — it needs the `claude` CLI (with Matias's login) and the docker CLI. Bound to
+  127.0.0.1 + docker_homelab gateway only; cloudflared reaches it at 172.19.0.1:8099. Access app created *before*
+  ingress/DNS, and the server also verifies the Access JWT (other containers on the bridge get 403).
+- **Chat = headless `claude -p`, read-only.** Allowed tools: Read/Grep/Glob + `bin/hl`, a GET-only inspector that
+  injects API keys itself. No MCP, no web, no edit; deny rules on secrets dirs. One question at a time, 5-min cap.
+  First real answers (22–29 s) correctly diagnosed 5 stuck Lidarr imports. Actions-with-confirmation is phase 3.
+- Supervised by cron + flock (no sudo available for a systemd unit from this session; same pattern as pelis-bot).

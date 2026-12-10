@@ -449,6 +449,10 @@ as they come up.
       one-time prompts interactively), drive from claude.ai/code or the Claude app. Docs:
       code.claude.com/docs/en/desktop.md, code.claude.com/docs/en/remote-control.md
 
+- [ ] **Centro de control — phase 3: actions with confirmation** (2026-12-10). Chat is read-only today
+      (`~/Code/centro-control`). Next: let Claude propose an action (restart container, retry/remove a queue item,
+      request a movie) and run it only after a "Hacerlo" button click. Also: qBittorrent API in `hl` (needs WebUI
+      creds), keep `config.json` → `nas_plan` updated as the expansion progresses, maybe retire Homepage.
 - [ ] **Update the personal landing matiasmassetti.com** (asked 2026-12-10) — it's very outdated (Netlify site
       `matiasmassetti`, HTTPS fixed 2026-12-10). Most of Matias's current projects are listed on
       **alloy.com.ar**, a site he runs with friends to take on small projects (not started yet; most projects

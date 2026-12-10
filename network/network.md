@@ -100,6 +100,7 @@ Pulled from the tunnel's live ingress config via the Cloudflare API on 2026-08-1
 | cen-api.matiasmassetti.com | cen-dashboard | 192.168.1.239:3003 |
 | vuelos.matiasmassetti.com | Europe flight monitor | 192.168.1.239:8790 (added 2026-12-01, behind Cloudflare Access) |
 | almacenamiento.matiasmassetti.com | Storage dashboard (duplicates / no-backup) | 192.168.1.239:8097 (added 2026-12-10, behind Cloudflare Access) |
+| control.matiasmassetti.com | Centro de control (main dashboard + read-only Claude chat) | 172.19.0.1:8099 host process (added 2026-12-10, behind Cloudflare Access + JWT check) |
 | subdominios.matiasmassetti.com | Subdomain audit page (auto-generated list of all hostnames) | 192.168.1.239:8098 (added 2026-12-10, behind Cloudflare Access) |
 | ricota-api.matiasmassetti.com | Ricota DB (Caddy) | `ricota-caddy:80` (container hostname, same `docker_homelab` network as cloudflared) |
 

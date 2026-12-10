@@ -102,6 +102,7 @@ Account ID: `7dfee4d2de02fa195e6b9674de205fa6` · Tunnel ID: `7ddc3a66-cfbf-46b9
 | cen-api.matiasmassetti.com | 192.168.1.239:3003 (cen-dashboard) |
 | vuelos.matiasmassetti.com | 192.168.1.239:8790 (Europe flight monitor, `~/europe-flight-monitor`, behind Access, 2026-12-01) |
 | almacenamiento.matiasmassetti.com | 192.168.1.239:8097 (storage-dashboard, `~/Code/storage-inventory`, behind Access, 2026-12-10) |
+| control.matiasmassetti.com | `172.19.0.1:8099` (docker_homelab gateway → host process; **Centro de control**, `~/Code/centro-control`, behind Access + JWT check, 2026-12-10) — the main dashboard now |
 | subdominios.matiasmassetti.com | 192.168.1.239:8098 (subdomain-audit, `~/Code/subdomain-audit`, behind Access, 2026-12-10) — **live list of every subdomain, auto-generated nightly from the Cloudflare API**; prefer it over this hand-kept table |
 | ricota-api.matiasmassetti.com | `ricota-caddy:80` (container hostname — cloudflared and ricota-caddy share `docker_homelab`). Cloudflare Access policy is **bypass** (public) on purpose — the public frontend tourricotero.vercel.app calls it from browsers (2026-10-20) |
 | coleccion.matiasmassetti.com | 192.168.1.239:3004 (media-tracker-app, added 2026-08-15) |
@@ -136,6 +137,17 @@ Host crontab (`30 19 * * 5` UTC = 4:30 PM ART Fridays, right after Viernes de No
 home; alerts for this stack), reads this file to filter by relevance, returns JSON; the script sends 5–7 items to the
 **admin chat only** via `@masa_server_bot`. Already-sent links in `~/.local/state/homelab-news/sent-links.txt` are not
 repeated. Test with `DRY_RUN=1` (researches + prints, sends nothing). Uses Matias's Claude subscription.
+
+## Centro de control — main dashboard (added 2026-12-10)
+`https://control.matiasmassetti.com` — custom dashboard that Matias actually uses (Homepage felt basic/unused;
+Homepage still runs at home.matiasmassetti.com). **Not a container**: `~/Code/centro-control/server.py` runs on
+the host (needs `claude` + docker CLI), supervised by cron (`@reboot` + `*/5` `run.sh` with flock), bound only to
+127.0.0.1 and the docker_homelab gateway 172.19.0.1:8099 (not the LAN); requests from outside 127.0.0.1 must carry
+a valid Cloudflare Access JWT. Shows: headline + "Para mirar" (rule-based alerts), NAS/mini PC/library/network,
+NAS expansion steps (`config.json` → `nas_plan`, **update by hand**), downloads/now playing, added this week,
+upcoming, weekly news digest, own panels, TODO, quick links. **"Preguntale a Claude"** (⌘K or "Preguntar" on any
+alert) streams a headless `claude -p` answer, **read-only**: only Read/Grep/Glob + `bin/hl` (GET-only inspector).
+Phase 3 (actions with confirmation) pending — see `TODO.md`. Details in the project README.
 
 ## Project Containers (separate compose files)
 | Project | Port | Compose | Running 2026-08-11? |
