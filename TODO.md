@@ -449,6 +449,12 @@ as they come up.
       one-time prompts interactively), drive from claude.ai/code or the Claude app. Docs:
       code.claude.com/docs/en/desktop.md, code.claude.com/docs/en/remote-control.md
 
+- [ ] **Update the personal landing matiasmassetti.com** (asked 2026-12-10) — it's very outdated (Netlify site
+      `matiasmassetti`, HTTPS fixed 2026-12-10). Most of Matias's current projects are listed on
+      **alloy.com.ar**, a site he runs with friends to take on small projects (not started yet; most projects
+      there are his). Undecided how the two should relate (link to alloy, mirror projects, or redesign) —
+      decide with Matias before building.
+
 ## Done (kept for context, remove once stale)
 
 - [x] Radarr/Sonarr Telegram notifications (2026-08-11)
