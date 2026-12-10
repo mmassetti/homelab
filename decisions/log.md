@@ -2692,3 +2692,39 @@ could return up to ~69GB, but it may not work over the NFS 4.1 mount; not tried 
 - Pi-hole: added `version: 6` (existing `key` works as the v6 password).
 
 Verified both through Homepage's `/api/services/proxy` endpoint. No container restart needed (config hot-reloads).
+
+## 2026-12-10 — 2x16TB drives installed; reboot-order gotcha; storage inventory + dashboard
+
+**Drives**: Matias installed two 16TB drives in NAS bays 3–4 (bays 1–2 = the 2x14TB SHR mirror, pool
+at 100% / 76 GB free). Extended S.M.A.R.T. launched on all 4 drives (the old ones only ever had quick
+tests). Plan once they pass: one expansion with both drives, stay SHR-1 (~40 TiB usable). This
+**cancels the Feb 2027 US-trip drive purchase** — all 4 bays are full.
+
+**Shutdown procedure used**: stopped the 12 containers that bind-mount `/mnt/nas` first (qbittorrent,
+sabnzbd, radarr, sonarr, lidarr, bazarr, soularr, slskd, jellyfin, navidrome, cinemateca, homepage),
+then DSM → user menu → Shutdown. The NAS came back on once by itself; second shutdown was via the power
+button (3 s, beep), then the power cable was unplugged while swapping trays.
+
+**Gotcha found**: the mini PC was accidentally unplugged and booted while the NAS was off.
+`mnt-nas.mount` (CIFS) failed and stayed failed; `docker.service` did not start at all because its
+override `Requires=mnt-opencloud.mount` (loop image on the NFS share). Upside: no container could write
+into the empty local `/mnt/nas`. Recovery needs sudo from a real SSH terminal (Claude's `!` has no TTY):
+`sudo systemctl restart mnt-nas.mount` (+ `start mnt-opencloud.mount docker`), then `docker start` the 12.
+
+**Storage inventory**: Matias wants to know what is duplicated across NAS / USB disks / Google Drives and
+what has no copy. Built `~/Code/storage-inventory` (README there): nightly metadata-only scan (04:00,
+user crontab, ~15 min) + static dashboard (nginx container `storage-dashboard`, :8097) at
+`almacenamiento.matiasmassetti.com`. Read-only by design (Matias chose "solo mostrar"). Matching is by
+file name + exact size, or md5 when both sides have it (Drive gives md5 for free).
+Cloudflare: created the Access app **first** (email `matiasmassetti@gmail.com`, 168h, cloned from
+Lidarr's), then ingress rule (24 → 25, inserted before the catch-all) and proxied CNAME — so the hostname
+was never reachable without login (verified 302). Linked from Homepage → "Nube y NAS".
+Google Drive: `gdrive` = matiasmassetti (2 TB); added `gdrive2` = matimassetti and `gdrive3` =
+matiasmassettibackup, read-only scope, using Matias's own OAuth client (rclone's shared client returned
+`403 rate_limit_exceeded`). The OAuth app is still in Testing (publishing blocked by Google's branding
+check) → those two tokens expire every 7 days; tracked in `TODO.md`.
+First results: Seagate USB (3.5 TiB) is ~2.8 TiB copy of NAS Peliculas/Series; ~310 GiB of movies only
+on Seagate; gdrive2 (UNS) and gdrive3 (Qatar 2022 / Navidad Sierra photos) are almost entirely unique.
+
+**Also today**: Homepage Navidrome/Pi-hole widget fix (entry above); Info Real catalog moved to
+inforealdecine.com, 212 new titles added to `media/cine-argentino-faltantes.md`.

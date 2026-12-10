@@ -101,6 +101,7 @@ Account ID: `7dfee4d2de02fa195e6b9674de205fa6` · Tunnel ID: `7ddc3a66-cfbf-46b9
 | assets.matiasmassetti.com | 192.168.1.239:4010 (image-server) |
 | cen-api.matiasmassetti.com | 192.168.1.239:3003 (cen-dashboard) |
 | vuelos.matiasmassetti.com | 192.168.1.239:8790 (Europe flight monitor, `~/europe-flight-monitor`, behind Access, 2026-12-01) |
+| almacenamiento.matiasmassetti.com | 192.168.1.239:8097 (storage-dashboard, `~/Code/storage-inventory`, behind Access, 2026-12-10) |
 | ricota-api.matiasmassetti.com | `ricota-caddy:80` (container hostname — cloudflared and ricota-caddy share `docker_homelab`). Cloudflare Access policy is **bypass** (public) on purpose — the public frontend tourricotero.vercel.app calls it from browsers (2026-10-20) |
 | coleccion.matiasmassetti.com | 192.168.1.239:3004 (media-tracker-app, added 2026-08-15) |
 | slskd.matiasmassetti.com | 192.168.1.239:5030 (added 2026-08-16) |
@@ -131,6 +132,7 @@ Host crontab runs `~/homelab/scripts/pelis-propuestas.py` daily at 6:00 PM ART (
 | Project | Port | Compose | Running 2026-08-11? |
 |---------|------|---------|----------------------|
 | cen-dashboard | 3003 | ~/Code/cen-dashboard/docker-compose.yml | ✅ |
+| storage-dashboard | 8097 | ~/Code/storage-inventory/docker-compose.yml | ✅ added 2026-12-10 — nginx serving a static page; data built nightly by host cron (`run.sh`, 04:00) from metadata scans of NAS, Seagate USB and 3 Drive accounts. Duplicates + "sin copia". See its README |
 | media_tracker_db | 5432 | ~/Code/media-tracker-db/docker-compose.yml | ✅ (postgres only; its `pgadmin` service is defined but not up) |
 | media-tracker-app | 3004→3002 | ~/Code/media-tracker-api/docker-compose.yml | ✅ added 2026-08-15 — self-hosted frontend+API for `coleccion.matiasmassetti.com`, replaces the old Vercel deploy. See § 4K Collection Tracker below |
 | ricota-db | 80 (via ricota-caddy) | ~/homelab/ricota-db/docker-compose.yml | ✅ Postgres 17 + PostgREST + Caddy, `git status` shows this dir is **untracked** — new, not yet committed |

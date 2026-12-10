@@ -402,9 +402,13 @@ as they come up.
       08-18 and 08-21. Nothing to configure here; the policy is already sane. (The earlier note
       that no such task existed was only true from the mini PC's vantage point — no DSM access
       at the time.)
-- [ ] **3rd NAS drive lands ~Feb 2027 (US trip)** — until then, keep an eye on growth rate
-      given the tight margin above. See [[nas_storage_status]] memory.
-- [ ] **Complete the `Google Drive Sync/` rclone mirror once the 3rd drive lands (Feb 2027)** —
+- [ ] **NAS pool expansion with the 2x16TB drives (installed 2026-12-10, bays 3–4)** — replaces the
+      cancelled Feb 2027 drive purchase (all 4 bays now full). Extended S.M.A.R.T. running on all 4
+      drives since 2026-12-10 (~24–30 h). When all pass: add drives 3+4 in ONE expansion, stay SHR-1
+      (~40 TiB usable; SHR-2 would be ~28 TB), RAID1→RAID5 reshape takes days, NAS must stay on.
+      Then: expand volume, Btrfs snapshots (see backup item above), apt/container updates, move the
+      ~310 GiB Seagate-only movies to the NAS. See [[nas_storage_status]] memory.
+- [ ] **Complete the `Google Drive Sync/` rclone mirror once the pool expansion (2x16TB) is done** —
       full investigation 2026-08-15, see decision log for the whole story. Short version: an
       idle `rclone.service` (running since 2026-02-26, never documented) had done one manual
       snapshot back in Feb 2026 and never synced again; live Drive usage is 666.76GB vs the
@@ -430,6 +434,12 @@ as they come up.
       estimated above. Kept locally: 3 `CaliforniaSecreta/` files whose size differs from Drive
       (Anora, Jeanne Dielman, The Set-Up, ~6GB) — compare them with the Drive versions before
       re-syncing, since a sync would overwrite them.
+
+- [ ] **storage-inventory follow-ups** (dashboard live 2026-12-10, `~/Code/storage-inventory`):
+      (1) publish the Google OAuth app (project `rclone`) — Google refused with "completar desarrollo
+      de la marca"; until then gdrive2/gdrive3 tokens expire every 7 days (`rclone config reconnect`).
+      (2) scan Matias's 2–3 other external USB disks (see README "Agregar un disco externo").
+      (3) step B: md5-verify name+size matches between NAS and Seagate — only after the pool reshape.
 
 ## Done (kept for context, remove once stale)
 
