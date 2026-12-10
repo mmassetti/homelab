@@ -448,6 +448,14 @@ as they come up.
       Access on/bypass/none, HTTP status — flags any hostname without Access. Fits next to the storage
       dashboard or the planned Homepage replacement ("Modernizar servidor con IA 2026" plan).
 
+- [ ] **Try later: Claude Code from the Mac Desktop app / phone** (researched 2026-12-10, Matias stays on
+      SSH+CLI for now). (a) Desktop app → Code → New environment → SSH → `matias@192.168.1.239`, folder
+      `/home/matias/homelab`; mini PC already meets requirements (SFTP subsystem on, key auth, space).
+      Limits: file pane read-only, no in-app browser. Needs passwordless SSH from the Mac; Tailscale when away.
+      (b) Remote Control for phone: `tmux new -s rc` → `cd ~/homelab && claude remote-control` (accept the
+      one-time prompts interactively), drive from claude.ai/code or the Claude app. Docs:
+      code.claude.com/docs/en/desktop.md, code.claude.com/docs/en/remote-control.md
+
 ## Done (kept for context, remove once stale)
 
 - [x] Radarr/Sonarr Telegram notifications (2026-08-11)
