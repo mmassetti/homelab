@@ -2738,3 +2738,18 @@ Chrome DevTools MCP because a CLI adds no context cost to sessions that don't us
 Usage notes: `playwright-cli open --browser=chromium <url>` (default "chrome" channel isn't installed); use LAN
 URLs for homelab services (public subdomains stop at the Cloudflare Access login). First use: checked the storage
 dashboard at desktop/mobile/dark — fixed card value wrapping and made KPIs 2-column on phones.
+
+## 2026-12-10 — Subdomain audit page (subdominios.matiasmassetti.com)
+
+**Why**: the only list of public hostnames was the hand-kept table in `CLAUDE.md`, which had already drifted
+once (the forgotten `nas.` hostname found in August). Matias asked for an easy way to see them all.
+**What**: `~/Code/subdomain-audit` — `audit.py` (host cron 04:30) reads tunnel ingress, DNS and Access apps via
+the existing Cloudflare token (GET only), probes every hostname publicly (no redirect follow) and each tunnel
+origin from the LAN, and writes a static page served by nginx (`subdomain-audit`, :8098). Kept separate from
+Homepage on purpose: Homepage is a launcher, this is an audit; the future dashboard can just link it.
+Published like the storage dashboard: Access app first, then ingress (25 → 26) and CNAME; verified 302.
+**Policy encoded**: tunnel hosts without Access are red unless listed in `config.json` → `expected_public`
+(media/Jellyfin and pedidos/Jellyseerr per the 2026-08-12 decision, ricota-api, assets).
+**First run**: 32 hostnames, 21 behind Access, 4 public on purpose, 7 outside the homelab (Vercel ×4, Netlify,
+Porkbun apex + wildcard), 0 exposed. Two warnings logged in `TODO.md`: apex 520 and `quorum` (Vercel) 404.
+A transient 525 on the brand-new hostname cleared within a minute (edge cert provisioning).

@@ -100,6 +100,7 @@ Pulled from the tunnel's live ingress config via the Cloudflare API on 2026-08-1
 | cen-api.matiasmassetti.com | cen-dashboard | 192.168.1.239:3003 |
 | vuelos.matiasmassetti.com | Europe flight monitor | 192.168.1.239:8790 (added 2026-12-01, behind Cloudflare Access) |
 | almacenamiento.matiasmassetti.com | Storage dashboard (duplicates / no-backup) | 192.168.1.239:8097 (added 2026-12-10, behind Cloudflare Access) |
+| subdominios.matiasmassetti.com | Subdomain audit page (auto-generated list of all hostnames) | 192.168.1.239:8098 (added 2026-12-10, behind Cloudflare Access) |
 | ricota-api.matiasmassetti.com | Ricota DB (Caddy) | `ricota-caddy:80` (container hostname, same `docker_homelab` network as cloudflared) |
 
 **Removed 2026-08-11**: `nas.matiasmassetti.com` → `192.168.1.119:5000` was exposing the Synology DSM login page directly to the internet, with no Cloudflare Access policy visible in front of it — Matias didn't know it was there. Both the tunnel ingress rule and the DNS CNAME record (`d9a9622c...`, pointed at the tunnel's `.cfargotunnel.com` address, created 2026-02-08) were deleted via API once the token got `Zone:DNS:Edit`. The hostname no longer resolves at all. Remote NAS access still available via Tailscale.
