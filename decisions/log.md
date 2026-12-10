@@ -2765,3 +2765,11 @@ away, www → apex 200, page title "Home | Matias Massetti Portfolio", screensho
 `quorum.matiasmassetti.com` (CNAME to Vercel) answered 404 → deleted with Matias's OK. The project still exists
 as `mmassetti/quorum`; re-attach steps in `TODO.md`. Old records saved in
 `network/dns-backups/2026-12-10-apex-and-quorum.json`.
+**Follow-up (same night)**: (1) my first apex check was wrong — the mini PC resolved through Pi-hole/Unbound, which
+still had the old Cloudflare answer cached, so it tested the old path. Unbound has no `unbound-control` enabled, so
+flushed it with `docker restart unbound` (few seconds of home DNS outage, verified resolution after). Real state:
+Netlify still serves the generic `*.netlify.app` cert for the apex → cert provisioning pending in Netlify (TODO).
+(2) quorum restored: `vercel login` (CLI 59.3.0, team `matias-massettis-projects`) showed the project still has the
+domain attached but "not configured properly"; Vercel asked for `A quorum.matiasmassetti.com 76.76.21.21` → created
+DNS-only. Valid cert served by Vercel. The app's `/` returns 404 when signed out by design (`requireCurrentUser`),
+`/sign-in` returns 200 — audit now probes `/sign-in` for that host (`probe_paths` in config).
