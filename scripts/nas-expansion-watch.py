@@ -62,7 +62,7 @@ def eta(sec):
 
 BAD = {"crashed", "failing", "abnormal", "degraded", "failed"}
 STEPS = {"join_system": "preparando los discos nuevos", "expanding": "expandiendo el RAID",
-         "reshaping": "reorganizando el RAID", "resyncing": "sincronizando", "none": "sin tarea"}
+         "reshaping": "reorganizando el RAID", "waiting": "reorganizando el RAID", "resyncing": "sincronizando", "none": "sin tarea"}
 
 
 def main():
