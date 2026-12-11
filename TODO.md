@@ -473,6 +473,10 @@ as they come up.
       enables UPS support via API (safe shutdown after ~5 min on battery) and verifies charge reads → then Matias adds
       bays 3+4 to the pool (SHR-1). Note: drive 2 is actually a 16TB (WD161KFGX), so result ≈ 42 TB usable — fix
       `hardware/nas.md` drive table after the expansion.
+      **Update 2026-12-11 ~11:45 ART:** Matias launched the expansion remotely anyway (Add Drive 3+4, "expand Volume 1
+      to ~41.8 TB" ticked). UPS USB still to connect (fine mid-expansion). Watcher: `scripts/nas-expansion-watch.py`
+      (cron */30, Telegram daily ~10 ART + step change + failure + done; goes quiet when done → then remove the cron line,
+      update `hardware/nas.md`, CLAUDE.md, `nas_plan`).
 
 ## Done (kept for context, remove once stale)
 

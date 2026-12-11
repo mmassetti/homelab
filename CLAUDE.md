@@ -13,7 +13,7 @@
 - Runs 24/7, ~30-50W, headless, 2x 2.5GbE (using enp1s0)
 
 ### NAS — Synology DS423
-- **IP**: 192.168.1.119 | **OS**: DSM 7.3.2 Update 6 | 4-bay, **all bays full** (2026-12-10): bays 1–2 = 2x 14TB (WD Red Pro) SHR mirror, bays 3–4 = 2x 16TB installed 2026-12-10, pending SMART + SHR-1 expansion to ~40 TiB (see `TODO.md`)
+- **IP**: 192.168.1.119 | **OS**: DSM 7.3.2 Update 6 | 4-bay, **all bays full** (2026-12-10): bays 1–2 = 2x 14TB (WD Red Pro) SHR mirror, bays 3–4 = 2x 16TB installed 2026-12-10, SMART OK, **SHR-1 expansion running since 2026-12-11** to ~41.8 TB (note: bay 2 is actually 16TB; watcher `scripts/nas-expansion-watch.py`, see `TODO.md`)
 - **SMB Mount**: `//192.168.1.119/Media` → `/mnt/nas` via SMB/CIFS (fstab, `_netdev`) — media
 - **NFS Mount**: `192.168.1.119:/volume1/Media` → `/mnt/nas-nfs` (fstab, `_netdev`) — OpenCloud data
 - **Loop Mount**: `/mnt/nas-nfs/opencloud-data/opencloud.img` → `/mnt/opencloud` (ext4, loop) — OpenCloud container volume
