@@ -42,7 +42,8 @@ Regla: después de cada commit, **push**. Antes del primer push de algo nuevo, r
    habilite el soporte de UPS por la API de DSM (`SYNO.Core.ExternalDevice.UPS`, apagado ordenado a los ~5 min).
 3. **qBittorrent en las acciones**: falta guardar usuario/contraseña del WebUI en `~/.config/secrets/` para sumar
    "pausar/reanudar torrents" (hoy solo SABnzbd).
-4. **Pantalla con voz**: probar mic y "Che Claudio" en la tablet real (plan B: Whisper local) — ver `TODO.md`.
+4. **Voz manos libres**: "Che Maestro" con Whisper local ya anda (probado en Chromium con mic simulado). Falta la
+   prueba real en el S23 (y después en la tablet de pared, si se compra) — ver `TODO.md`.
 
 ## 4. El harness de Claudio — estado
 

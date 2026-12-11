@@ -456,8 +456,9 @@ as they come up.
 - [ ] **Centro de control — voice: test on the real tablet + plan B** (built the night of 2026-12-10, see
       `~/Code/centro-control/NOCHE-2026-12-10.md`). Done: pantalla https :8443 + PIN, 🎤, ☀️ briefing, "Che Claudio"
       (browser continuous STT), ElevenLabs (Agustín), WebSearch/WebFetch. Pending:
-      1. Test mic + "Che Claudio" on the actual Galaxy Tab (Chrome). If Fully Kiosk/WebView lacks SpeechRecognition →
-         plan B: record audio in the page (MediaRecorder) → local Whisper (faster-whisper on the mini PC) → same flow.
+      1. ✅ 2026-12-11: plan B built — local Whisper (`stt.py`, faster-whisper small) + in-page VAD; wake phrase is now
+         **"Che Maestro"** (assistant renamed Maestro). Verified in Chromium with a fake mic. Pending: real test on the
+         S23 (Chrome), then the wall tablet.
       2. If always-listening in the browser is flaky/battery-hungry → on-device wake word (openWakeWord / Porcupine
          "Che Claudio" custom keyword) and only then start the recording.
       3. Portrait layout: the voice bar sits over the bottom strip — polish when the tablet arrives.

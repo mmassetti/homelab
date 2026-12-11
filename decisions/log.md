@@ -2859,3 +2859,13 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
 
 **Context:** wanted to see each Claudio question step by step (model calls, tools, tokens, latency) — learning track on AI harnesses.
 **Decision:** Arize Phoenix, one container with embedded SQLite, OpenTelemetry-native (OpenInference conventions), instead of self-hosted Langfuse v3 (6 containers: Postgres, ClickHouse, Redis, MinIO, web, worker; ~3–4 GB RAM). Image pinned (`version-22.3.0`), auth enabled (traces contain conversations), ingestion via a system API key, LAN/Tailscale only (no tunnel). Since `claude -p` owns the agent loop, spans are rebuilt from its stream-json events in `centro-control/tracing.py` (OTel SDK in a venv). First trace showed the `nas` tool takes ~2.7 s (DSM API login per call) — candidate for caching.
+
+## 2026-12-11 — Voz manos libres con Whisper local ("Che Maestro")
+- **Decisión**: la voz de la pantalla se transcribe en la mini PC con faster-whisper (`small`, int8, 4 hilos), no con
+  el reconocimiento de voz del navegador. El asistente pasa a llamarse **Maestro** (pedido de Matias).
+- **Por qué**: el SpeechRecognition de Chrome en Android manda el audio a Google, en WebViews de kiosco suele no
+  existir y el modo continuo se reinicia solo. Local: el audio no sale de la LAN, ~0,9 s por frase, sin costo.
+- **Medido**: `base` más rápido pero confunde palabras; `large-v3-turbo` no mejora y tarda 30 s en cargar. El prompt con
+  vocabulario del homelab arregla "NAS"/"Jellyfin". La frase de activación no va en el prompt (Whisper la inventaría
+  en el ruido). "¡Qué maestro!" (elogio) se distingue de "Che Maestro, …" por regla (ver README de centro-control).
+- **Riesgo aceptado**: falsas activaciones con "qué maestro" dicho solo → solo escucha unos segundos y vuelve a dormir.
