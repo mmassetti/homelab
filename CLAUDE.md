@@ -165,6 +165,7 @@ Details in the project README.
 | cen-dashboard | 3003 | ~/Code/cen-dashboard/docker-compose.yml | ✅ |
 | storage-dashboard | 8097 | ~/Code/storage-inventory/docker-compose.yml | ✅ added 2026-12-10 — nginx serving a static page; data built nightly by host cron (`run.sh`, 04:00) from metadata scans of NAS, Seagate USB and 3 Drive accounts. Duplicates + "sin copia". See its README |
 | subdomain-audit | 8098 | ~/Code/subdomain-audit/docker-compose.yml | ✅ added 2026-12-10 — nginx static page; `audit.py` (host cron 04:30) reads tunnel ingress + DNS + Access via API (read-only) and probes each hostname. Flags hosts without Access unless listed in `config.json` → `expected_public` |
+| phoenix | 6006 (LAN/Tailscale only) | ~/Code/centro-control/observability/docker-compose.yml | ✅ added 2026-12-11 — Arize Phoenix (pinned 22.3.0, auth on) with OpenTelemetry traces of every Claudio question (`centro-control/tracing.py`). Not in the tunnel |
 | media_tracker_db | 5432 | ~/Code/media-tracker-db/docker-compose.yml | ✅ (postgres only; its `pgadmin` service is defined but not up) |
 | media-tracker-app | 3004→3002 | ~/Code/media-tracker-api/docker-compose.yml | ✅ added 2026-08-15 — self-hosted frontend+API for `coleccion.matiasmassetti.com`, replaces the old Vercel deploy. See § 4K Collection Tracker below |
 | ricota-db | 80 (via ricota-caddy) | ~/homelab/ricota-db/docker-compose.yml | ✅ Postgres 17 + PostgREST + Caddy, `git status` shows this dir is **untracked** — new, not yet committed |

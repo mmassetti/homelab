@@ -2854,3 +2854,8 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
 - **Hand-written MCP server** (`centro-control/mcp/homelab_mcp.py`, stdio JSON-RPC, no SDK) replaces Bash+`hl`; also registered (user scope) in Claude Code on the Mac over SSH.
 - **Evals** (`evals/run.py`): live ground truth + trace checks + LLM judge (Sonnet, reason-then-verdict; Haiku contradicted itself), negative controls. Haiku vs Sonnet: same score, not faster for voice (latency = `claude -p` startup) → voice stays on Sonnet.
 - **Phase 3 actions**: Claude can only *propose* (`propose_action`); the server re-validates and executes only after Matias confirms (button / spoken "sí", 60 s TTL). Log in **SQLite** (`data/control.db`) rather than the existing Postgres instances: one process, low volume, zero new services, file-copy backups.
+
+## 2026-12-11 — Observability for Claudio: Arize Phoenix (not Langfuse)
+
+**Context:** wanted to see each Claudio question step by step (model calls, tools, tokens, latency) — learning track on AI harnesses.
+**Decision:** Arize Phoenix, one container with embedded SQLite, OpenTelemetry-native (OpenInference conventions), instead of self-hosted Langfuse v3 (6 containers: Postgres, ClickHouse, Redis, MinIO, web, worker; ~3–4 GB RAM). Image pinned (`version-22.3.0`), auth enabled (traces contain conversations), ingestion via a system API key, LAN/Tailscale only (no tunnel). Since `claude -p` owns the agent loop, spans are rebuilt from its stream-json events in `centro-control/tracing.py` (OTel SDK in a venv). First trace showed the `nas` tool takes ~2.7 s (DSM API login per call) — candidate for caching.

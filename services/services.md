@@ -544,6 +544,7 @@ Why not the X profile @LifeIsAFilmFest (the original ask): Nitter/xcancel/RSSHub
 | USA 2026 | usa2026 | 3000 | ~/Code/usa-2026/docker-compose.yml | ❌ | FIFA World Cup trip planner. Would conflict with `homepage` on :3000 if started |
 | Scraper Autoentrada | — | — | ~/Code/scraper-autoentrada/docker-compose.yml | ❌ | Ticket scraper bot |
 | Reporte Minoritario | — | — | ~/Code/reporteminoritario-transcript-fetcher/docker-compose.yml | ❌ | Podcast transcript AI |
+| Phoenix (observability) | phoenix | 6006 (LAN + Tailscale + localhost only) | ~/Code/centro-control/observability/docker-compose.yml | ✅ added 2026-12-11 | Arize Phoenix 22.3.0 (pinned), traces of every Claudio question (OpenTelemetry/OpenInference, sent by `centro-control/tracing.py`). Auth ON (`admin@localhost`), secrets in `observability/.env`, ingestion key in `~/.config/secrets/phoenix.env`. SQLite in `observability/data/`, 90-day retention, `mem_limit: 1g`. **Not in the tunnel.** |
 
 ## Docker Networks
 
