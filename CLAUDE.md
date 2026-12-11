@@ -147,7 +147,7 @@ the host (needs `claude` + docker CLI), supervised by cron (`@reboot` + `*/5` `r
 a valid Cloudflare Access JWT. Shows: headline + "Para mirar" (rule-based alerts), NAS/mini PC/library/network,
 NAS expansion steps (`config.json` → `nas_plan`, by hand except the "Expandir" step, which tracks the live pool via DSM API), downloads/now playing, added this week,
 upcoming, weekly news digest, Claude plan usage (`claude -p /usage`, answered locally, costs nothing), own panels, TODO, quick links. **"Preguntale a Claude"** (⌘K or "Preguntar" on any
-alert) streams a headless `claude -p` answer (conversations saved in `data/conversations.json`, reopen/continue/delete from "Historial"), **read-only**: only Read/Grep/Glob + `bin/hl` (GET-only inspector).
+alert) streams a headless `claude -p` answer (conversations saved in `data/conversations.json`, reopen/continue/delete from "Historial"), **read-only**: Read/Grep/Glob (allowlisted dirs) + the hand-written `homelab` MCP server (`mcp/homelab_mcp.py`, wraps GET-only `bin/hl`); no Bash.
 **Modo pantalla** (wall TV/tablet): `http://192.168.1.239:8100` (LAN) / `http://100.112.136.118:8100` (Tailscale),
 **no login on purpose** (a kiosk can't redo Access every 7 days) but only the TV page + `GET /api/state` are
 served there — no chat/history. Toasts + Web Audio sounds for new arrivals / new or resolved problems / someone
