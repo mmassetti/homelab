@@ -467,6 +467,12 @@ as they come up.
       **alloy.com.ar**, a site he runs with friends to take on small projects (not started yet; most projects
       there are his). Undecided how the two should relate (link to alloy, mirror projects, or redesign) —
       decide with Matias before building.
+- [ ] **Conectar USB de la UPS al NAS antes de expandir el pool** (2026-12-11). SMART ×4 OK; pool healthy. DSM shows
+      UPS support disabled and no USB UPS attached (`SYNO.Core.ExternalDevice.UPS` → `usb_ups_connect: false`), so on a
+      long outage the NAS would die hard mid-reshape. When Matias is home: plug the UPS data USB into the NAS → Claude
+      enables UPS support via API (safe shutdown after ~5 min on battery) and verifies charge reads → then Matias adds
+      bays 3+4 to the pool (SHR-1). Note: drive 2 is actually a 16TB (WD161KFGX), so result ≈ 42 TB usable — fix
+      `hardware/nas.md` drive table after the expansion.
 
 ## Done (kept for context, remove once stale)
 
