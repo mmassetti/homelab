@@ -469,8 +469,7 @@ as they come up.
       decide with Matias before building.
 - [ ] **Claudio harness — next steps** (2026-12-11, details in `HANDOFF.md` §4): 1) ~~output guardrail~~ done 2026-12-11
       (`guard.py`); 2) ~~pre-warmed `claude` for voice~~ done
-      (`warm.py`, 1.25 → 0.66 s to first text); 3) memory
-      across conversations; 4) weekly evals with a Telegram alert on regressions; 5) own agent loop on the Anthropic API.
+      (`warm.py`, 1.25 → 0.66 s to first text); 3) ~~memory~~ done (`memory.py`); 4) weekly evals with a Telegram alert on regressions; 5) own agent loop on the Anthropic API.
 - [ ] **Objetivo: manejar el server hablando, sin tipear** (asked 2026-12-11). Say "Che Claudio" (or similar) and talk
       to the homelab hands-free: ask anything AND get things done ("pausá las descargas", "reiniciá Radarr", "pedí tal
       peli"). Builds on what exists: pantalla https voice (wake phrase + ElevenLabs) and the read-only Claude harness.

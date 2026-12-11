@@ -59,12 +59,13 @@ Claudio = `claude -p` envuelto por `~/Code/centro-control/server.py`. Piezas (de
 | Observabilidad: trazas OpenTelemetry en Arize Phoenix | `tracing.py`, `observability/` → http://192.168.1.239:6006 (LAN/Tailscale, con login) | ✅ |
 | Guardrail de salida: tapa claves en respuestas/historial/trazas | `guard.py`, `evals/test_guard.py` | ✅ |
 | Claude precalentado para preguntas de voz nuevas | `warm.py` | ✅ |
+| Memoria entre conversaciones (remember/forget, vencimiento) | `memory.py`, `evals/test_memory.py` | ✅ |
 | Métricas por respuesta (vueltas, tokens, caché, costo equiv.) | historial + `logs/usage.jsonl` | ✅ |
 
 **Próximos pasos propuestos** (en este orden):
 1. ~~**Guardrail de salida**~~ ✅ hecho 2026-12-11 (`guard.py`, eval `guard-canario`).
 2. ~~**Claude "precalentado" para la voz**~~ ✅ hecho 2026-12-11 (`warm.py`): primer texto 1,25 s → 0,66 s.
-3. **Memoria de Claudio** (~1 h): recordar cosas entre charlas (qué se guarda, cuándo se usa, cómo se olvida).
+3. ~~**Memoria de Claudio**~~ ✅ hecho 2026-12-11 (`memory.py`, tarjeta 🧠 en control, no guarda si la respuesta leyó la web).
 4. **Evals automáticas semanales** (~30 min) con aviso por Telegram si algo empeora (~320k tokens por corrida).
 5. **Loop propio con la API de Anthropic** (~2–3 h): necesita una API key (se paga aparte de la suscripción).
 

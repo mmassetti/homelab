@@ -158,6 +158,8 @@ briefing and optional "Che Claudio" wake phrase; answers spoken with ElevenLabs 
 `~/.config/secrets/elevenlabs.env`). Chat/voice Claude now also has WebSearch/WebFetch (still can't modify the server).
 Control got a ⌘K palette with instant library search, "Afuera" (weather/dollar/football/agenda), "Qué pasó"
 timeline and "Pantalla de casa" (PIN/voice). Phase 3 v1 live (2026-12-11): Claude can only *propose* allowlisted actions (`propose_action`); Matias confirms with a button or by saying "sí" on the display; log in `data/control.db`.
+Harness extras (2026-12-11): output guardrail (`guard.py`), pre-warmed Claude for voice (`warm.py`), memory across
+conversations (`memory.py`, 🧠 card; never saved from web content).
 Details in the project README.
 
 ## Project Containers (separate compose files)
