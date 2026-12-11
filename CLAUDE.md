@@ -30,6 +30,7 @@
 
 ## Docker — Main Stack (`/opt/docker/docker-compose.yml`)
 Config base: `/opt/docker/configs/<service>/`
+**Versioned (2026-12-11)**: `/opt/docker` is the private repo `mmassetti/homelab-docker` (whitelist `.gitignore`: compose + docs only). Secrets live in `/opt/docker/.env` (0600, untracked; `.env.example` lists the keys). After any compose change: commit + push there too.
 
 ### ARR Stack (arr_network) — all Hotio images, PUID/PGID=1000, TZ=America/Argentina/Buenos_Aires
 | Service | Port | Media Volumes |

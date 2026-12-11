@@ -2839,3 +2839,8 @@ Matias's OK): a **DNS-only A record pantalla → 192.168.1.239**. Risk is neglig
 Certificate Transparency (LE cert), a private IP is unreachable from outside, the router forwards nothing, and talking to
 Claude still needs the PIN. Benefit: the wall tablet works with any DNS. The subdomain audit got a `lan_only` category
 that errors if the record ever becomes public/proxied. The porkbun wildcard itself was left untouched (pending review).
+
+## 2026-12-11 — Everything with code goes to private GitHub repos
+
+**Context:** centro-control, subdomain-audit, storage-inventory, meal-plan-bot and the main compose (`/opt/docker`) existed only on the mini PC disk. `cen-dashboard`'s git remote had a GitHub PAT embedded in the URL.
+**Decision:** private repos `mmassetti/{centro-control, subdomain-audit, storage-inventory, meal-plan-bot, homelab-docker}` (europe-flight-monitor already had one; local copy now tracks it). Main compose: the 6 inline secrets (tunnel token, Jellystat DB pw + JWT, OpenCloud admin pw, Pi-hole pw) moved to `/opt/docker/.env`; `docker compose config` verified byte-identical before/after, so no container was recreated. Whitelist `.gitignore` (configs/ is 36 GB of app data). LeafWiki compose left out (inline secrets, service dropped). Every file scanned against all values in `~/.config/secrets` + the repo's `.env` before the first push. `cen-dashboard` remote switched to SSH; the PAT must be revoked by Matias (also still in `~/.git-credentials`).
