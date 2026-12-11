@@ -2844,3 +2844,13 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
 
 **Context:** centro-control, subdomain-audit, storage-inventory, meal-plan-bot and the main compose (`/opt/docker`) existed only on the mini PC disk. `cen-dashboard`'s git remote had a GitHub PAT embedded in the URL.
 **Decision:** private repos `mmassetti/{centro-control, subdomain-audit, storage-inventory, meal-plan-bot, homelab-docker}` (europe-flight-monitor already had one; local copy now tracks it). Main compose: the 6 inline secrets (tunnel token, Jellystat DB pw + JWT, OpenCloud admin pw, Pi-hole pw) moved to `/opt/docker/.env`; `docker compose config` verified byte-identical before/after, so no container was recreated. Whitelist `.gitignore` (configs/ is 36 GB of app data). LeafWiki compose left out (inline secrets, service dropped). Every file scanned against all values in `~/.config/secrets` + the repo's `.env` before the first push. `cen-dashboard` remote switched to SSH; Matias revoked the PAT the same day (verified: GitHub API returns 401) and `~/.git-credentials` was deleted.
+
+## 2026-12-11 — Claudio's harness: MCP server, evals, actions with confirmation (SQLite)
+
+**Context:** Matias wants to learn "AI harness" engineering using the homelab, and eventually control the server by voice.
+**Decisions:**
+- Read access by **allowlist** (only `~/homelab`, `~/Code/centro-control`, `/opt/docker` minus configs/backups) instead of a denylist: the denylist left service API keys readable while Claude also had WebFetch (the "lethal trifecta").
+- **Context budget**: `--tools` limited to the ones used, empty cwd so `CLAUDE.md` isn't auto-loaded (read on demand) → base context per question 35k → 11–16k tokens.
+- **Hand-written MCP server** (`centro-control/mcp/homelab_mcp.py`, stdio JSON-RPC, no SDK) replaces Bash+`hl`; also registered (user scope) in Claude Code on the Mac over SSH.
+- **Evals** (`evals/run.py`): live ground truth + trace checks + LLM judge (Sonnet, reason-then-verdict; Haiku contradicted itself), negative controls. Haiku vs Sonnet: same score, not faster for voice (latency = `claude -p` startup) → voice stays on Sonnet.
+- **Phase 3 actions**: Claude can only *propose* (`propose_action`); the server re-validates and executes only after Matias confirms (button / spoken "sí", 60 s TTL). Log in **SQLite** (`data/control.db`) rather than the existing Postgres instances: one process, low volume, zero new services, file-copy backups.
