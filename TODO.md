@@ -479,6 +479,8 @@ as they come up.
          on-device wake word).
       2. Phase 3 actions (item above) with **spoken confirmation** ("¿Reinicio Radarr? Decí sí") + an action log; small
          allowlist of safe actions first, never destructive ones by voice.
+      2b. 🚧 Android app (`~/Code/maestro-android`, 2026-12-11): always-on "Che Maestro" with Porcupine in a
+         foreground service, phone locked. Built; waiting for the trained `.ppn` + Picovoice AccessKey, then install/test.
       3. Conversation flow: follow-ups without repeating the wake word, barge-in (talk over the answer to stop it).
       4. Maybe a second listening point (phone shortcut / Shield / small mic in another room).
       Good excuse for the "harness" learning track (own agent loop, tools, permissions, evals).

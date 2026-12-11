@@ -2869,3 +2869,11 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
   vocabulario del homelab arregla "NAS"/"Jellyfin". La frase de activación no va en el prompt (Whisper la inventaría
   en el ruido). "¡Qué maestro!" (elogio) se distingue de "Che Maestro, …" por regla (ver README de centro-control).
 - **Riesgo aceptado**: falsas activaciones con "qué maestro" dicho solo → solo escucha unos segundos y vuelve a dormir.
+
+## 2026-12-11 — App Android propia para "Che Maestro" con el celular bloqueado
+- **Decisión**: app nativa (Kotlin, sideload) con servicio en primer plano + Porcupine (Picovoice, plan gratis no
+  comercial) para la frase; el resto lo hace el server existente. Compilada en la mini PC (toolchain en ~/.local/opt).
+- **Por qué**: "Hey Google, abrí Maestro" (PWA) le pareció pobre de UX a Matias; Android solo deja escuchar siempre a
+  apps con servicio de micrófono. Porcupine > openWakeWord en precisión/batería/tiempo; queda aislado para cambiarlo.
+- **Seguridad**: la AccessKey no va en el APK ni en git (la app la pide con el PIN a `/api/app/config`); el APK se
+  baja solo detrás de Cloudflare Access; nada nuevo expuesto (el celular entra por WiFi de casa o Tailscale).

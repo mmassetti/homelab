@@ -27,6 +27,7 @@
 | Auditoría de subdominios | `~/Code/subdomain-audit` | `mmassetti/subdomain-audit` |
 | Inventario de almacenamiento | `~/Code/storage-inventory` | `mmassetti/storage-inventory` |
 | Monitor de vuelos | `~/europe-flight-monitor` | `mmassetti/europe-flight-monitor` |
+| App Android de Maestro ("Che Maestro" bloqueado) | `~/Code/maestro-android` (`./build.sh`) | `mmassetti/maestro-android` |
 | Bot de comidas (frenado) | `~/Code/meal-plan-bot` | `mmassetti/meal-plan-bot` |
 
 Regla: después de cada commit, **push**. Antes del primer push de algo nuevo, revisar que no lleve secretos.
@@ -42,7 +43,10 @@ Regla: después de cada commit, **push**. Antes del primer push de algo nuevo, r
    habilite el soporte de UPS por la API de DSM (`SYNO.Core.ExternalDevice.UPS`, apagado ordenado a los ~5 min).
 3. **qBittorrent en las acciones**: falta guardar usuario/contraseña del WebUI en `~/.config/secrets/` para sumar
    "pausar/reanudar torrents" (hoy solo SABnzbd).
-4. **Voz manos libres**: "Che Maestro" con Whisper local ya anda (probado en Chromium con mic simulado). Falta la
+4. **App Android Maestro** (2026-12-11): código y server listos; falta que Matias entrene "che maestro" en
+   console.picovoice.ai (Spanish/Android) y deje el `.ppn`/zip + `picovoice.env` en `~/.config/secrets/`, después
+   `~/Code/maestro-android/build.sh` y se instala desde control.
+5. **Voz manos libres**: "Che Maestro" con Whisper local ya anda (probado en Chromium con mic simulado). Falta la
    prueba real en el S23 (y después en la tablet de pared, si se compra) — ver `TODO.md`.
 
 ## 4. El harness de Claudio — estado
