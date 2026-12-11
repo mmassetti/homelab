@@ -467,6 +467,17 @@ as they come up.
       **alloy.com.ar**, a site he runs with friends to take on small projects (not started yet; most projects
       there are his). Undecided how the two should relate (link to alloy, mirror projects, or redesign) —
       decide with Matias before building.
+- [ ] **Objetivo: manejar el server hablando, sin tipear** (asked 2026-12-11). Say "Che Claudio" (or similar) and talk
+      to the homelab hands-free: ask anything AND get things done ("pausá las descargas", "reiniciá Radarr", "pedí tal
+      peli"). Builds on what exists: pantalla https voice (wake phrase + ElevenLabs) and the read-only Claude harness.
+      Pieces, roughly in order:
+      1. Reliable always-on listening on the wall tablet (see the voice item above: browser STT → plan B local Whisper /
+         on-device wake word).
+      2. Phase 3 actions (item above) with **spoken confirmation** ("¿Reinicio Radarr? Decí sí") + an action log; small
+         allowlist of safe actions first, never destructive ones by voice.
+      3. Conversation flow: follow-ups without repeating the wake word, barge-in (talk over the answer to stop it).
+      4. Maybe a second listening point (phone shortcut / Shield / small mic in another room).
+      Good excuse for the "harness" learning track (own agent loop, tools, permissions, evals).
 - [ ] **Conectar USB de la UPS al NAS antes de expandir el pool** (2026-12-11). SMART ×4 OK; pool healthy. DSM shows
       UPS support disabled and no USB UPS attached (`SYNO.Core.ExternalDevice.UPS` → `usb_ups_connect: false`), so on a
       long outage the NAS would die hard mid-reshape. When Matias is home: plug the UPS data USB into the NAS → Claude
