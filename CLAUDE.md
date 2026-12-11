@@ -144,7 +144,7 @@ Homepage still runs at home.matiasmassetti.com). **Not a container**: `~/Code/ce
 the host (needs `claude` + docker CLI), supervised by cron (`@reboot` + `*/5` `run.sh` with flock), bound only to
 127.0.0.1 and the docker_homelab gateway 172.19.0.1:8099 (not the LAN); requests from outside 127.0.0.1 must carry
 a valid Cloudflare Access JWT. Shows: headline + "Para mirar" (rule-based alerts), NAS/mini PC/library/network,
-NAS expansion steps (`config.json` → `nas_plan`, **update by hand**), downloads/now playing, added this week,
+NAS expansion steps (`config.json` → `nas_plan`, by hand except the "Expandir" step, which tracks the live pool via DSM API), downloads/now playing, added this week,
 upcoming, weekly news digest, Claude plan usage (`claude -p /usage`, answered locally, costs nothing), own panels, TODO, quick links. **"Preguntale a Claude"** (⌘K or "Preguntar" on any
 alert) streams a headless `claude -p` answer (conversations saved in `data/conversations.json`, reopen/continue/delete from "Historial"), **read-only**: only Read/Grep/Glob + `bin/hl` (GET-only inspector).
 **Modo pantalla** (wall TV/tablet): `http://192.168.1.239:8100` (LAN) / `http://100.112.136.118:8100` (Tailscale),
