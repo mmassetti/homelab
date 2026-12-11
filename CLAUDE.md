@@ -156,7 +156,7 @@ starting playback; dimmed and silent 23–8 h ART. **Voice (2026-12-10 night)**:
 briefing and optional "Che Claudio" wake phrase; answers spoken with ElevenLabs (Argentine voice Agustín, key in
 `~/.config/secrets/elevenlabs.env`). Chat/voice Claude now also has WebSearch/WebFetch (still can't modify the server).
 Control got a ⌘K palette with instant library search, "Afuera" (weather/dollar/football/agenda), "Qué pasó"
-timeline and "Pantalla de casa" (PIN/voice). Phase 3 (actions with confirmation) pending — see `TODO.md`.
+timeline and "Pantalla de casa" (PIN/voice). Phase 3 v1 live (2026-12-11): Claude can only *propose* allowlisted actions (`propose_action`); Matias confirms with a button or by saying "sí" on the display; log in `data/control.db`.
 Details in the project README.
 
 ## Project Containers (separate compose files)

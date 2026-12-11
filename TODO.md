@@ -449,7 +449,7 @@ as they come up.
       one-time prompts interactively), drive from claude.ai/code or the Claude app. Docs:
       code.claude.com/docs/en/desktop.md, code.claude.com/docs/en/remote-control.md
 
-- [ ] **Centro de control — phase 3: actions with confirmation** (2026-12-10). Chat is read-only today
+- [ ] **Centro de control — phase 3: actions with confirmation** — **v1 DONE 2026-12-11** (restart media containers, SABnzbd pause/resume, approve Jellyseerr request, Radarr/Sonarr re-search; confirm button / spoken "sí"; SQLite log `data/control.db`). Pending: qBittorrent pause (needs WebUI creds in secrets), more actions as needed. Original notes: (2026-12-10). Chat is read-only today
       (`~/Code/centro-control`). Next: let Claude propose an action (restart container, retry/remove a queue item,
       request a movie) and run it only after a "Hacerlo" button click. Also: qBittorrent API in `hl` (needs WebUI
       creds), keep `config.json` → `nas_plan` updated as the expansion progresses, maybe retire Homepage.
