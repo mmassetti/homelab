@@ -57,11 +57,11 @@ Claudio = `claude -p` envuelto por `~/Code/centro-control/server.py`. Piezas (de
 | Acciones con confirmación (fase 3): Claude solo **propone** | `actions.py` + `propose_action`; log SQLite `data/control.db` | ✅ v1 |
 | Evals: 15 casos, verdad en vivo, juez LLM, controles negativos | `evals/run.py`, `evals/controls-malas.jsonl` | ✅ 15/15 |
 | Observabilidad: trazas OpenTelemetry en Arize Phoenix | `tracing.py`, `observability/` → http://192.168.1.239:6006 (LAN/Tailscale, con login) | ✅ |
+| Guardrail de salida: tapa claves en respuestas/historial/trazas | `guard.py`, `evals/test_guard.py` | ✅ |
 | Métricas por respuesta (vueltas, tokens, caché, costo equiv.) | historial + `logs/usage.jsonl` | ✅ |
 
 **Próximos pasos propuestos** (en este orden):
-1. **Guardrail de salida** (~20 min): antes de mostrar/decir una respuesta, buscar en ella los valores de
-   `~/.config/secrets/*`, `/opt/docker/.env`, etc. y taparlos. Capa extra por si fallan las otras.
+1. ~~**Guardrail de salida**~~ ✅ hecho 2026-12-11 (`guard.py`, eval `guard-canario`).
 2. **Claude "precalentado" para la voz** (~1,5 h): cada pregunta paga ~2 s de arranque de `claude -p`; mantener un
    proceso vivo (`--input-format stream-json`) esperando la próxima. Medir antes/después en Phoenix.
 3. **Memoria de Claudio** (~1 h): recordar cosas entre charlas (qué se guarda, cuándo se usa, cómo se olvida).
