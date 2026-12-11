@@ -1,7 +1,8 @@
 # Matias's Homelab — Claude Code Context
 
 > Auto-loaded when working in `~/homelab/`. Dense summary of entire setup.
-> Last updated: 2026-08-20. See individual files for full details.
+> Last updated: 2026-12-11. See individual files for full details.
+> **Resuming work (new session / new Claude account)? Read `HANDOFF.md` first** — in-flight items, harness state, next steps, rules.
 
 ## Hardware
 
@@ -153,7 +154,7 @@ alert) streams a headless `claude -p` answer (conversations saved in `data/conve
 served there — no chat/history. Toasts + Web Audio sounds for new arrivals / new or resolved problems / someone
 starting playback; dimmed and silent 23–8 h ART. **Voice (2026-12-10 night)**: `https://pantalla.matiasmassetti.com:8443`
 (public DNS-only A → LAN IP 192.168.1.239 + Unbound local-data, LE cert, PIN-gated, `data/kiosk.json`) adds 🎤 talk to "Claudio", ☀️ morning
-briefing and optional "Che Claudio" wake phrase; answers spoken with ElevenLabs (Argentine voice Agustín, key in
+briefing and optional "Che Claudio" wake phrase; answers spoken with ElevenLabs (eleven_v3, daily rotation Tomás/Rita/Sol/Valeria, key in
 `~/.config/secrets/elevenlabs.env`). Chat/voice Claude now also has WebSearch/WebFetch (still can't modify the server).
 Control got a ⌘K palette with instant library search, "Afuera" (weather/dollar/football/agenda), "Qué pasó"
 timeline and "Pantalla de casa" (PIN/voice). Phase 3 v1 live (2026-12-11): Claude can only *propose* allowlisted actions (`propose_action`); Matias confirms with a button or by saying "sí" on the display; log in `data/control.db`.

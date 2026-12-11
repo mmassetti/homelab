@@ -467,6 +467,9 @@ as they come up.
       **alloy.com.ar**, a site he runs with friends to take on small projects (not started yet; most projects
       there are his). Undecided how the two should relate (link to alloy, mirror projects, or redesign) —
       decide with Matias before building.
+- [ ] **Claudio harness — next steps** (2026-12-11, details in `HANDOFF.md` §4): 1) output guardrail that masks secret
+      values before showing/speaking; 2) pre-warmed `claude` process for voice (~2 s startup per question); 3) memory
+      across conversations; 4) weekly evals with a Telegram alert on regressions; 5) own agent loop on the Anthropic API.
 - [ ] **Objetivo: manejar el server hablando, sin tipear** (asked 2026-12-11). Say "Che Claudio" (or similar) and talk
       to the homelab hands-free: ask anything AND get things done ("pausá las descargas", "reiniciá Radarr", "pedí tal
       peli"). Builds on what exists: pantalla https voice (wake phrase + ElevenLabs) and the read-only Claude harness.
