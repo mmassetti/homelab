@@ -64,9 +64,9 @@ Claudio = `claude -p` envuelto por `~/Code/centro-control/server.py`. Piezas (de
 
 **Próximos pasos propuestos** (en este orden):
 1. ~~**Guardrail de salida**~~ ✅ hecho 2026-12-11 (`guard.py`, eval `guard-canario`).
-2. ~~**Claude "precalentado" para la voz**~~ ✅ hecho 2026-12-11 (`warm.py`): primer texto 1,25 s → 0,66 s.
+2. ~~**Claude "precalentado" para la voz**~~ ✅ hecho 2026-12-11 (`warm.py`): ganancia real chica (~0,2–0,6 s; tras inactividad casi nada).
 3. ~~**Memoria de Claudio**~~ ✅ hecho 2026-12-11 (`memory.py`, tarjeta 🧠 en control, no guarda si la respuesta leyó la web).
-4. **Evals automáticas semanales** (~30 min) con aviso por Telegram si algo empeora (~320k tokens por corrida).
+4. ~~**Evals automáticas semanales**~~ ✅ hecho 2026-12-11 (`evals/weekly.py`, cron domingos 06:00 ART, ~480k tokens; Telegram solo si empeora).
 5. **Loop propio con la API de Anthropic** (~2–3 h): necesita una API key (se paga aparte de la suscripción).
 
 Objetivo de fondo: **manejar el server hablando, sin tipear** (ver `TODO.md`).
