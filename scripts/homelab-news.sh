@@ -31,7 +31,7 @@ echo "=== $(date '+%F %T') investigando…"
 cd "$HOME/homelab" || exit 1
 timeout 1800 claude -p "$PROMPT" \
     --allowedTools "WebSearch,WebFetch,Read" \
-    --output-format text > "$OUT" 2> "$STATE/last-run.err"
+    --output-format text < /dev/null > "$OUT" 2> "$STATE/last-run.err"
 rc=$?
 if [ $rc -ne 0 ]; then
     echo "claude falló (rc=$rc): $(tail -3 "$STATE/last-run.err")" >&2
