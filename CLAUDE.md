@@ -141,7 +141,7 @@ home; alerts for this stack), reads this file to filter by relevance, returns JS
 `~/Code/centro-control/news.py ingest`, since 2026-12-12) and then sends 5–7 items to the **admin chat only** via
 `@masa_server_bot`. In Control each item has a CTA button (opens "Preguntale a Maestro" with a fixed question per kind:
 actualizar/migrar/probar/revisar; `leer` = just the link — nothing runs by itself) plus 📌/✓/✕ status and an archive.
-Links already in the DB (+ legacy `sent-links.txt`) are not repeated. Test with `DRY_RUN=1` (researches + prints,
+Links already in the DB (+ legacy `sent-links.txt`) are not repeated. The prompt also reads `news.py feedback` (what he saved/did/discarded) as a taste signal. Test with `DRY_RUN=1` (researches + prints,
 stores and sends nothing). Uses Matias's Claude subscription.
 
 ## Centro de control — main dashboard (added 2026-12-10)

@@ -25,12 +25,14 @@ LEGACY="$STATE/sent-links.txt"   # links de antes de la base (hasta 2026-12-11);
 HISTORY="$STATE/history-links.txt"
 mkdir -p "$STATE"
 { cat "$LEGACY" 2>/dev/null; python3 "$NEWS_PY" urls; } | sort -u > "$HISTORY"
+FEEDBACK="$STATE/feedback.txt"    # lo que guardó / hizo / descartó en Control → el prompt aprende el gusto
+python3 "$NEWS_PY" feedback > "$FEEDBACK"
 DRY_RUN="${DRY_RUN:-0}"
 FECHA=$(TZ="America/Argentina/Buenos_Aires" date '+%d/%m/%Y')
 RUN=$(TZ="America/Argentina/Buenos_Aires" date '+%F')
 OUT="$STATE/last-run.json"
 
-PROMPT=$(sed -e "s|__HISTORY_FILE__|$HISTORY|g" -e "s|__FECHA__|$FECHA|g" "$DIR/homelab-news-prompt.md")
+PROMPT=$(sed -e "s|__HISTORY_FILE__|$HISTORY|g" -e "s|__FEEDBACK_FILE__|$FEEDBACK|g" -e "s|__FECHA__|$FECHA|g" "$DIR/homelab-news-prompt.md")
 
 echo "=== $(date '+%F %T') investigando…"
 cd "$HOME/homelab" || exit 1
