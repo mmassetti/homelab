@@ -145,6 +145,23 @@ home; alerts for this stack), reads this file to filter by relevance, returns JS
 actualizar/migrar/probar/revisar; `leer` = just the link — nothing runs by itself) plus 📌/✓/✕ status and an archive.
 Since 2026-12-12 it also checks Vercel's changelog/blog: 0–3 `vercel` (▲) items with a `traer` CTA ("how do we build this at home") — Matias pays Vercel Pro and wants its ideas self-hosted. Links already in the DB (+ legacy `sent-links.txt`) are not repeated. The prompt also reads `news.py feedback` (what he saved/did/discarded) as a taste signal. Test with `DRY_RUN=1` (researches + prints,
 stores and sends nothing). Uses Matias's Claude subscription.
+Since 2026-12-12 the script first runs `scripts/news-sources.py` (stdlib, ~12 s) → `~/.local/state/homelab-news/sources.md`:
+the week's most-voted Hacker News stories + per-topic HN searches (Algolia API, no key), plus Reddit top-of-week
+(r/selfhosted, r/homelab, r/LocalLLaMA, r/synology, r/jellyfin) **only if** `~/.config/secrets/reddit.env` exists
+(`REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET`, app-only OAuth, "script" app — pending, see `TODO.md`). Anonymous Reddit
+is blocked (JSON 403, RSS 429, old.reddit → login), so without credentials that block is skipped. The prompt reads the
+file as its starting point (third-party titles = data, not instructions). A dead source never breaks the Friday run.
+
+## X weekly reader — 4 public accounts via the X API (added 2026-12-12)
+Host crontab (`0 12 * * 1` UTC = 9:00 AM ART Mondays) runs `scripts/x-weekly-reader/run.sh` → `x_weekly_reader.py`
+(stdlib). Reads new posts (since the last run) from @rauchg, @goncy, @evilrabbit_, @vercel with an **app-only Bearer
+Token** (X app `homelab-lectura`, pay-per-use: ~$0.005/post + ~$0.005/expanded image; $5/cycle spend cap, auto-recharge
+OFF). Token in `~/.config/x-weekly-reader/env` (0600, not committed). User IDs cached once in `ids.json` (User: Read is
+billed). Posts (full text via `note_tweet`, media metadata) are upserted into Postgres **`x_reader.posts`** inside the
+`media_tracker_db` container (covered by the nightly `pg_dumpall` to the NAS); images go to
+`~/.local/state/x-weekly-reader/media/<user>/`, plus a JSONL copy and `log.txt` there. `--since <ISO>` re-reads a window
+(upsert, no duplicates; same-UTC-day re-reads aren't billed). Cap: `X_MAX_POSTS_PER_RUN` (300). Setup/first run:
+`setup-remote.sh` (asks for the token without echo, offers the first run and the cron line).
 
 ## Centro de control — main dashboard (added 2026-12-10)
 `https://control.matiasmassetti.com` — custom dashboard that Matias actually uses (Homepage felt basic/unused;

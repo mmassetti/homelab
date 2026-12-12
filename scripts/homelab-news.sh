@@ -27,12 +27,14 @@ mkdir -p "$STATE"
 { cat "$LEGACY" 2>/dev/null; python3 "$NEWS_PY" urls; } | sort -u > "$HISTORY"
 FEEDBACK="$STATE/feedback.txt"    # lo que guardó / hizo / descartó en Control → el prompt aprende el gusto
 python3 "$NEWS_PY" feedback > "$FEEDBACK"
+SOURCES="$STATE/sources.md"       # lo más votado de la semana: Hacker News (+ Reddit si hay credenciales), news-sources.py
+python3 "$DIR/news-sources.py" > "$SOURCES" 2> "$STATE/sources.err" || echo "(no se pudieron traer las fuentes)" > "$SOURCES"
 DRY_RUN="${DRY_RUN:-0}"
 FECHA=$(TZ="America/Argentina/Buenos_Aires" date '+%d/%m/%Y')
 RUN=$(TZ="America/Argentina/Buenos_Aires" date '+%F')
 OUT="$STATE/last-run.json"
 
-PROMPT=$(sed -e "s|__HISTORY_FILE__|$HISTORY|g" -e "s|__FEEDBACK_FILE__|$FEEDBACK|g" -e "s|__FECHA__|$FECHA|g" "$DIR/homelab-news-prompt.md")
+PROMPT=$(sed -e "s|__HISTORY_FILE__|$HISTORY|g" -e "s|__FEEDBACK_FILE__|$FEEDBACK|g" -e "s|__SOURCES_FILE__|$SOURCES|g" -e "s|__FECHA__|$FECHA|g" "$DIR/homelab-news-prompt.md")
 
 echo "=== $(date '+%F %T') investigando…"
 cd "$HOME/homelab" || exit 1

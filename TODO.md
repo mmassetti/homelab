@@ -6,6 +6,15 @@ as they come up.
 
 ## Open
 
+- [ ] **Navidrome: actualizar a 0.65.0 (para el 13/12)** — corre 0.63.2 (imagen `:latest` bajada el 2026-08-20, nunca
+      se volvió a hacer pull) y está expuesto en `music.matiasmassetti.com`. La 0.65.0 arregla 10 fallas de seguridad
+      y el 9/12 salió un CVE sobre `jukeboxControl` (lo trajo la prueba de Novedades del 12/12; revisar el changelog
+      antes). `docker compose pull navidrome && docker compose up -d navidrome`, después probar Feishin y Symfonium.
+
+- [ ] **Novedades: sumar Reddit (otro día)** — crear app tipo "script" en reddit.com/prefs/apps y guardar
+      `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` en `~/.config/secrets/reddit.env` (0600). `scripts/news-sources.py` lo
+      toma solo; probar con `python3 scripts/news-sources.py | grep -A3 Reddit`. Reddit puede pedir aprobación de la app.
+
 - [ ] **Mini PC: revisión del NVMe (2026-12-12)** — ver `decisions/log.md`.
   - [ ] Medir escrituras de nuevo ~15/12 (**automático**: cron one-off 15/12 10:00 ART → `scripts/nvme-writes-check.py` manda el resultado por Telegram): `awk '/nvme0n1 /{print $10}' /proc/diskstats` vs
         `~/.local/state/nvme-writes/baseline.txt` (sectores de 512 B). Meta: bien por debajo de ~41 GB/día.
