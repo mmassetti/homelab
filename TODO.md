@@ -15,8 +15,9 @@ as they come up.
         secretos) — después de la expansión del NAS.
   - [x] Reemplazo de la vista de archivos de CasaOS: File Browser en `archivos.matiasmassetti.com` (2026-12-12).
   - [x] Sacar el puerto 8120 de File Browser del compose (2026-12-12, solo túnel + Access).
-  - [ ] **Samba de CasaOS sin contraseña y escribible como root** sobre `/DATA` (incl. Seagate) → pasar a usuario
-        `matias` con contraseña (sudo + `smbpasswd`), y después sacar CasaOS (6 servicios + :80).
+  - [x] Samba con usuario y contraseña (sin guest ni root) y CasaOS apagado (2026-12-12).
+  - [ ] Opcional: desinstalar CasaOS del todo (binarios en `/usr/bin/casaos*`, `/var/lib/casaos`) — sin
+        `casaos-uninstall`, que ofrece borrar contenedores.
   - [ ] Limpieza opcional ~13 GB: `/opt/docker/backups/pre-migration-20260202_*` (7 GB), tar de Nextcloud (0,8 GB),
         imágenes Docker sin uso (4 GB), `SystemMaxUse=1G` en journald (hoy 3,9 GB).
 

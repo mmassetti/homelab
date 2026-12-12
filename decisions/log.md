@@ -2947,3 +2947,11 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
   (solo túnel → `filebrowser:80`), siempre detrás de Access. Si aparece una alternativa mantenida, migrar.
 - **En casa**: Finder (`smb://192.168.1.119` para el NAS) en vez de la web.
 - **Siguiente**: Samba de la mini PC con usuario y contraseña (sin guest/root), después sacar CasaOS.
+
+## 2026-12-12 — Samba con contraseña y CasaOS apagado
+- **Samba**: las 5 carpetas de CasaOS (guest, escritura, `force user = root`) reemplazadas por `DATA` y `Media` con
+  `valid users = matias` y `map to guest = never` (`/etc/samba/smb.homelab.conf`, incluido desde `smb.conf`; copia
+  previa en `smb.conf.bak-20261212`). Probado desde la Mac con "Usuario registrado".
+- **CasaOS**: los 6 servicios `disable --now` (Matias, desde su terminal). Se libera el puerto 80. No se desinstaló:
+  `casaos-uninstall` ofrece borrar contenedores de Docker. Verificado: 42 contenedores arriba, Samba, Seagate, Archivos y
+  Control OK.

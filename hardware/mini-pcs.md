@@ -23,7 +23,8 @@
 ## Key System Services
 
 - Docker (all containers)
-- CasaOS (6 services: main, gateway, app-management, local-storage, message-bus, user-service)
+- CasaOS: disabled 2026-12-12 (6 units `systemctl disable --now`; revert with `enable --now`). Not uninstalled
+- Samba (`smbd`): shares `DATA` (`/DATA`) and `Media` (`/DATA/Media`, Seagate), `valid users = matias`, no guest (`map to guest = never`), config in `/etc/samba/smb.homelab.conf` (2026-12-12; before that CasaOS shared them guest + read-write as root). Mac: Finder → `smb://192.168.1.239/Media`, "Usuario registrado"
 - Tailscale (node agent)
 - SSH (OpenBSD Secure Shell)
 - cron

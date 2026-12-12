@@ -238,7 +238,8 @@ ever revisited (a future version with a real write API would change the calculus
 in `services/services.md` § Documentation and `decisions/log.md`.
 
 ## System Services (non-Docker)
-- CasaOS (6 services: main, gateway, app-mgmt, local-storage, message-bus, user-service)
+- CasaOS: **disabled 2026-12-12** (`systemctl disable --now`, not uninstalled — don't run `casaos-uninstall`, it offers to delete Docker containers). Replaced by File Browser (`archivos.`) + Finder over Samba
+- Samba (`smbd`): shares `DATA` (`/DATA`) and `Media` (`/DATA/Media`, Seagate), `valid users = matias`, no guest (`map to guest = never`), config in `/etc/samba/smb.homelab.conf` (2026-12-12; before that CasaOS shared them guest + read-write as root). Mac: Finder → `smb://192.168.1.239/Media`, "Usuario registrado"
 - Tailscale (tailscaled)
 - SSH, cron, Docker
 
