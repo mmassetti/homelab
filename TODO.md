@@ -16,6 +16,10 @@ as they come up.
   - [x] Reemplazo de la vista de archivos de CasaOS: File Browser en `archivos.matiasmassetti.com` (2026-12-12).
   - [x] Sacar el puerto 8120 de File Browser del compose (2026-12-12, solo túnel + Access).
   - [x] Samba con usuario y contraseña (sin guest ni root) y CasaOS apagado (2026-12-12).
+  - [ ] **`apt upgrade` (155 paquetes, 24 de seguridad) — cuando termine la expansión del NAS** (decisión de Matias).
+        Ojo: Docker 28→29 (reinicia contenedores; solo homepage y glances usan docker.sock), Compose 2→5, Tailscale.
+        Correr en `tmux`, con `sudo apt -o Dpkg::Options::=--force-confold upgrade -y` (no pisa smb.conf), y después
+        chequear `/var/run/reboot-required` + contenedores.
   - [ ] Opcional: desinstalar CasaOS del todo (binarios en `/usr/bin/casaos*`, `/var/lib/casaos`) — sin
         `casaos-uninstall`, que ofrece borrar contenedores.
   - [ ] Limpieza opcional ~13 GB: `/opt/docker/backups/pre-migration-20260202_*` (7 GB), tar de Nextcloud (0,8 GB),
