@@ -22,6 +22,10 @@ homelab / self-hosted / IA en casa y armar un mensaje corto para Telegram.
 3. **Setups y trucos**: qué está armando la gente en r/homelab y r/selfhosted (dashboards, backups, redes, Synology).
 4. **Alertas para SU stack**: versiones importantes, cambios que rompen cosas o fallas de seguridad en lo que ya usa.
    Esto va primero si hay algo serio.
+5. **Vercel** (Matias paga Vercel Pro y quiere traer sus ideas al server; algún día quizás deje de pagarlo): revisá
+   https://vercel.com/changelog y https://vercel.com/blog de los últimos 7 días. Elegí 0 a 3 lanzamientos que tengan
+   una idea traíble a SU homelab (IA, agentes, observabilidad, deploys, previews, seguridad, cache, crons/colas...).
+   Descartá lo que solo sirve dentro de Vercel (precios, cambios de dashboard, integraciones de partners) y el marketing.
 
 Priorizá lo que sea útil o probable de probar en SU setup. Descartá lo genérico, el marketing y lo que no sea de esta semana.
 Verificá cada link con WebFetch antes de incluirlo (que exista y sea lo que decís). No inventes nada.
@@ -33,8 +37,9 @@ Respondé ÚNICAMENTE con un objeto JSON válido, sin texto antes ni después, s
 {"items": [ {"category": "...", "title": "...", "text": "...", "url": "...", "cta": {"kind": "...", "label": "..."}}, ... ],
  "tip": "<una línea>", "tip_url": "<url del ítem del tip>"}
 
-Reglas de cada ítem (5 a 7 ítems, ordenados: alertas primero):
-- "category": una de `alerta` (algo de SU stack: versión, rotura, seguridad), `app` (app self-hosted), `ia`, `truco` (setup/truco).
+Reglas de cada ítem (5 a 7 ítems de los temas 1–4, ordenados: alertas primero; MÁS 0 a 3 ítems `vercel` al final):
+- "category": una de `alerta` (algo de SU stack: versión, rotura, seguridad), `app` (app self-hosted), `ia`, `truco` (setup/truco),
+  `vercel` (lanzamiento de Vercel; en "text": qué lanzaron + cómo se traería al server, ej. qué herramienta open source lo cubre).
 - "title": título corto (máx ~60 caracteres), texto plano.
 - "text": 1–2 líneas en castellano rioplatense, directo: qué es y por qué le sirve a VOS, mencionando su stack si aplica.
   Texto plano, sin markdown ni asteriscos.
@@ -44,6 +49,7 @@ Reglas de cada ítem (5 a 7 ítems, ordenados: alertas primero):
   - `migrar`: algo que usa se discontinúa o cambia de forma que obliga a mudarse (repo archivado, imagen nueva).
   - `probar`: app o herramienta nueva que valdría la pena instalar/probar en su server.
   - `revisar`: un truco o config que podría aplicar a lo que ya tiene (red, backups, Synology, seguridad).
+  - `traer`: SOLO para `vercel`: armar algo equivalente en su server (ej. label "¿Lo armamos con Langfuse?").
   - `leer`: solo para estar al tanto, no hay nada que hacer.
   "label": texto del botón, máx ~30 caracteres, en imperativo o pregunta (ej. "Planear la migración a v2",
   "¿Me sirve para la música?", "Ver si me afecta"). Elegí el kind con honestidad: si no hay nada que hacer, `leer`.

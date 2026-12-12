@@ -2955,3 +2955,13 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
 - **CasaOS**: los 6 servicios `disable --now` (Matias, desde su terminal). Se libera el puerto 80. No se desinstaló:
   `casaos-uninstall` ofrece borrar contenedores de Docker. Verificado: 42 contenedores arriba, Samba, Seagate, Archivos y
   Control OK.
+
+## 2026-12-12 — Vercel como fuente de ideas para el server
+- **Por qué**: Matias paga Vercel Pro (20 USD/mes), le interesa lo que lanzan (IA, agentes, observabilidad) y quiere
+  traer esas ideas al homelab; a futuro quizás deje de pagarlo.
+- **Qué**: categoría `vercel` (▲) en las Novedades del viernes (0–3 ítems de vercel.com/changelog y /blog, aparte de los
+  5–7 de siempre) y CTA nuevo `traer` → Maestro responde cómo armar algo equivalente self-hosted (sin instalar nada).
+- **Repaso inicial** (blog sep–dic 2026 + changelog de la última semana): 8 ideas cargadas en Control (run 2026-12-12):
+  2FA obligatorio en Vercel desde 20/01/2027, revisión de seguridad semanal, panel de crons, delegaciones durables,
+  pass^k en evals, LiteLLM como gateway, logs centralizados (Dozzle/Loki), rotar tokens estáticos.
+- **Pendiente**: inventario de qué corre hoy en Vercel (para evaluar dejarlo).
