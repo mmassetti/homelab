@@ -480,6 +480,9 @@ as they come up.
       to ~41.8 TB" ticked). UPS USB still to connect (fine mid-expansion). Watcher: `scripts/nas-expansion-watch.py`
       (cron */30, Telegram daily ~10 ART + step change + failure + done; goes quiet when done → then remove the cron line,
       update `hardware/nas.md`, CLAUDE.md, `nas_plan`).
+- [ ] **Try Koito as a self-hosted scrobbler if Last.fm stops working** (noted 2026-12-12). Fallback option only, not
+      urgent: if Last.fm scrobbling breaks or stops being useful, evaluate Koito (self-hosted scrobbler / listening
+      stats) as a replacement for the Navidrome/Feishin music stack. Source: https://github.com/gabehf/Koito
 
 ## Done (kept for context, remove once stale)
 
