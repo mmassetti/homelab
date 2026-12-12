@@ -2926,3 +2926,13 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
   Access no puede volver a pedir login.
 - **Si te pasa con el service worker viejo todavía instalado**: Ctrl/Cmd+Shift+R una vez (saltea el service worker),
   login de Access, y desde ahí se actualiza solo.
+
+## 2026-12-12 — Revisión del NVMe de la mini PC: el disco está bien, subgen lo gastaba
+- **Estado**: 21% ocupado (177/914 GB), LVM ya usa todo el disco, TRIM y unattended-upgrades activos, sin units caídas.
+  SMART sano pero **29% de vida usada** en ~1,5 años: ~41 GB/día escritos en un QLC (Crucial P3 Plus).
+- **Causa principal**: `subgen` escribía en su `/tmp` (capa del contenedor = NVMe) el audio que le manda Bazarr para
+  detectar idioma/transcribir: 44 GB en 2 días. **Arreglo**: `tmpfs: /tmp:size=4g` en el compose (0 RAM en reposo).
+  Contador base guardado en `~/.local/state/nvme-writes/baseline.txt` para medir de nuevo en 2–3 días.
+- **Descartado**: mover las descargas de SABnzbd al NVMe (sería más desgaste en un QLC).
+- **Pendientes** (en `TODO.md`): backup de la mini PC al NAS, `nofail` para el Seagate en fstab, sacar CasaOS, limpieza
+  de ~13 GB (backup de migración de febrero, tar de Nextcloud, imágenes Docker, tope de journald).

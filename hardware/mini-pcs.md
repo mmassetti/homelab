@@ -7,7 +7,11 @@
 - **CPU**: AMD Ryzen 7 8745HS — 8 cores / 16 threads, 3.8 GHz base / 5.1 GHz boost, 16MB L3, 45W TDP
 - **GPU**: AMD Radeon 780M integrated (12 CU, RDNA 3) — used for Jellyfin hardware transcoding (VAAPI). **Not** used by Ollama: gfx1103 isn't in Ollama's supported ROCm list, so it silently falls back to CPU-only inference (confirmed via `ollama.service` logs, verified 2026-08-15)
 - **RAM**: 32GB DDR5 5600MHz (2x16GB dual channel, upgradeable to 64GB)
-- **Storage**: 931.5GB NVMe (LVM: `ubuntu--vg-ubuntu--lv`, ext4, mounted at `/`)
+- **Storage**: 931.5GB NVMe (LVM: `ubuntu--vg-ubuntu--lv`, ext4, mounted at `/`) — Crucial P3 Plus 1TB (`CT1000P3PSSD8`, QLC).
+  SMART 2026-12-12: PASSED, 0 media errors, spare 100%, 32 °C, **29% used** after 12,733 h, 20.5 TB written, 16 unsafe
+  shutdowns (pre-UPS). Was writing ~41 GB/day, more than half from `subgen` `/tmp` → moved to tmpfs the same day.
+  Check wear with `sudo smartctl -a /dev/nvme0` (needs a real terminal; `!` can't prompt for the password)
+- **Power**: mini PC and NAS are both on the UPS (confirmed 2026-12-12)
 - **External Storage**: Seagate 4TB USB 3.0 — `/dev/sda2`, exFAT, mounted at `/DATA/Media` (99% full, legacy media storage)
 - **Network**: 2x 2.5GbE (using `enp1s0`), WiFi 6E (unused), Bluetooth 5.2
 - **IP**: 192.168.1.239 (static via DHCP — default route metric 100)

@@ -19,7 +19,7 @@ All ARR services use Hotio images, share `arr_network`, and use common env (PUID
 | slskd | slskd | 5030 (web), 50300 (P2P listen) | slskd/slskd | /opt/docker/configs/slskd | /mnt/nas/downloads/soulseek/{complete,incomplete} — Soulseek P2P client, added 2026-08-16. Not a hotio image (own env/config conventions), joined to `arr_network` manually. `shares.directories` deliberately empty — download-only, doesn't share the local library back to the network. Credentials (Soulseek account + web UI + API key) in `~/.config/secrets/slskd.env`, not committed. |
 | Soularr | soularr | 8265 (web UI) | mrusse08/soularr | /opt/docker/configs/soularr | /mnt/nas/downloads/soulseek/complete — bridges Lidarr's wanted list to slskd (searches, grabs, tells Lidarr to import), added 2026-08-16. Polls every 300s. Config (incl. both API keys) in `/opt/docker/configs/soularr/config.ini`. |
 | Bazarr | bazarr | 6767 | ghcr.io/hotio/bazarr | /opt/docker/configs/bazarr | /mnt/nas/Series, /mnt/nas/Peliculas |
-| Subgen | subgen | 9000 | mccloud/subgen:cpu | /opt/docker/configs/subgen/models | — (Whisper ASR provider for Bazarr, CPU-only) |
+| Subgen | subgen | 9000 | mccloud/subgen:cpu | /opt/docker/configs/subgen/models | — (Whisper ASR provider for Bazarr, CPU-only). `/tmp` is a 4 GB tmpfs since 2026-12-12: Bazarr's temp audio was ~22 GB/day of NVMe writes |
 | Jellystat | jellystat + jellystat-db | 3002 | cyfershepard/jellystat + postgres:18.1 | /opt/docker/configs/jellystat/{postgres-data,backup-data} | — (Jellyfin stats dashboard) |
 | qBittorrent | qbittorrent | 8080 (web), 6881 (torrent) | ghcr.io/hotio/qbittorrent | /opt/docker/configs/qbittorrent | /mnt/nas/downloads |
 | Prowlarr | prowlarr | 9696 | ghcr.io/hotio/prowlarr | /opt/docker/configs/prowlarr | — |

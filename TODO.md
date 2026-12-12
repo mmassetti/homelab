@@ -6,6 +6,17 @@ as they come up.
 
 ## Open
 
+- [ ] **Mini PC: revisión del NVMe (2026-12-12)** — ver `decisions/log.md`.
+  - [ ] Medir escrituras de nuevo ~15/12: `awk '/nvme0n1 /{print $10}' /proc/diskstats` vs
+        `~/.local/state/nvme-writes/baseline.txt` (sectores de 512 B). Meta: bien por debajo de ~41 GB/día.
+        Si Jellyfin sigue alto, pasar su carpeta de transcodificación a RAM.
+  - [ ] `nofail` en la línea del Seagate (`/DATA/Media`) en `/etc/fstab` — sin eso, si el USB no está, no arranca (sudo).
+  - [ ] Backup nocturno cifrado de la mini PC al NAS (configs de `/opt/docker` sin trickplay/MediaCover, `control.db`,
+        secretos) — después de la expansión del NAS.
+  - [ ] Sacar CasaOS (6 servicios + Samba + :80) tras chequear que nadie usa sus carpetas compartidas.
+  - [ ] Limpieza opcional ~13 GB: `/opt/docker/backups/pre-migration-20260202_*` (7 GB), tar de Nextcloud (0,8 GB),
+        imágenes Docker sin uso (4 GB), `SystemMaxUse=1G` en journald (hoy 3,9 GB).
+
 - [x] **Barbarian (2022) — swapped for a lighter release** (2026-09-14). Was the UHD BluRay
       2160p REMUX (`...HEVC.HYBRID.REMUX-FraMeSToR`, ~49GB) that pushed the NAS to its
       free-space limit. Switched the movie's quality profile from "2160p Remux" to
