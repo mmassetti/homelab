@@ -43,8 +43,10 @@ Regla: después de cada commit, **push**. Antes del primer push de algo nuevo, r
    habilite el soporte de UPS por la API de DSM (`SYNO.Core.ExternalDevice.UPS`, apagado ordenado a los ~5 min).
 3. **qBittorrent en las acciones**: falta guardar usuario/contraseña del WebUI en `~/.config/secrets/` para sumar
    "pausar/reanudar torrents" (hoy solo SABnzbd).
-4. **App Android Maestro** (2026-12-12): APK v0.2 publicado (control → Voz y pantalla de casa → 📱). "Che Maestro"
-   con Vosk en el celular (Picovoice descartado: sin plan gratis). Falta la prueba real en el S23 y medir batería.
+4. **App Android Maestro** (2026-12-12): v0.7 instalada en el S23 y andando. Vosk en el celular (2 niveles + Whisper
+   confirma), mic continuo nombre→pregunta, habla en streaming con ElevenLabs Flash. La app reporta latido/historial/
+   tiempos al server → tarjeta "📱 App Maestro" en control: mirar ahí antes de pedir capturas. Abierto: "habla arriba
+   de su propia voz" (sin reproducir; candado + registro de audios en v0.6) y la home a veces no detecta.
 5. **Voz manos libres**: "Che Maestro" con Whisper local ya anda (probado en Chromium con mic simulado). Falta la
    prueba real en el S23 (y después en la tablet de pared, si se compra) — ver `TODO.md`.
 
