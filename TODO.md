@@ -60,14 +60,9 @@ as they come up.
       as a stopgap. Search again once free space allows; `Rock and Roll Circus` (1080p,
       grabbed 2026-08-20) and `Cerati — Fuerza Natural Tour` don't have this constraint, much
       smaller.
-- [ ] **11 movies added to Radarr 2026-08-16, check search results** — Wrong Man (1956), Ghost
-      World (2001), Drunken Angel (1948), Boss of It All (2006), Fifth Estate (2013),
-      Counterfeiters (2007), Mifune (1999), Wind Rises (2013), All About My Mother (1999),
-      Eternity and a Day (1998), Idiots and Angels (2011) — these were empty NAS folders
-      (only a leftover subtitle/nfo) that Jellyfin had never scanned. Some are obscure/older
-      enough a release may never show up automatically — check `Activity > Queue` / wanted
-      list in a few days. See decision log 2026-08-16 for the full "21 unscanned NAS folders"
-      investigation.
+- [ ] **Mifune (1999) — still missing in Radarr** — last one of the 11 empty-folder movies added
+      2026-08-16; the other 10 were downloaded (checked via Radarr API 2026-12-12). Obscure release: try a manual
+      search / Prowlarr interactive search, or accept it may never appear. Decision log 2026-08-16 has the history.
 - [x] **Cinemateca frontend fixed — self-hosted, dropped Vercel** (2026-08-16). Was
       `pelis.matiasmassetti.com` (Vercel) → CORS error hitting the Access-protected
       `cinemateca.matiasmassetti.com` API. Now built + served from the same container
@@ -449,10 +444,9 @@ as they come up.
       one-time prompts interactively), drive from claude.ai/code or the Claude app. Docs:
       code.claude.com/docs/en/desktop.md, code.claude.com/docs/en/remote-control.md
 
-- [ ] **Centro de control — phase 3: actions with confirmation** — **v1 DONE 2026-12-11** (restart media containers, SABnzbd pause/resume, approve Jellyseerr request, Radarr/Sonarr re-search; confirm button / spoken "sí"; SQLite log `data/control.db`). Pending: qBittorrent pause (needs WebUI creds in secrets), more actions as needed. Original notes: (2026-12-10). Chat is read-only today
-      (`~/Code/centro-control`). Next: let Claude propose an action (restart container, retry/remove a queue item,
-      request a movie) and run it only after a "Hacerlo" button click. Also: qBittorrent API in `hl` (needs WebUI
-      creds), keep `config.json` → `nas_plan` updated as the expansion progresses, maybe retire Homepage.
+- [ ] **qBittorrent pause/resume as a Control action** — the only piece left from "phase 3". Needs the qBittorrent
+      WebUI user/password saved in `~/.config/secrets/` (Matias), then add it to `actions.py` (`ACTIONS`/`EXEC`) and to
+      `hl` (read-only queue). ~20 min once the creds exist.
 - [ ] **Update the personal landing matiasmassetti.com** (asked 2026-12-10) — it's very outdated (Netlify site
       `matiasmassetti`, HTTPS fixed 2026-12-10). Most of Matias's current projects are listed on
       **alloy.com.ar**, a site he runs with friends to take on small projects (not started yet; most projects
@@ -485,6 +479,13 @@ as they come up.
       stats) to replace Last.fm scrobbling for Navidrome/Feishin. Source: https://github.com/gabehf/Koito
 
 ## Done (kept for context, remove once stale)
+
+- [x] **Centro de control — phase 3: actions with confirmation** — v1 2026-12-11 (restart media containers, SABnzbd
+      pause/resume, approve Jellyseerr request, Radarr/Sonarr re-search; button or spoken "sí"; log in `data/control.db`).
+      **Extended 2026-12-12 with the "delegado"**: Maestro proposes a change to `~/homelab`, Matias confirms the task, a
+      sandboxed Claude Code works in a git worktree, Matias reviews the flagged diff → apply = commit + push
+      (`centro-control/delegate.py`, decision log 2026-12-12). Left open separately: qBittorrent action; widening the
+      delegate to `/opt/docker` ("option B") once it has been used a few times.
 
 - [x] Radarr/Sonarr Telegram notifications (2026-08-11)
 - [x] Jellyfin "now playing" Telegram notification via Webhook plugin (2026-08-11)
