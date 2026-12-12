@@ -466,7 +466,8 @@ as they come up.
       2. Home screen sometimes doesn't detect — check the card's log for "Micrófono ocupado".
       3. Measure battery over a full day.
       4. Barge-in (talk over the answer to stop it; needs echo cancellation). For now: "Callar" in the notification.
-      5. Wall tablet (portrait layout of the voice bar) when it arrives; maybe a 2nd listening point (Shield / room mic).
+      5. Control PWA hands-free (🎙️, 2026-12-12): confirm on the S23; only listens while open/visible.
+      6. Wall tablet (portrait layout of the voice bar) when it arrives; maybe a 2nd listening point (Shield / room mic).
       qBittorrent pause action still needs WebUI creds (see phase 3 item). Own agent loop on the API: dropped
       (Matias, 2026-12-11: "lo del loop no hace falta").
 - [ ] **Conectar USB de la UPS al NAS antes de expandir el pool** (2026-12-11). SMART ×4 OK; pool healthy. DSM shows

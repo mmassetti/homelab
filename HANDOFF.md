@@ -47,8 +47,10 @@ Regla: después de cada commit, **push**. Antes del primer push de algo nuevo, r
    confirma), mic continuo nombre→pregunta, habla en streaming con ElevenLabs Flash. La app reporta latido/historial/
    tiempos al server → tarjeta "📱 App Maestro" en control: mirar ahí antes de pedir capturas. Abierto: "habla arriba
    de su propia voz" (sin reproducir; candado + registro de audios en v0.6) y la home a veces no detecta.
-5. **Voz manos libres**: "Che Maestro" con Whisper local ya anda (probado en Chromium con mic simulado). Falta la
-   prueba real en el S23 (y después en la tablet de pared, si se compra) — ver `TODO.md`.
+5. **Control manos libres** (2026-12-12): en la PWA instalada, botón 🎙️ (prendido por defecto en modo app) →
+   "Che Maestro, …" sin tocar nada, respuesta hablada en streaming (voz Flash), 6 s de seguimiento. Solo escucha con
+   Control abierto y en pantalla → NO reemplaza a la app Android. Probado con mic simulado; falta prueba real en el S23
+   (Matias la va a hacer y avisa).
 
 ## 4. El harness de Claudio — estado
 
