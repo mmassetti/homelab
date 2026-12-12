@@ -482,7 +482,7 @@ as they come up.
       update `hardware/nas.md`, CLAUDE.md, `nas_plan`).
 - [ ] **Try Koito as a self-hosted scrobbler if Last.fm stops working** (noted 2026-12-12). Fallback option only, not
       urgent: if Last.fm scrobbling breaks or stops being useful, evaluate Koito (self-hosted scrobbler / listening
-      stats) as a replacement for the Navidrome/Feishin music stack. Source: https://github.com/gabehf/Koito
+      stats) to replace Last.fm scrobbling for Navidrome/Feishin. Source: https://github.com/gabehf/Koito
 
 ## Done (kept for context, remove once stale)
 
