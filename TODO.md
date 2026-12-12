@@ -10,7 +10,7 @@ as they come up.
   - [ ] Medir escrituras de nuevo ~15/12: `awk '/nvme0n1 /{print $10}' /proc/diskstats` vs
         `~/.local/state/nvme-writes/baseline.txt` (sectores de 512 B). Meta: bien por debajo de ~41 GB/día.
         Si Jellyfin sigue alto, pasar su carpeta de transcodificación a RAM.
-  - [ ] `nofail` en la línea del Seagate (`/DATA/Media`) en `/etc/fstab` — sin eso, si el USB no está, no arranca (sudo).
+  - [x] `nofail,x-systemd.device-timeout=10s` en la línea del Seagate en `/etc/fstab` (2026-12-12; respaldo `fstab.bak-20261212`).
   - [ ] Backup nocturno cifrado de la mini PC al NAS (configs de `/opt/docker` sin trickplay/MediaCover, `control.db`,
         secretos) — después de la expansión del NAS.
   - [x] Reemplazo de la vista de archivos de CasaOS: File Browser en `archivos.matiasmassetti.com` (2026-12-12).
