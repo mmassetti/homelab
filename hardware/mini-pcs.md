@@ -15,8 +15,8 @@
 - **External Storage**: Seagate 4TB USB 3.0 — `/dev/sda2`, exFAT, mounted at `/DATA/Media` (99% full, legacy media storage)
 - **Network**: 2x 2.5GbE (using `enp1s0`), WiFi 6E (unused), Bluetooth 5.2
 - **IP**: 192.168.1.239 (static via DHCP — default route metric 100)
-- **Tailscale IP**: 100.118.87.121
-- **OS**: Ubuntu Server 24.04.2 LTS (Noble Numbat), kernel 6.8.0-94-generic
+- **Tailscale IP**: 100.112.136.118
+- **OS**: Ubuntu Server 24.04.2 LTS (Noble Numbat), kernel 6.8.0-155-generic (verified 2026-12-12)
 - **Power**: ~30-50W typical, ~70W max, runs 24/7
 - **Location**: Office, headless
 

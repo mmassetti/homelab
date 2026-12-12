@@ -9,7 +9,7 @@
 ### Mini PC — Beelink SER8
 - **CPU**: AMD Ryzen 7 8745HS (8c/16t, 3.8/5.1 GHz) | **RAM**: 32GB DDR5 | **GPU**: Radeon 780M (RDNA 3)
 - **Storage**: 931.5GB NVMe (LVM, ext4, `/`) + Seagate 4TB USB at `/DATA/Media` (exFAT, 99% full, legacy)
-- **OS**: Ubuntu Server 24.04.2 LTS, kernel 6.8.0-94-generic
+- **OS**: Ubuntu Server 24.04.2 LTS, kernel 6.8.0-155-generic (verified 2026-12-12)
 - **IP**: 192.168.1.239 | **Tailscale**: 100.112.136.118 | **Hostname**: `homelab` | **SSH**: `ssh matias@homelab` (MagicDNS)
 - Runs 24/7, ~30-50W, headless, 2x 2.5GbE (using enp1s0)
 

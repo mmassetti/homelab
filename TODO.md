@@ -7,7 +7,7 @@ as they come up.
 ## Open
 
 - [ ] **Mini PC: revisión del NVMe (2026-12-12)** — ver `decisions/log.md`.
-  - [ ] Medir escrituras de nuevo ~15/12: `awk '/nvme0n1 /{print $10}' /proc/diskstats` vs
+  - [ ] Medir escrituras de nuevo ~15/12 (**automático**: cron one-off 15/12 10:00 ART → `scripts/nvme-writes-check.py` manda el resultado por Telegram): `awk '/nvme0n1 /{print $10}' /proc/diskstats` vs
         `~/.local/state/nvme-writes/baseline.txt` (sectores de 512 B). Meta: bien por debajo de ~41 GB/día.
         Si Jellyfin sigue alto, pasar su carpeta de transcodificación a RAM.
   - [x] `nofail,x-systemd.device-timeout=10s` en la línea del Seagate en `/etc/fstab` (2026-12-12; respaldo `fstab.bak-20261212`).
