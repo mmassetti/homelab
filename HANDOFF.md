@@ -43,9 +43,8 @@ Regla: después de cada commit, **push**. Antes del primer push de algo nuevo, r
    habilite el soporte de UPS por la API de DSM (`SYNO.Core.ExternalDevice.UPS`, apagado ordenado a los ~5 min).
 3. **qBittorrent en las acciones**: falta guardar usuario/contraseña del WebUI en `~/.config/secrets/` para sumar
    "pausar/reanudar torrents" (hoy solo SABnzbd).
-4. **App Android Maestro** (2026-12-11): código y server listos; falta que Matias entrene "che maestro" en
-   console.picovoice.ai (Spanish/Android) y deje el `.ppn`/zip + `picovoice.env` en `~/.config/secrets/`, después
-   `~/Code/maestro-android/build.sh` y se instala desde control.
+4. **App Android Maestro** (2026-12-12): APK v0.2 publicado (control → Voz y pantalla de casa → 📱). "Che Maestro"
+   con Vosk en el celular (Picovoice descartado: sin plan gratis). Falta la prueba real en el S23 y medir batería.
 5. **Voz manos libres**: "Che Maestro" con Whisper local ya anda (probado en Chromium con mic simulado). Falta la
    prueba real en el S23 (y después en la tablet de pared, si se compra) — ver `TODO.md`.
 

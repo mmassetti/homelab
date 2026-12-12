@@ -480,7 +480,8 @@ as they come up.
       2. Phase 3 actions (item above) with **spoken confirmation** ("¿Reinicio Radarr? Decí sí") + an action log; small
          allowlist of safe actions first, never destructive ones by voice.
       2b. 🚧 Android app (`~/Code/maestro-android`, 2026-12-11): always-on "Che Maestro" with Porcupine in a
-         foreground service, phone locked. Built; waiting for the trained `.ppn` + Picovoice AccessKey, then install/test.
+         foreground service, phone locked. v0.2 uses Vosk on the phone (Picovoice has no free plan anymore). APK published;
+         pending: install + real test on the S23, measure battery over a day.
       3. Conversation flow: follow-ups without repeating the wake word, barge-in (talk over the answer to stop it).
       4. Maybe a second listening point (phone shortcut / Shield / small mic in another room).
       Good excuse for the "harness" learning track (own agent loop, tools, permissions, evals).

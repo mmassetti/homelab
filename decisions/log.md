@@ -2877,3 +2877,10 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
   apps con servicio de micrófono. Porcupine > openWakeWord en precisión/batería/tiempo; queda aislado para cambiarlo.
 - **Seguridad**: la AccessKey no va en el APK ni en git (la app la pide con el PIN a `/api/app/config`); el APK se
   baja solo detrás de Cloudflare Access; nada nuevo expuesto (el celular entra por WiFi de casa o Tailscale).
+
+## 2026-12-12 — "Che Maestro" en Android: Vosk en vez de Porcupine
+- Picovoice ya no tiene plan gratis personal (solo prueba comercial que se aprueba a mano); no corresponde declarar un
+  uso comercial. Se pasó a **Vosk** (Apache-2.0, offline, modelo small-es): sin cuenta ni clave, nada que vence.
+- Calibrado con audios reales en la mini PC: gramática cerrada = falsas alarmas en casi todo; vocabulario completo +
+  regla sobre el texto ("se maestro" es como el modelo escribe "che maestro") = 39/39. Compuerta de energía para que
+  en silencio no trabaje. Si la batería no da, plan B: openWakeWord entrenado (más trabajo).
