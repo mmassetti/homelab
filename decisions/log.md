@@ -2905,3 +2905,10 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
   los links de la tarea confirmada; sin buscador ni terminal. Motivo: los scripts de este repo los corre cron, y una
   página con instrucciones escondidas no debe poder colar un `curl | bash`. Defensa en capas: el prompt, los permisos
   duros de Claude Code (probados), los avisos en el diff y la revisión humana.
+
+## 2026-12-12 — Last.fm exige Pro para la API (salvo scrobbling): sin cambios
+- **Contexto**: desde 2026-12-01 Last.fm pide Pro para todos los métodos de la API excepto los de scrobbling/auth, y
+  para crear claves nuevas. Se revisó el anuncio contra nuestro uso.
+- **Decisión**: no tocar nada. El scrobbling de Navidrome sigue andando con la clave existente; solo se pierde metadata
+  (bios y "similar artists"), que queda cacheada para los artistas ya vistos. No borrar ni regenerar la clave.
+  Lidarr no usa Last.fm. Opcional: ListenBrainz para "similares". Detalle en `services/services.md` § Navidrome Notes.

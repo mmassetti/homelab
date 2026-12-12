@@ -166,6 +166,16 @@ Jellyseerr (request) → Radarr/Sonarr (search via Prowlarr) → qBittorrent/SAB
   Enables automatic artist images/bio going forward (no more manual Wikipedia fetches per
   artist) plus "similar artists" and, once Matias links his account from Navidrome's Personal
   Settings, scrobbling. ListenBrainz still not configured (Last.fm covers the same need).
+- **Last.fm API change (2026-12-01)**: Last.fm ahora exige Pro para todos los métodos de la API
+  salvo scrobbling (`track.scrobble`, `track.updateNowPlaying`, `track.removeNowPlaying`,
+  `auth.getSession`, `auth.getToken`, `auth.getMobileSession`) y para crear claves nuevas.
+  Nuestra clave existente ("matias-homelab") sigue scrobbleando gratis sin hacer nada. Lo que
+  probablemente se pierde en Navidrome: bios y "similar artists" (artist.getInfo/getSimilar),
+  que quedan cacheados para artistas ya vistos; las imágenes de artista siguen por Deezer +
+  carga manual. NO borrar ni regenerar la clave: una nueva requiere Pro. Pendiente opcional:
+  configurar ListenBrainz para "similares" (verificar soporte en Navidrome 0.63.2). Lidarr no
+  usa Last.fm (sin import lists ni notificaciones). Fuente:
+  https://support.last.fm/t/api-update-pro-will-not-be-required-to-use-scrobbling-methods/121188
 - **Artist images (added 2026-08-20)**: with Last.fm/ListenBrainz not configured, none of the
   7 artist folders had any local art either, so Navidrome had nothing to show for artist
   photos. Fetched one photo per artist from Wikipedia/Wikimedia Commons and saved as
