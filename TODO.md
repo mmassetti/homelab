@@ -36,6 +36,21 @@ as they come up.
   - [ ] Hacerlo después de la expansión del pool (2x16TB) — ver ítem de expansión y el del mirror
         `Google Drive Sync/` (rclone) más abajo.
 
+- [ ] **Chequeo profundo de seguridad de todo el server (anotado 2026-12-12)** — auditoría completa de la mini PC,
+      el stack Docker, el NAS y lo que está expuesto a internet. Hacerlo desde Claude Code en la terminal.
+  - [ ] Exposición pública: revisar cada hostname del Cloudflare Tunnel (lista viva en
+        `subdominios.matiasmassetti.com`) y confirmar que todo lo que no es público a propósito tenga
+        Cloudflare Access (ej.: `ricota-api` es bypass a propósito). Buscar puertos abiertos en el router.
+  - [ ] Host: SSH (solo claves, sin root), firewall, updates pendientes, usuarios/sudo, servicios de CasaOS
+        que sigan escuchando, Tailscale (ACLs y dispositivos viejos).
+  - [ ] Docker: contenedores con `privileged`, `docker.sock` montado, puertos publicados en `0.0.0.0` que no
+        hagan falta, imágenes sin actualizar o en `latest`, secretos en texto plano en el compose
+        (ej.: `IDM_ADMIN_PASSWORD` de OpenCloud).
+  - [ ] Apps: contraseñas y 2FA en Jellyfin, Jellyseerr, OpenCloud, *arr, qBittorrent, SABnzbd, filebrowser;
+        rotar API keys/tokens viejos.
+  - [ ] NAS (Synology): 2FA en DSM, usuario admin deshabilitado, permisos de shares NFS/SMB, versión de DSM,
+        snapshots como defensa contra ransomware.
+
 - [x] **Barbarian (2022) — swapped for a lighter release** (2026-09-14). Was the UHD BluRay
       2160p REMUX (`...HEVC.HYBRID.REMUX-FraMeSToR`, ~49GB) that pushed the NAS to its
       free-space limit. Switched the movie's quality profile from "2160p Remux" to
