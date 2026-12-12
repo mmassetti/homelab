@@ -224,6 +224,8 @@ from "had seen the movie before, in general" (independent booleans, both togglea
 Add/Edit form and the item detail page) — scoped to standalone items, not box sets/collections.
 Full history in the repo's own commits (`~/Code/media-tracker-api`, pushed via SSH — the HTTPS
 remote has no stored credential from this session).
+**2026-12-12**: "Failed to fetch" after the 7-day Access session = the PWA service worker serving `index.html`
+from cache; fixed (no navigation fallback). Rule: PWAs behind Access must never answer navigations from the SW.
 
 ## Documentation — LeafWiki tried and dropped (2026-08-15, same day)
 Trialed as a wiki layer over `~/homelab`'s docs; dropped because its Markdown import is

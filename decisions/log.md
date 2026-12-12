@@ -2912,3 +2912,17 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
 - **Decisión**: no tocar nada. El scrobbling de Navidrome sigue andando con la clave existente; solo se pierde metadata
   (bios y "similar artists"), que queda cacheada para los artistas ya vistos. No borrar ni regenerar la clave.
   Lidarr no usa Last.fm. Opcional: ListenBrainz para "similares". Detalle en `services/services.md` § Navidrome Notes.
+
+## 2026-12-12 — Colección: "Failed to fetch" era el service worker, no la API
+- **Síntoma**: coleccion.matiasmassetti.com mostraba "Failed to load collection / Failed to fetch" y la API andaba
+  perfecto (200 local, sin errores en el log).
+- **Causa**: el service worker de la PWA guardaba `index.html` y respondía él toda apertura de página. Cuando vencía la
+  sesión de Cloudflare Access (7 días), la página cargaba igual desde el cache y cada llamada a `/api` rebotaba en el
+  login de Access (redirect a otro dominio). El arreglo de octubre ("recargar una vez") también recargaba desde el cache.
+- **Arreglo** (repo `media-tracker-api`): sin `index.html` en el precache ni fallback de navegación, `autoUpdate` +
+  `skipWaiting`, y la marca anti-loop se borra después de una llamada exitosa. De paso: el CSP no dejaba al service
+  worker cachear pósters de `image.tmdb.org`.
+- **Regla para cualquier app detrás de Access con PWA**: el service worker nunca debe responder navegaciones; si no,
+  Access no puede volver a pedir login.
+- **Si te pasa con el service worker viejo todavía instalado**: Ctrl/Cmd+Shift+R una vez (saltea el service worker),
+  login de Access, y desde ahí se actualiza solo.
