@@ -528,6 +528,12 @@ as they come up.
       subir/pegar imágenes en el chat del dashboard (Centro de control) para que el asistente las vea (capturas de
       errores, fotos, etc.). Hoy el chat solo acepta texto. Pendiente de diseñar: upload desde navegador/celular, límite
       de tamaño, y pasarlas al modelo como bloques de imagen. Código del dashboard en `~/Code/centro-control`.
+- [ ] **Lidarr: sacar de la cola el Bee Gees — Spicks and Specks trabado (anotado 2026-12-12)** — el torrent
+      `Bee Gees - Spicks And Specks - [FLAC]-[TFM]` (511 MB, qBittorrent, indexer 1337x) terminó de bajar el 12/12 pero
+      quedó en `importFailed`: trae 26 temas y el release monitoreado del álbum tiene 17, match 64,8% (mínimo 80%).
+      Pasos: Lidarr → Activity → Queue → X en la fila → marcar "Remove from Download Client" + "Blocklist Release" →
+      Remove. El álbum (Lidarr albumId 213) sigue monitoreado: si no se quiere más, desmonitorearlo en
+      Artist → Bee Gees → Spicks and Specks; si no, Lidarr va a buscar otra versión.
 
 ## Done (kept for context, remove once stale)
 
