@@ -525,6 +525,15 @@ as they come up.
       to ~41.8 TB" ticked). UPS USB still to connect (fine mid-expansion). Watcher: `scripts/nas-expansion-watch.py`
       (cron */30, Telegram daily ~10 ART + step change + failure + done; goes quiet when done → then remove the cron line,
       update `hardware/nas.md`, CLAUDE.md, `nas_plan`).
+      **Update 2026-12-12 ~03:45 ART:** Matias checked it in person ("está bien", cable plugged in), but DSM still
+      doesn't see it: `SYNO.Core.ExternalDevice.UPS get` → `enable: false`, `usb_ups_connect: false`,
+      `status: usb_ups_status_unknown`, no model/charge. Power-wise NAS + mini PC are on the UPS; what's missing is the
+      **data link** (without it the NAS won't shut down cleanly on a long outage). Next time:
+      1. DSM → Panel de control → Hardware y energía → UPS → "Habilitar compatibilidad con UPS", tipo UPS local (USB),
+         apagado seguro a los ~5 min en batería (or Claude via API, as planned above).
+      2. If DSM still says no UPS: other NAS USB port, and make sure it's the UPS's own USB **data** cable (many USB-B
+         cables are charge-only); some UPS models need their USB/comm port enabled on the front panel.
+      3. Done when the API returns `usb_ups_connect: true` + model + charge % (check: see `hardware/nas.md` → UPS).
 - [ ] **Try Koito as a self-hosted scrobbler if Last.fm stops working** (noted 2026-12-12). Fallback option only, not
       urgent: if Last.fm scrobbling breaks or stops being useful, evaluate Koito (self-hosted scrobbler / listening
       stats) to replace Last.fm scrobbling for Navidrome/Feishin. Source: https://github.com/gabehf/Koito

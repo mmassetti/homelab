@@ -37,6 +37,20 @@ policy is `SYNO.Core.RecycleBin` + `SYNO.Core.TaskScheduler`, not under `SYNO.Co
    `docker start opencloud qbittorrent sabnzbd`. OpenCloud logs NATS errors for the first ~30s
    while it starts up, then they stop.
 
+## UPS
+- **Power**: NAS and mini PC are both plugged into the UPS (confirmed 2026-12-12, `hardware/mini-pcs.md`).
+- **Data link (USB → NAS): NOT working yet.** As of 2026-12-12 the cable is reportedly connected but DSM reports
+  `enable: false`, `usb_ups_connect: false`, `status: usb_ups_status_unknown` (no model, charge 0). So on a long outage
+  the NAS runs until the battery dies and shuts down hard. Pending in `TODO.md` ("Conectar USB de la UPS al NAS").
+- **Goal config**: DSM → Panel de control → Hardware y energía → UPS → enable UPS support, **local USB UPS**, safe
+  shutdown after ~5 min on battery. Optional later: make the NAS a network UPS server so the mini PC (NUT client) also
+  shuts down cleanly.
+- **Check from the mini PC** (DSM API, account in `~/.config/secrets/synology_admin.env`, same login as
+  `centro-control/collect.py` → `pool()`): `entry.cgi?api=SYNO.Core.ExternalDevice.UPS&version=1&method=get` →
+  healthy = `enable: true`, `usb_ups_connect: true`, `model` filled, `charge` > 0.
+- **If it isn't detected**: try the other USB port, use the UPS's own USB data cable (charge-only USB-B cables are
+  common), and check whether the UPS needs its USB/comm port enabled.
+
 ## Drives
 
 | Bay | Drive | Size | Type | Status |
