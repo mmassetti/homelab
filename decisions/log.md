@@ -2895,3 +2895,13 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
   solo título + URL y pide leer el link → esa respuesta queda marcada como "leyó la web" y no puede escribir memorias.
 - **Backfill**: la tanda del 11/12 se cargó desde `last-run.json` y la primera (corrida de prueba del 10/12) desde el
   log de la sesión de Claude Code que la corrió (`~/.claude/projects/…/*.jsonl`). CTAs de ambas puestos a mano.
+
+## 2026-12-12 — Fase 3: "delegado" para cambios en ~/homelab
+- **Decisión**: Maestro puede proponer un cambio en el repo `~/homelab` (`delegate_task`). Lo hace un Claude Code
+  aparte, con dos confirmaciones de Matias: primero la tarea y después el diff. Recién al aplicar hay commit y push.
+- **Por qué**: Maestro investigaba bien pero terminaba con "pegale esto a Claude Code en la terminal". Las 6 acciones
+  fijas no cubren "anotalo en la documentación".
+- **Alcance v1**: solo `~/homelab`, sin `/opt/docker` ni `~/Code` (se evalúa después). Web acotada a los dominios de
+  los links de la tarea confirmada; sin buscador ni terminal. Motivo: los scripts de este repo los corre cron, y una
+  página con instrucciones escondidas no debe poder colar un `curl | bash`. Defensa en capas: el prompt, los permisos
+  duros de Claude Code (probados), los avisos en el diff y la revisión humana.

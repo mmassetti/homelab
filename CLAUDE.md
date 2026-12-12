@@ -161,7 +161,7 @@ starting playback; dimmed and silent 23–8 h ART. **Voice (2026-12-10 night)**:
 briefing and optional "Che Maestro" wake phrase (speech-to-text = local faster-whisper on the mini PC, `stt.py`; audio never leaves the LAN); answers spoken with ElevenLabs (eleven_v3, daily rotation Tomás/Rita/Sol/Valeria, key in
 `~/.config/secrets/elevenlabs.env`). Chat/voice Claude now also has WebSearch/WebFetch (still can't modify the server).
 Control got a ⌘K palette with instant library search, "Afuera" (weather/dollar/football/agenda), "Qué pasó"
-timeline and "Pantalla de casa" (PIN/voice). Phase 3 v1 live (2026-12-11): Claude can only *propose* allowlisted actions (`propose_action`); Matias confirms with a button or by saying "sí" on the display; log in `data/control.db`.
+timeline and "Pantalla de casa" (PIN/voice). Phase 3 v1 live (2026-12-11): Claude can only *propose* allowlisted actions (`propose_action`); Matias confirms with a button or by saying "sí" on the display; log in `data/control.db`. **Delegate (2026-12-12)**: for small changes to *this repo* (`~/homelab` only) Maestro proposes a task (`delegate_task`) → Matias confirms in Control → a sandboxed `claude -p` (no Bash, edits only in a git worktree, WebFetch only to the task's URL domains) works on branch `maestro/<id>` → Matias reviews the flagged diff → Apply = commit + ff `main` + push. Commits from it say "Delegado desde Maestro".
 Harness extras (2026-12-11): output guardrail (`guard.py`), pre-warmed Claude for voice (`warm.py`), memory across
 conversations (`memory.py`, 🧠 card; never saved from web content), weekly evals (cron Sun 06:00 ART, `evals/weekly.py`,
 Telegram only on regressions, ~480k tokens of the Claude plan).
