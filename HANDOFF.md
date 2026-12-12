@@ -1,6 +1,6 @@
 # Handoff — retomar el trabajo (con otra cuenta de Claude o en otra sesión)
 
-> Escrito 2026-12-11 al cerrar una sesión larga. Para Matias y para el próximo Claude.
+> Escrito 2026-12-11 al cerrar una sesión larga; actualizado 2026-12-12 (novedades, delegado, home nueva). Para Matias y para el próximo Claude.
 > Repo **público**: acá no van claves, PIN, chat IDs ni datos personales (están en `~/.config/secrets/` y en `.env` sin git).
 
 ## 1. Cambiar de cuenta de Claude (~5 min)
@@ -52,6 +52,11 @@ Regla: después de cada commit, **push**. Antes del primer push de algo nuevo, r
    Control abierto y en pantalla → NO reemplaza a la app Android. Probado con mic simulado; falta prueba real en el S23
    (Matias la va a hacer y avisa).
 
+6. **Novedades del viernes con el prompt nuevo** (2026-12-12): primera corrida real el **viernes 18/12 16:30 ART**.
+   Ahora devuelve ítems con CTA, se guardan en `centro-control/data/control.db` (`news_items`) y el prompt lee lo que
+   Matias guardó/hizo/descartó (`news.py feedback`). Revisar ese día: llegó el Telegram, la tarjeta muestra la tanda
+   nueva con botones, `/tmp/homelab-news.log` sin errores. Prueba previa: `DRY_RUN=1 scripts/homelab-news.sh`.
+
 ## 4. El harness de Claudio — estado
 
 Claudio = `claude -p` envuelto por `~/Code/centro-control/server.py`. Piezas (detalle y números en su README):
@@ -69,6 +74,8 @@ Claudio = `claude -p` envuelto por `~/Code/centro-control/server.py`. Piezas (de
 | Claude precalentado para preguntas de voz nuevas | `warm.py` | ✅ |
 | Memoria entre conversaciones (remember/forget, vencimiento) | `memory.py`, `evals/test_memory.py` | ✅ |
 | Métricas por respuesta (vueltas, tokens, caché, costo equiv.) | historial + `logs/usage.jsonl` | ✅ |
+| **Delegado** (fase 3 ampliada): cambios en `~/homelab` con 2 confirmaciones (tarea → diff) | `delegate.py` + `delegate_task`; worktree aislado, sin Bash, web solo a dominios de la tarea; `evals/test_delegate.py --live` | ✅ v1, solo `~/homelab` (ampliar a `/opt/docker` = opción B, más adelante) |
+| Novedades guardadas + CTAs + aprendizaje por feedback | `news.py`, `scripts/homelab-news*.{sh,md}` | ✅ |
 
 **Próximos pasos propuestos** (en este orden):
 1. ~~**Guardrail de salida**~~ ✅ hecho 2026-12-11 (`guard.py`, eval `guard-canario`).
@@ -83,6 +90,8 @@ Objetivo de fondo: **manejar el server hablando, sin tipear** (ver `TODO.md`).
 
 - **Claude nunca confirma acciones él mismo**: confirma Matias (botón o "sí"). El clasificador de permisos de Claude
   Code lo bloquea y está bien.
+- **Delegaciones**: solo Matias las confirma y aplica, desde Control (no desde la pantalla). Los tests del delegado usan
+  un repo y una base descartables y no escriben en "Qué pasó"; nunca correrlos contra `~/homelab`.
 - **No bajar imágenes de Docker ni instalar paquetes nuevos sin OK explícito** de Matias.
 - **Nada nuevo público** sin Cloudflare Access primero (Access → ingress del túnel → CNAME). Phoenix es solo LAN.
 - Secretos solo en `~/.config/secrets/`, `/opt/docker/.env`, `centro-control/observability/.env`; nunca en repos ni
