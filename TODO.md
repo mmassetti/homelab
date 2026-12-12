@@ -481,6 +481,10 @@ as they come up.
 - [ ] **Try Koito as a self-hosted scrobbler if Last.fm stops working** (noted 2026-12-12). Fallback option only, not
       urgent: if Last.fm scrobbling breaks or stops being useful, evaluate Koito (self-hosted scrobbler / listening
       stats) to replace Last.fm scrobbling for Navidrome/Feishin. Source: https://github.com/gabehf/Koito
+- [ ] **Centro de control: poder adjuntar imágenes en el chat de Maestro** (asked 2026-12-12). Matias necesita poder
+      subir/pegar imágenes en el chat del dashboard (Centro de control) para que el asistente las vea (capturas de
+      errores, fotos, etc.). Hoy el chat solo acepta texto. Pendiente de diseñar: upload desde navegador/celular, límite
+      de tamaño, y pasarlas al modelo como bloques de imagen. Código del dashboard en `~/Code/centro-control`.
 
 ## Done (kept for context, remove once stale)
 
