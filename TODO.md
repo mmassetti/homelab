@@ -14,7 +14,7 @@ as they come up.
   - [ ] Backup nocturno cifrado de la mini PC al NAS (configs de `/opt/docker` sin trickplay/MediaCover, `control.db`,
         secretos) — después de la expansión del NAS.
   - [x] Reemplazo de la vista de archivos de CasaOS: File Browser en `archivos.matiasmassetti.com` (2026-12-12).
-  - [ ] Sacar el puerto 8120 de File Browser del compose (que quede solo por el túnel).
+  - [x] Sacar el puerto 8120 de File Browser del compose (2026-12-12, solo túnel + Access).
   - [ ] **Samba de CasaOS sin contraseña y escribible como root** sobre `/DATA` (incl. Seagate) → pasar a usuario
         `matias` con contraseña (sudo + `smbpasswd`), y después sacar CasaOS (6 servicios + :80).
   - [ ] Limpieza opcional ~13 GB: `/opt/docker/backups/pre-migration-20260202_*` (7 GB), tar de Nextcloud (0,8 GB),

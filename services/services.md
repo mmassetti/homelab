@@ -397,7 +397,7 @@ Router should point DNS to 192.168.1.239 for whole-network ad blocking.
 |---------|-----------|------|---------|-------|
 | OpenCloud | opencloud | 9200 | homelab | Cloud storage, URL: cloud.matiasmassetti.com, data on NAS via /mnt/opencloud |
 | Image Server | image-server | 4010 | homelab | Static file server for /opt/images |
-| File Browser | filebrowser | (8120, to be removed) | homelab | Web file manager, `archivos.matiasmassetti.com` (tunnel → `filebrowser:80`, Access). Read-write over `/mnt/nas` (→ `NAS`) and `/DATA` (→ `MiniPC`, incl. the Seagate at `MiniPC/Media`). Own login: user `matias`, password in `~/.config/secrets/filebrowser.env`. Command execution off. Pinned `v2.63.23`. **Upstream archived 2026-09-01 — no more security fixes**, hence no LAN port and always behind Access. Replaces CasaOS's file view (2026-12-12) |
+| File Browser | filebrowser | — (tunnel only) | homelab | Web file manager, `archivos.matiasmassetti.com` (tunnel → `filebrowser:80`, Access). Read-write over `/mnt/nas` (→ `NAS`) and `/DATA` (→ `MiniPC`, incl. the Seagate at `MiniPC/Media`). Own login: user `matias`, password in `~/.config/secrets/filebrowser.env`. Command execution off. Pinned `v2.63.23`. **Upstream archived 2026-09-01 — no more security fixes**, hence no LAN port and always behind Access. Replaces CasaOS's file view (2026-12-12) |
 
 **Nextcloud decommissioned** — `nextcloud` and `nextcloud-db` containers, and their entries in `/opt/docker/docker-compose.yml`, no longer exist. The `nextcloud-db`/`nextcloud-app` named volumes below may be orphaned leftovers; check with `docker volume ls` / `docker system df -v` before assuming they're safe to prune, in case anything was never migrated off them.
 
