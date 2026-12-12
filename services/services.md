@@ -65,8 +65,12 @@ Jellyseerr (request) → Radarr/Sonarr (search via Prowlarr) → qBittorrent/SAB
   hint the download client itself was globally paused. Diagnose via SABnzbd's own API:
   `GET /api/v1/api?mode=queue&output=json&apikey=<key>` → check top-level `"paused"` (global,
   not per-item); fix with `mode=resume`. `download_free` value not currently in this repo's
-  secrets file, but the file path is `/opt/docker/configs/sabnzbd/sabnzbd.ini`. Considered
-  automating a resume-on-space-available check but not done yet — see TODO.md.
+  secrets file, but the file path is `/opt/docker/configs/sabnzbd/sabnzbd.ini`.
+  **Automated 2026-12-12**: `scripts/sab-autoresume.py` (cron `*/10`) resumes the queue only when it was paused by
+  low disk (a "diskspace" warning newer than the last time it saw the queue running — manual pauses, incl. Control's
+  "Pausar descargas", are never undone), both folders have ≥10 GB free, and fewer than 3 resumes in 24 h (then it
+  stops and warns instead of looping). Telegram to the admin chat on each resume/give-up. State + log in
+  `~/.local/state/sab-autoresume/`. `DRY_RUN=1` to see the decision; tests: `scripts/test_sab_autoresume.py`.
 
 ### Lidarr Notes (quality profiles + indexers set up 2026-08-17)
 

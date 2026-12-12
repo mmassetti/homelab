@@ -6,13 +6,6 @@ as they come up.
 
 ## Open
 
-- [ ] **Auto-resume SABnzbd after it force-pauses on low disk space** (2026-09-08). SABnzbd
-      pauses its whole queue when NAS free space drops under `download_free` (500M) and never
-      un-pauses itself — caused two separate silent stalls (Barbarian import block, Silo stuck
-      at 0% for hours). Options: a cron/health-check script that polls `mode=queue` for
-      `"paused":true` + free space back above threshold and calls `mode=resume`; or just make
-      this a standard first check whenever a download looks stuck. See `services/services.md`
-      → Radarr/Sonarr Notes for the diagnosis command.
 - [x] **Barbarian (2022) — swapped for a lighter release** (2026-09-14). Was the UHD BluRay
       2160p REMUX (`...HEVC.HYBRID.REMUX-FraMeSToR`, ~49GB) that pushed the NAS to its
       free-space limit. Switched the movie's quality profile from "2160p Remux" to
@@ -479,6 +472,10 @@ as they come up.
       stats) to replace Last.fm scrobbling for Navidrome/Feishin. Source: https://github.com/gabehf/Koito
 
 ## Done (kept for context, remove once stale)
+
+- [x] **Auto-resume SABnzbd after it force-pauses on low disk space** (opened 2026-09-08, done 2026-12-12) —
+      `scripts/sab-autoresume.py`, cron every 10 min; only undoes disk pauses, ≥10 GB margin, max 3/day, Telegram.
+      See `services/services.md` § SABnzbd.
 
 - [x] **Centro de control — phase 3: actions with confirmation** — v1 2026-12-11 (restart media containers, SABnzbd
       pause/resume, approve Jellyseerr request, Radarr/Sonarr re-search; button or spoken "sí"; log in `data/control.db`).
