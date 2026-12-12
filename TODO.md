@@ -11,6 +11,10 @@ as they come up.
       y el 9/12 salió un CVE sobre `jukeboxControl` (lo trajo la prueba de Novedades del 12/12; revisar el changelog
       antes). `docker compose pull navidrome && docker compose up -d navidrome`, después probar Feishin y Symfonium.
 
+- [ ] **API de X: revisar saldo ~15/04/2027** — en console.x.com → Créditos. Con ~$0.49/semana el saldo ($9.47 al
+      12/12) se termina ~fines de abril y la recarga automática está apagada: sin saldo, el lector de los lunes falla
+      con HTTP 402. Ver `services/services.md` → X weekly reader.
+
 - [ ] **Novedades: sumar Reddit (otro día)** — crear app tipo "script" en reddit.com/prefs/apps y guardar
       `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` en `~/.config/secrets/reddit.env` (0600). `scripts/news-sources.py` lo
       toma solo; probar con `python3 scripts/news-sources.py | grep -A3 Reddit`. Reddit puede pedir aprobación de la app.

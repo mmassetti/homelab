@@ -161,7 +161,7 @@ billed). Posts (full text via `note_tweet`, media metadata) are upserted into Po
 `media_tracker_db` container (covered by the nightly `pg_dumpall` to the NAS); images go to
 `~/.local/state/x-weekly-reader/media/<user>/`, plus a JSONL copy and `log.txt` there. `--since <ISO>` re-reads a window
 (upsert, no duplicates; same-UTC-day re-reads aren't billed). Cap: `X_MAX_POSTS_PER_RUN` (300). Setup/first run:
-`setup-remote.sh` (asks for the token without echo, offers the first run and the cron line).
+`setup-remote.sh` (asks for the token without echo, offers the first run and the cron line). Full detail (costs, X app, errors) in `services/services.md` → X weekly reader.
 
 ## Centro de control — main dashboard (added 2026-12-10)
 `https://control.matiasmassetti.com` — custom dashboard that Matias actually uses (Homepage felt basic/unused;

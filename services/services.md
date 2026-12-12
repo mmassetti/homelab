@@ -549,6 +549,30 @@ Matching: movies and series both prefer an exact-name match (newest, then most p
 Testing: `DRY_RUN=1 ./pelis-propuestas.py --send` prints without sending or touching state.
 Why not the X profile @LifeIsAFilmFest (the original ask): Nitter/xcancel/RSSHub are dead or blocked, the official API is paid, and `syndication.twitter.com` is blocked by Pi-hole and returns 429 to logged-out clients anyway.
 
+## X weekly reader (Host Crontab)
+Added 2026-12-12. Reads new posts from 4 public X accounts (@rauchg, @goncy, @evilrabbit_, @vercel) once a week
+through the **official X API v2** (pay-per-use; unlike the scraping attempts above, this one is paid and works).
+
+- **Cron**: `0 12 * * 1` UTC = Mondays 9:00 ART → `scripts/x-weekly-reader/run.sh` → `x_weekly_reader.py` (stdlib only).
+- **X account**: developer console `console.x.com`, app **`homelab-lectura`** (ID 33733752), Pay Per Use, app-only
+  **Bearer Token** (rotated 2026-12-12), no user OAuth / callbacks → read-only in practice.
+- **Token**: `~/.config/x-weekly-reader/env` (0600, `X_BEARER_TOKEN=`), never in the repo. Rotate in the console →
+  "Keys and tokens", then re-run `setup-remote.sh` and answer "s" to replace it.
+- **Costs**: Posts: Read $0.005/post, User: Read $0.010/user, expanded media ~$0.005/image (measured 2026-12-12; not listed
+  on the pricing page). Same resource in the same UTC day isn't billed twice. Real week ≈ 71 posts + 26 images ≈ $0.49.
+  Spend cap **$5 per billing cycle**, **auto-recharge OFF** (at $0 the API returns 402 and the run fails loudly).
+  Balance 2026-12-12: $9.47 (free $5 credits expire 2027-03-12 and are spent first) → lasts until ~late April 2027.
+- **Calls**: `GET /2/users/by` once (IDs cached in `ids.json`), then `GET /2/users/{id}/tweets` with `start_time` = last
+  run, `exclude=retweets,replies`, `tweet.fields=…,note_tweet` (full text of long posts), `expansions=attachments.media_keys`.
+  Cap `X_MAX_POSTS_PER_RUN` (300).
+- **Storage**: Postgres database **`x_reader`**, table `posts` (id, username, created_at, text, url, metrics, media, raw)
+  inside **`media_tracker_db`** → covered by `backup-postgres.sh` (nightly `pg_dumpall` to the NAS). Images (photos +
+  video/GIF preview frames, from X's CDN, not billed) in `~/.local/state/x-weekly-reader/media/<user>/`; JSONL copy,
+  `state.json` (last run) and `log.txt` in the same folder (not backed up).
+- **Query**: `docker exec -it media_tracker_db psql -U postgres -d x_reader -c "select username, created_at, left(text,80) from posts order by created_at desc limit 20"`
+- **Re-read a window**: `run.sh --since 2026-12-05T00:00:00Z` (upsert, no duplicates, doesn't move `state.json`).
+- **Errors**: 401 = bad/revoked token, 402 = no credits or spend cap reached, 429 = rate limit.
+
 ## Project Containers (Separate Compose Files)
 
 | Service | Container | Port | Compose File | Running 2026-08-11? | Notes |
