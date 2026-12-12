@@ -453,38 +453,22 @@ as they come up.
       (`~/Code/centro-control`). Next: let Claude propose an action (restart container, retry/remove a queue item,
       request a movie) and run it only after a "Hacerlo" button click. Also: qBittorrent API in `hl` (needs WebUI
       creds), keep `config.json` → `nas_plan` updated as the expansion progresses, maybe retire Homepage.
-- [ ] **Centro de control — voice: test on the real tablet + plan B** (built the night of 2026-12-10, see
-      `~/Code/centro-control/NOCHE-2026-12-10.md`). Done: pantalla https :8443 + PIN, 🎤, ☀️ briefing, "Che Claudio"
-      (browser continuous STT), ElevenLabs (Agustín), WebSearch/WebFetch. Pending:
-      1. ✅ 2026-12-11: plan B built — local Whisper (`stt.py`, faster-whisper small) + in-page VAD; wake phrase is now
-         **"Che Maestro"** (assistant renamed Maestro). Verified in Chromium with a fake mic. Pending: real test on the
-         S23 (Chrome), then the wall tablet.
-      2. If always-listening in the browser is flaky/battery-hungry → on-device wake word (openWakeWord / Porcupine
-         "Che Claudio" custom keyword) and only then start the recording.
-      3. Portrait layout: the voice bar sits over the bottom strip — polish when the tablet arrives.
-      4. Announcements with ElevenLabs only work on the https display (needs PIN); http :8100 keeps the browser voice.
 - [ ] **Update the personal landing matiasmassetti.com** (asked 2026-12-10) — it's very outdated (Netlify site
       `matiasmassetti`, HTTPS fixed 2026-12-10). Most of Matias's current projects are listed on
       **alloy.com.ar**, a site he runs with friends to take on small projects (not started yet; most projects
       there are his). Undecided how the two should relate (link to alloy, mirror projects, or redesign) —
       decide with Matias before building.
-- [ ] **Claudio harness — next steps** (2026-12-11, details in `HANDOFF.md` §4): 1) ~~output guardrail~~ done 2026-12-11
-      (`guard.py`); 2) ~~pre-warmed `claude` for voice~~ done
-      (`warm.py`, 1.25 → 0.66 s to first text); 3) ~~memory~~ done (`memory.py`); 4) ~~weekly evals~~ done (`evals/weekly.py`, Sundays 06:00 ART); 5) own agent loop on the Anthropic API.
-- [ ] **Objetivo: manejar el server hablando, sin tipear** (asked 2026-12-11). Say "Che Claudio" (or similar) and talk
-      to the homelab hands-free: ask anything AND get things done ("pausá las descargas", "reiniciá Radarr", "pedí tal
-      peli"). Builds on what exists: pantalla https voice (wake phrase + ElevenLabs) and the read-only Claude harness.
-      Pieces, roughly in order:
-      1. Reliable always-on listening on the wall tablet (see the voice item above: browser STT → plan B local Whisper /
-         on-device wake word).
-      2. Phase 3 actions (item above) with **spoken confirmation** ("¿Reinicio Radarr? Decí sí") + an action log; small
-         allowlist of safe actions first, never destructive ones by voice.
-      2b. 🚧 Android app (`~/Code/maestro-android`, 2026-12-11): always-on "Che Maestro" with Porcupine in a
-         foreground service, phone locked. v0.2 uses Vosk on the phone (Picovoice has no free plan anymore). APK published;
-         pending: install + real test on the S23, measure battery over a day.
-      3. Conversation flow: follow-ups without repeating the wake word, barge-in (talk over the answer to stop it).
-      4. Maybe a second listening point (phone shortcut / Shield / small mic in another room).
-      Good excuse for the "harness" learning track (own agent loop, tools, permissions, evals).
+- [ ] **Maestro por voz — lo que falta** (updated 2026-12-12). Working: Android app on the S23
+      (`~/Code/maestro-android` v0.7, "Che Maestro" with the phone locked, Vosk + Whisper confirm, streaming answers,
+      spoken confirmation of actions), wall display https :8443 with local Whisper. The app reports to control →
+      card "📱 App Maestro" (alive?, seconds per stage, phone log): check it before asking for screenshots. Pending:
+      1. "Habla arriba de su propia voz" — not reproduced yet; v0.6+ logs every clip, look at the card when it happens.
+      2. Home screen sometimes doesn't detect — check the card's log for "Micrófono ocupado".
+      3. Measure battery over a full day.
+      4. Barge-in (talk over the answer to stop it; needs echo cancellation). For now: "Callar" in the notification.
+      5. Wall tablet (portrait layout of the voice bar) when it arrives; maybe a 2nd listening point (Shield / room mic).
+      qBittorrent pause action still needs WebUI creds (see phase 3 item). Own agent loop on the API: dropped
+      (Matias, 2026-12-11: "lo del loop no hace falta").
 - [ ] **Conectar USB de la UPS al NAS antes de expandir el pool** (2026-12-11). SMART ×4 OK; pool healthy. DSM shows
       UPS support disabled and no USB UPS attached (`SYNO.Core.ExternalDevice.UPS` → `usb_ups_connect: false`), so on a
       long outage the NAS would die hard mid-reshape. When Matias is home: plug the UPS data USB into the NAS → Claude
