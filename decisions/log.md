@@ -2936,3 +2936,14 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
 - **Descartado**: mover las descargas de SABnzbd al NVMe (sería más desgaste en un QLC).
 - **Pendientes** (en `TODO.md`): backup de la mini PC al NAS, `nofail` para el Seagate en fstab, sacar CasaOS, limpieza
   de ~13 GB (backup de migración de febrero, tar de Nextcloud, imágenes Docker, tope de journald).
+
+## 2026-12-12 — File Browser reemplaza la vista de archivos de CasaOS
+- **Por qué**: Matias usaba CasaOS para ver carpetas y archivos. CasaOS además comparte por Samba `/DATA` (y el Seagate)
+  **sin contraseña, con escritura y como root** (`force user = root`, `guest ok`) — hay que cerrarlo antes de sacarlo.
+- **Qué**: `filebrowser/filebrowser:v2.63.23` en `archivos.matiasmassetti.com`, lectura y escritura (pedido de Matias) sobre
+  `/mnt/nas` y `/DATA`. Access (mismo email OTP, 168 h) creado **antes** del DNS y del ingress; además login propio.
+  Ejecución de comandos apagada. Link en la franja "Abrir" de Control y en ⌘K.
+- **Riesgo aceptado**: el proyecto se archivó el 2026-09-01 (sin parches de seguridad). Mitigación: sin puerto en la LAN
+  (solo túnel → `filebrowser:80`), siempre detrás de Access. Si aparece una alternativa mantenida, migrar.
+- **En casa**: Finder (`smb://192.168.1.119` para el NAS) en vez de la web.
+- **Siguiente**: Samba de la mini PC con usuario y contraseña (sin guest/root), después sacar CasaOS.

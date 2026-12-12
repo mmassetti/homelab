@@ -76,6 +76,7 @@ Config base: `/opt/docker/configs/<service>/`
 |---------|------|-------|
 | opencloud | 9200 | cloud.matiasmassetti.com, data on NAS via /mnt/opencloud |
 | image-server | 4010 | Static files from /opt/images |
+| filebrowser | — (tunnel only) | Web file manager for NAS + `/DATA`, `archivos.matiasmassetti.com`. Replaces CasaOS's file view |
 
 **Nextcloud has been decommissioned** — `nextcloud` and `nextcloud-db` containers no longer exist (not even stopped); not in `/opt/docker/docker-compose.yml` anymore. If `/opt/images` was shared with Nextcloud specifically, double check nothing still expects it.
 
@@ -104,6 +105,7 @@ Account ID: `7dfee4d2de02fa195e6b9674de205fa6` · Tunnel ID: `7ddc3a66-cfbf-46b9
 | cen-api.matiasmassetti.com | 192.168.1.239:3003 (cen-dashboard) |
 | vuelos.matiasmassetti.com | 192.168.1.239:8790 (Europe flight monitor, `~/europe-flight-monitor`, behind Access, 2026-12-01) |
 | almacenamiento.matiasmassetti.com | 192.168.1.239:8097 (storage-dashboard, `~/Code/storage-inventory`, behind Access, 2026-12-10) |
+| archivos.matiasmassetti.com | `filebrowser:80` (container hostname on `docker_homelab`; File Browser, read-write over NAS + `/DATA`, behind Access + own login, 2026-12-12). Upstream archived → keep it off the LAN |
 | control.matiasmassetti.com | `172.19.0.1:8099` (docker_homelab gateway → host process; **Centro de control**, `~/Code/centro-control`, behind Access + JWT check, 2026-12-10) — the main dashboard now |
 | subdominios.matiasmassetti.com | 192.168.1.239:8098 (subdomain-audit, `~/Code/subdomain-audit` = private repo `mmassetti/subdomain-audit`, behind Access, 2026-12-10) — **live list of every subdomain, auto-generated nightly from the Cloudflare API**; prefer it over this hand-kept table |
 | ricota-api.matiasmassetti.com | `ricota-caddy:80` (container hostname — cloudflared and ricota-caddy share `docker_homelab`). Cloudflare Access policy is **bypass** (public) on purpose — the public frontend tourricotero.vercel.app calls it from browsers (2026-10-20) |
