@@ -20,6 +20,17 @@ as they come up.
   - [ ] Limpieza opcional ~13 GB: `/opt/docker/backups/pre-migration-20260202_*` (7 GB), tar de Nextcloud (0,8 GB),
         imágenes Docker sin uso (4 GB), `SystemMaxUse=1G` en journald (hoy 3,9 GB).
 
+- [ ] **Idea: reemplazo de Google Drive — sincronizar todos los dispositivos al NAS (anotado 2026-12-12)** — objetivo:
+      que celular, notebook, etc. sincronicen al NAS y poder liberar mucho espacio en el celular (fotos, videos,
+      archivos) sin depender de Drive. Investigar y elegir una sola solución.
+  - [ ] Evaluar candidatos: OpenCloud (ya corre en `cloud.matiasmassetti.com`, tiene apps desktop/móvil),
+        Synology Drive + Synology Photos (nativos del NAS), Immich (solo fotos/videos, backup automático del
+        celular), Syncthing (sync P2P sin servidor central).
+  - [ ] Criterios: backup automático de fotos del celular con opción de borrar local, acceso desde afuera de
+        casa, clientes para Android/Windows/Mac, que los datos queden en el pool del NAS (no en la mini PC).
+  - [ ] Hacerlo después de la expansión del pool (2x16TB) — ver ítem de expansión y el del mirror
+        `Google Drive Sync/` (rclone) más abajo.
+
 - [x] **Barbarian (2022) — swapped for a lighter release** (2026-09-14). Was the UHD BluRay
       2160p REMUX (`...HEVC.HYBRID.REMUX-FraMeSToR`, ~49GB) that pushed the NAS to its
       free-space limit. Switched the movie's quality profile from "2160p Remux" to
