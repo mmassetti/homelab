@@ -2893,5 +2893,5 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
   la base de Control (actions, memories), la lee el mismo proceso que el panel: cero servicios nuevos.
 - **Seguridad**: el botón CTA no ejecuta nada; abre el chat (solo lectura) con una pregunta fija por tipo que incluye
   solo título + URL y pide leer el link → esa respuesta queda marcada como "leyó la web" y no puede escribir memorias.
-- **Backfill**: la tanda del 11/12 se cargó desde `last-run.json` (CTAs puestos a mano). La del 04/12 no se puede
-  recuperar: de ella solo quedaban los links.
+- **Backfill**: la tanda del 11/12 se cargó desde `last-run.json` y la primera (corrida de prueba del 10/12) desde el
+  log de la sesión de Claude Code que la corrió (`~/.claude/projects/…/*.jsonl`). CTAs de ambas puestos a mano.
