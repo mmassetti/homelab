@@ -2884,3 +2884,14 @@ that errors if the record ever becomes public/proxied. The porkbun wildcard itse
 - Calibrado con audios reales en la mini PC: gramática cerrada = falsas alarmas en casi todo; vocabulario completo +
   regla sobre el texto ("se maestro" es como el modelo escribe "che maestro") = 39/39. Compuerta de energía para que
   en silencio no trabaje. Si la batería no da, plan B: openWakeWord entrenado (más trabajo).
+
+## 2026-12-12 — Novedades del homelab: archivo en control.db + CTAs
+- **Decisión**: cada tanda semanal se guarda en `centro-control/data/control.db` (tabla `news_items` + `news_runs`,
+  módulo `news.py`), no en el Postgres de media_tracker ni en ricota-db. El prompt devuelve ítems estructurados con un
+  CTA de tipo cerrado (`actualizar`, `migrar`, `probar`, `revisar`, `leer`); el texto de Telegram se arma desde ahí.
+- **Por qué**: antes solo existía `last-run.json`, pisado cada viernes → se perdía la semana anterior. control.db ya es
+  la base de Control (actions, memories), la lee el mismo proceso que el panel: cero servicios nuevos.
+- **Seguridad**: el botón CTA no ejecuta nada; abre el chat (solo lectura) con una pregunta fija por tipo que incluye
+  solo título + URL y pide leer el link → esa respuesta queda marcada como "leyó la web" y no puede escribir memorias.
+- **Backfill**: la tanda del 11/12 se cargó desde `last-run.json` (CTAs puestos a mano). La del 04/12 no se puede
+  recuperar: de ella solo quedaban los links.

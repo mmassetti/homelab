@@ -2,7 +2,9 @@
 # Novedades del homelab — semanal, solo al admin por Telegram (@masa_server_bot).
 # Claude Code en modo headless investiga la semana (WebSearch/WebFetch) con el prompt de
 # homelab-news-prompt.md, filtra por el stack real (lee ~/homelab/CLAUDE.md) y devuelve JSON
-# {"message", "links"}. Los links enviados se guardan para no repetirlos.
+# {"items": [{category, title, text, url, cta: {kind, label}}], "tip", "tip_url"}.
+# Cada tanda se guarda para siempre en Centro de control (~/Code/centro-control/news.py → data/control.db,
+# tabla news_items): ahí se ven las anteriores y los botones de acción (CTA). Los links ya guardados no se repiten.
 #
 # Crontab: 30 19 * * 5  → 16:30 ART los viernes, media hora después del Viernes de Novedades de pelis.
 # DRY_RUN=1 ./homelab-news.sh   → corre la investigación e imprime el mensaje, no envía ni guarda historial.
@@ -18,11 +20,14 @@ set -a; source "$SECRETS"; set +a
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 STATE="$HOME/.local/state/homelab-news"
-HISTORY="$STATE/sent-links.txt"
+NEWS_PY="$HOME/Code/centro-control/news.py"
+LEGACY="$STATE/sent-links.txt"   # links de antes de la base (hasta 2026-12-11); ya no se escribe
+HISTORY="$STATE/history-links.txt"
 mkdir -p "$STATE"
-touch "$HISTORY"
+{ cat "$LEGACY" 2>/dev/null; python3 "$NEWS_PY" urls; } | sort -u > "$HISTORY"
 DRY_RUN="${DRY_RUN:-0}"
 FECHA=$(TZ="America/Argentina/Buenos_Aires" date '+%d/%m/%Y')
+RUN=$(TZ="America/Argentina/Buenos_Aires" date '+%F')
 OUT="$STATE/last-run.json"
 
 PROMPT=$(sed -e "s|__HISTORY_FILE__|$HISTORY|g" -e "s|__FECHA__|$FECHA|g" "$DIR/homelab-news-prompt.md")
@@ -38,22 +43,31 @@ if [ $rc -ne 0 ]; then
     exit 1
 fi
 
-python3 - "$OUT" "$HISTORY" "$DRY_RUN" <<'PY'
-import json, os, re, sys, urllib.parse, urllib.request
-out, history, dry = sys.argv[1], sys.argv[2], sys.argv[3] == "1"
+python3 - "$OUT" "$NEWS_PY" "$DRY_RUN" "$FECHA" "$RUN" <<'PY'
+import importlib.util, json, os, re, sys, urllib.parse, urllib.request
+out, news_py, dry, fecha, run = sys.argv[1], sys.argv[2], sys.argv[3] == "1", sys.argv[4], sys.argv[5]
+spec = importlib.util.spec_from_file_location("news", news_py)
+news = importlib.util.module_from_spec(spec); spec.loader.exec_module(news)
+
 raw = open(out, encoding="utf-8").read().strip()
 m = re.search(r"\{.*\}", raw, re.S)  # tolera texto suelto alrededor del JSON
 if not m:
     sys.exit(f"La respuesta no trae JSON:\n{raw[:500]}")
 data = json.loads(m.group(0))
-msg, links = data.get("message", "").strip(), data.get("links", [])
-if not msg:
+items = [i for i in data.get("items") or [] if news.normalize(i)]
+if not items:
     print("Nada relevante esta semana: no se envía.")
     sys.exit(0)
+msg = news.telegram_text(items, data.get("tip"), fecha)
 if dry:
-    print(msg); print("\nlinks:", links); sys.exit(0)
+    print(msg)
+    print("\nCTAs:", [(news.normalize(i)["cta_kind"], news.normalize(i)["cta_label"]) for i in items])
+    sys.exit(0)
 
+# Primero se guarda (aunque Telegram falle, la tanda queda en Control)
+print(f"{news.ingest(items, run, data.get('tip'), data.get('tip_url'))} ítems guardados en control.db ({run}).")
 token, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
+msg += "\n\n👉 Botones y archivo: https://control.matiasmassetti.com"
 # Telegram corta en 4096: partir por bloques (ítems separados por línea en blanco)
 parts, cur = [], ""
 for block in msg.split("\n\n"):
@@ -66,8 +80,5 @@ for p in parts:
     r = json.loads(urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", body, timeout=30).read())
     if not r.get("ok"):
         sys.exit(f"Telegram rechazó el mensaje: {r}")
-with open(history, "a") as f:
-    for l in links:
-        f.write(l.strip() + "\n")
-print(f"Enviado ({len(parts)} mensaje/s, {len(links)} links guardados).")
+print(f"Enviado ({len(parts)} mensaje/s).")
 PY

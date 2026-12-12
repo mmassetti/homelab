@@ -136,9 +136,13 @@ Host crontab runs `~/homelab/scripts/pelis-propuestas.py` daily at 6:00 PM ART (
 Host crontab (`30 19 * * 5` UTC = 4:30 PM ART Fridays, right after Viernes de Novedades) runs
 `~/homelab/scripts/homelab-news.sh`: headless `claude -p` (tools: WebSearch, WebFetch, Read) with
 `scripts/homelab-news-prompt.md` researches the last 7 days (r/selfhosted, r/homelab, selfh.st, HN, GitHub; AI at
-home; alerts for this stack), reads this file to filter by relevance, returns JSON; the script sends 5–7 items to the
-**admin chat only** via `@masa_server_bot`. Already-sent links in `~/.local/state/homelab-news/sent-links.txt` are not
-repeated. Test with `DRY_RUN=1` (researches + prints, sends nothing). Uses Matias's Claude subscription.
+home; alerts for this stack), reads this file to filter by relevance, returns JSON items (category, title, text, url,
+**CTA** kind+label); the script **stores every run in Centro de control's `data/control.db`** (table `news_items`, via
+`~/Code/centro-control/news.py ingest`, since 2026-12-12) and then sends 5–7 items to the **admin chat only** via
+`@masa_server_bot`. In Control each item has a CTA button (opens "Preguntale a Maestro" with a fixed question per kind:
+actualizar/migrar/probar/revisar; `leer` = just the link — nothing runs by itself) plus 📌/✓/✕ status and an archive.
+Links already in the DB (+ legacy `sent-links.txt`) are not repeated. Test with `DRY_RUN=1` (researches + prints,
+stores and sends nothing). Uses Matias's Claude subscription.
 
 ## Centro de control — main dashboard (added 2026-12-10)
 `https://control.matiasmassetti.com` — custom dashboard that Matias actually uses (Homepage felt basic/unused;
